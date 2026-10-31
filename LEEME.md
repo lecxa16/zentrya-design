@@ -48,6 +48,11 @@ Carlos (2026-10-27), tras el login tipo Apple: «haz todas» las mejoras basadas
 - **`GraficaDestacada`** (nueva), como Salud o Bolsa: periodo arriba, la cifra grande y su fecha, y la línea; al
   recorrerla (ratón, dedo o flechas) la cifra enseña ese punto. `GraficaLinea` ya responde al dedo y gana
   `onActivo` y `globo={false}`.
+- **v2.10.1 · tinta secundaria en oscuro de Grafito y Violeta.** Las etiquetas de las pestañas inactivas del dock
+  (`--ds-ink-2` sobre `--ds-material` con contenido debajo) medían 4.36:1 (`nykza`) y 4.33:1 (`workos`) con axe; se
+  vio en Tacos Lalo, el primer proyecto con cuatro secciones en el teléfono. `--ds-ink-2` oscuro sube a `#B3B3B3` y
+  `#B3ADC4` (4.95 y 4.9 sobre el dock; 8.6 y 8.5 sobre la tarjeta). `npm run contraste` no lo detecta porque el material
+  es translúcido: este par se mide con axe en una pantalla real.
 
 ## Los tres modos de navegación
 

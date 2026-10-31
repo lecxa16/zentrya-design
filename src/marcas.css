@@ -58,9 +58,10 @@
   --ds-panel:         rgba(22,22,22,0.95);
   --ds-surface-solid: #161616;
 
-  /* Medidos contra la tarjeta (#161616): 15.5 · 7.6 · 5.6 */
+  /* Medidos contra la tarjeta (#161616): 15.5 · 8.6 · 5.6. ink-2 subió en v2.10.1: en las pestañas del dock, sobre el
+     material con contenido debajo (#404040 medido por axe), #A8A8A8 daba 4.36:1; #B3B3B3 da 4.95. */
   --ds-ink:           #EDEDED;
-  --ds-ink-2:         #A8A8A8;
+  --ds-ink-2:         #B3B3B3;
   --ds-ink-3:         #8F8F8F;
   --ds-ink-on-accent: #0A0A0A;
 
@@ -123,9 +124,10 @@
   --ds-panel:         rgba(20,16,31,0.95);
   --ds-surface-solid: #16121F;
 
-  /* Medidos contra la tarjeta (#16121F): 15.3 · 7.5 · 5.5 */
+  /* Medidos contra la tarjeta (#16121F): 15.3 · 8.5 · 5.5. ink-2 subió en v2.10.1: en las pestañas del dock, sobre el
+     material con contenido debajo (#403D47 medido por axe), #A9A2BA daba 4.33:1; #B3ADC4 da 4.9. */
   --ds-ink:           #ECE8F4;
-  --ds-ink-2:         #A9A2BA;
+  --ds-ink-2:         #B3ADC4;
   --ds-ink-3:         #9089A3;
   --ds-ink-on-dark:   #ECE8F4;
   --ds-ink-on-accent: #140C2B;
