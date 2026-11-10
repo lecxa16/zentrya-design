@@ -4,6 +4,7 @@
  * No sabe de dónde salen los avisos: los recibe (`avisos`) y avisa qué se hizo
  * con ellos (`onAbrir`, `onMarcarTodas`, `onVerTodas`). Cada aviso:
  *   { id, titulo, texto?, fecha?, leido?, tono? }   tono: ok | warn | risk | info
+ * `totalSinLeer` (opcional): el total real cuando `avisos` es sólo una muestra.
  *
  * El número de la campana dice cuántos faltan por leer, no cuántos hay. En el
  * escritorio el panel se abre bajo la campana; en el teléfono, como hoja desde
@@ -81,11 +82,14 @@ function Enlace({ children, onClick }) {
   );
 }
 
-export default function Notificaciones({ avisos = [], onAbrir, onMarcarTodas, onVerTodas }) {
+export default function Notificaciones({ avisos = [], onAbrir, onMarcarTodas, onVerTodas, totalSinLeer }) {
   const [abierto, setAbierto] = useState(false);
   const boton = useRef(null);
   const hoja = useAngosto();
-  const sinLeer = avisos.filter((a) => !a.leido).length;
+  /* `totalSinLeer`: cuando la app sólo pasa los últimos avisos (v2.11, Camper pasa
+     30 de miles), el número de la campana tiene que ser el total real, no el de
+     la muestra: «30» con 1,700 sin leer es una cifra falsa. */
+  const sinLeer = totalSinLeer ?? avisos.filter((a) => !a.leido).length;
   const cerrar = () => setAbierto(false);
   const lista = (
     <Lista avisos={avisos} sinLeer={sinLeer}

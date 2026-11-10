@@ -20,6 +20,24 @@ Pantalla de referencia construida al 100% con el sistema: `/zentrya/rh`.
 existe; la guía dice qué hacer, con las trampas que ya se pagaron y la lista de lo que hay
 que comprobar antes de dar algo por terminado.
 
+## La entrada a la suite (v2.11)
+
+Carlos (2026-10-29): «cuando entremos a la pantalla de los productos, usa algo parecido a la pantalla de login… para
+que el diseño impacte cuando entren». `PantallaProductos` es la continuación de `PantallaAcceso`: el símbolo se
+dibuja, la Z grabada queda detrás (abajo a la derecha, debajo del título) y se desplaza con el ratón, y los productos
+suben en cascada cuando cae el punto cian. Usa las mismas piezas que el acceso (`GrabadoZ`, `SimboloQueSeDibuja`,
+`CSS_ACCESO`), no copias. Cada producto es un `Azulejo` con desenfoque de fondo (la Z pasa detrás sin tachar el
+texto); `bloqueado` lo deja visible, sin acción. Ranuras: `marca` y `acciones` en la cabecera, `pie`. Demo: `?productos`.
+
+`Notificaciones` acepta `totalSinLeer`: cuando la app pasa sólo los últimos avisos (Camper pasa 30 de miles), la
+campana muestra el total real y no el de la muestra.
+
+```jsx
+<PantallaProductos marca={<><SimboloZentrya tamano={26} /> Zentrya</>} acciones={…}
+  titulo="Hola, Carlos." nota="Selecciona una aplicación para comenzar."
+  productos={[{ id, nombre, descripcion, icono, color, onClick, bloqueado, notaBloqueado }]} />
+```
+
 ## A la manera de Apple (v2.9)
 
 Carlos (2026-10-27), tras el login tipo Apple: «haz todas» las mejoras basadas en sus apps.

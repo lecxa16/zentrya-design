@@ -27,7 +27,7 @@ import { useAngosto } from "./ancho";
 import { Vidrio } from "./primitivas/Heroe";
 import { CIAN_ZENTRYA } from "./marca/Zentrya";
 
-const CSS = `
+export const CSS_ACCESO = `
 /* La Z. Las rutas llevan pathLength="100": el guion se mide en por ciento del
    trazo. La luz (14 de largo) va justo en la punta de la línea central porque
    comparten duración, curva y retraso; las demás líneas salen un poco después
@@ -87,7 +87,7 @@ const LINEAS_Z = [-2.25, -1.5, -0.75, 0, 0.75, 1.5, 2.25].map((d) => ({ d, ruta:
 
 /** La Z grande: líneas finas, una luz por la central y el punto. Los gruesos van en unidades del dibujo y no con
     `non-scaling-stroke`: con él, Chrome mide los guiones en pixeles y el trazo se rompía. */
-function GrabadoZ({ color }) {
+export function GrabadoZ({ color }) {
   return (
     <svg aria-hidden focusable="false" viewBox={VISTA_Z} preserveAspectRatio="xMaxYMax meet"
       style={{ display: "block", width: "100%", height: "100%", overflow: "visible" }}>
@@ -106,7 +106,7 @@ function GrabadoZ({ color }) {
 }
 
 /** El símbolo de Zentrya dibujándose: el cuadro aparece y la Z se traza encima, con el punto al final. */
-function SimboloQueSeDibuja({ tamano }) {
+export function SimboloQueSeDibuja({ tamano }) {
   const ruta = "M " + Z.map((p) => p.join(" ")).join(" L ");
   return (
     <svg aria-hidden focusable="false" width={tamano} height={tamano} viewBox="20 40 80 80"
@@ -161,7 +161,7 @@ export default function PantallaAcceso({ marca, lema, titulo, nota, error, child
         minHeight: "100dvh", boxSizing: "border-box", display: "grid", gridTemplateRows: "auto 1fr auto",
         fontFamily: LETRA_SISTEMA, color: "var(--ds-ink)",
       }}>
-      <style>{CSS}</style>
+      <style>{CSS_ACCESO}</style>
 
       {/* La Z grande, tenue, a la izquierda de la columna (termina 56 px antes de ella).
           Sólo donde cabe: en una pantalla angosta quedaría debajo del formulario. */}

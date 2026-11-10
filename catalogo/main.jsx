@@ -8,6 +8,7 @@ import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ProveedorTema, Armazon, MenuUsuario, Notificaciones, SimboloZentrya } from "../src/index.js";
 import DemoAcceso from "./acceso.jsx";
+import DemoProductos from "./productos.jsx";
 
 const modulos = import.meta.glob("./secciones/*.jsx", { eager: true });
 const SECCIONES = Object.values(modulos)
@@ -95,7 +96,9 @@ function Catalogo() {
 
 /* `?acceso`: la pantalla de acceso a pantalla completa, fuera del armazón. */
 const ACCESO = new URLSearchParams(location.search).has("acceso");
+/* `?productos`: la entrada a la suite, también a pantalla completa. */
+const PRODUCTOS = new URLSearchParams(location.search).has("productos");
 
 createRoot(document.getElementById("root")).render(
-  <ProveedorTema paletas>{ACCESO ? <DemoAcceso /> : <Catalogo />}</ProveedorTema>,
+  <ProveedorTema paletas>{ACCESO ? <DemoAcceso /> : PRODUCTOS ? <DemoProductos /> : <Catalogo />}</ProveedorTema>,
 );

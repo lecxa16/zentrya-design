@@ -73,6 +73,7 @@ export { default as BotonApariencia, ModalApariencia } from "./Apariencia";
 export { default as MenuUsuario } from "./Cuenta";
 export { default as Notificaciones } from "./Notificaciones";
 export { default as PantallaAcceso, TarjetaVitrina, LETRA_SISTEMA } from "./PantallaAcceso";
+export { default as PantallaProductos } from "./PantallaProductos";
 export { default as EntradaCuenta } from "./EntradaCuenta";
 export { default as CampoClave } from "./primitivas/CampoClave";
 export { default as PantallaCuenta } from "./Cuenta/PantallaCuenta";

@@ -9205,25 +9205,25 @@ function Ma({ children: e, onClick: t }) {
 		children: e
 	});
 }
-function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r }) {
-	let [i, a] = h(!1), o = m(null), s = G(), c = e.filter((e) => !e.leido).length, l = () => a(!1), u = /* @__PURE__ */ _(ja, {
+function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r, totalSinLeer: i }) {
+	let [a, o] = h(!1), s = m(null), c = G(), l = i ?? e.filter((e) => !e.leido).length, u = () => o(!1), d = /* @__PURE__ */ _(ja, {
 		avisos: e,
-		sinLeer: c,
+		sinLeer: l,
 		onAbrir: t && ((e) => {
-			l(), t(e);
+			u(), t(e);
 		}),
 		onMarcarTodas: n,
 		onVerTodas: r && (() => {
-			l(), r();
+			u(), r();
 		})
 	});
 	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ v("button", {
-		ref: o,
+		ref: s,
 		type: "button",
-		onClick: () => a((e) => !e),
-		"aria-label": c ? `Notificaciones, ${c} sin leer` : "Notificaciones",
+		onClick: () => o((e) => !e),
+		"aria-label": l ? `Notificaciones, ${l} sin leer` : "Notificaciones",
 		"aria-haspopup": "dialog",
-		"aria-expanded": i,
+		"aria-expanded": a,
 		style: {
 			position: "relative",
 			display: "grid",
@@ -9234,10 +9234,10 @@ function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r }) {
 			border: "none",
 			borderRadius: "var(--ds-r-pill)",
 			cursor: "pointer",
-			background: i ? "var(--ds-surface-solid)" : "transparent",
+			background: a ? "var(--ds-surface-solid)" : "transparent",
 			color: "var(--ds-ink-2)"
 		},
-		children: [Oa, c > 0 && /* @__PURE__ */ _("span", {
+		children: [Oa, l > 0 && /* @__PURE__ */ _("span", {
 			className: "ds-num",
 			"aria-hidden": !0,
 			style: {
@@ -9257,17 +9257,17 @@ function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r }) {
 				textAlign: "center",
 				boxShadow: "0 0 0 2px var(--ds-surface-solid)"
 			},
-			children: c > 99 ? "99+" : c
+			children: l > 99 ? "99+" : l
 		})]
-	}), s ? /* @__PURE__ */ _(kn, {
-		abierto: i,
-		onCerrar: l,
+	}), c ? /* @__PURE__ */ _(kn, {
+		abierto: a,
+		onCerrar: u,
 		titulo: "Notificaciones",
-		children: u
+		children: d
 	}) : /* @__PURE__ */ v(Nn, {
-		ancla: o,
-		abierto: i,
-		onCerrar: l,
+		ancla: s,
+		abierto: a,
+		onCerrar: u,
 		rol: "dialog",
 		etiqueta: "Notificaciones",
 		minAncho: 360,
@@ -9280,7 +9280,7 @@ function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r }) {
 				color: "var(--ds-ink)"
 			},
 			children: "Notificaciones"
-		}), u]
+		}), d]
 	})] });
 }
 // src/marca/Zentrya.jsx
@@ -9615,8 +9615,152 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 		]
 	});
 }
+// src/PantallaProductos.jsx
+var Ka = 1250, qa = 55, Ja = 600, Ya = "\n.ds-productos-rejilla { display: grid; gap: var(--ds-3); grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }\n@media (prefers-reduced-motion: reduce) {\n  .ds-productos-rejilla > * { animation-delay: 0ms !important; }\n}\n";
+function Xa({ marca: e, acciones: t, titulo: n, nota: r, productos: i = [], pie: a }) {
+	let o = G(), s = m(null);
+	return /* @__PURE__ */ v("main", {
+		onPointerMove: o ? void 0 : (e) => {
+			if (!s.current || e.pointerType !== "mouse" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+			let t = e.clientX / window.innerWidth - .5, n = e.clientY / window.innerHeight - .5;
+			s.current.style.transform = `translate3d(${(-t * 28).toFixed(1)}px, ${(-n * 20).toFixed(1)}px, 0)`;
+		},
+		style: {
+			position: "relative",
+			isolation: "isolate",
+			overflow: "hidden",
+			minHeight: "100dvh",
+			boxSizing: "border-box",
+			display: "grid",
+			gridTemplateRows: "auto 1fr auto",
+			fontFamily: La,
+			color: "var(--ds-ink)"
+		},
+		children: [
+			/* @__PURE__ */ v("style", { children: [Ia, Ya] }),
+			!o && /* @__PURE__ */ _("div", {
+				ref: s,
+				"aria-hidden": !0,
+				className: "ds-z-capa",
+				style: {
+					position: "absolute",
+					zIndex: -1,
+					pointerEvents: "none",
+					top: "34%",
+					bottom: "4%",
+					left: "46%",
+					right: "4%"
+				},
+				children: /* @__PURE__ */ _(Ha, { color: "var(--ds-accent-trazo)" })
+			}),
+			/* @__PURE__ */ v("header", {
+				style: {
+					display: "flex",
+					alignItems: "center",
+					justifyContent: "space-between",
+					gap: 12,
+					padding: o ? "18px 20px" : "24px 32px",
+					fontSize: 15,
+					fontWeight: 600,
+					letterSpacing: "-0.01em"
+				},
+				children: [/* @__PURE__ */ _("div", {
+					style: {
+						display: "flex",
+						alignItems: "center",
+						gap: 10,
+						minWidth: 0
+					},
+					children: e
+				}), t && /* @__PURE__ */ _("div", {
+					style: {
+						display: "flex",
+						alignItems: "center",
+						gap: 10,
+						flexShrink: 0
+					},
+					children: t
+				})]
+			}),
+			/* @__PURE__ */ _("div", {
+				style: {
+					display: "grid",
+					placeItems: "start center",
+					padding: o ? "8px 20px 32px" : "32px 32px 56px"
+				},
+				children: /* @__PURE__ */ v("div", {
+					style: {
+						width: "100%",
+						maxWidth: 980
+					},
+					children: [/* @__PURE__ */ v("div", {
+						className: "ds-acceso-columna",
+						style: {
+							display: "grid",
+							justifyItems: "center",
+							textAlign: "center"
+						},
+						children: [
+							/* @__PURE__ */ _(Ua, { tamano: o ? 56 : 64 }),
+							/* @__PURE__ */ _("h1", {
+								style: {
+									margin: o ? "22px 0 0" : "28px 0 0",
+									fontSize: o ? 28 : 34,
+									lineHeight: 1.12,
+									fontWeight: 600,
+									letterSpacing: "-0.015em",
+									textWrap: "balance"
+								},
+								children: n
+							}),
+							r && /* @__PURE__ */ _("p", {
+								style: {
+									margin: "10px 0 0",
+									fontSize: 17,
+									lineHeight: 1.45,
+									color: "var(--ds-ink-2)",
+									textWrap: "pretty",
+									maxWidth: 440
+								},
+								children: r
+							})
+						]
+					}), /* @__PURE__ */ _("div", {
+						className: "ds-productos-rejilla",
+						style: { marginTop: o ? 28 : 44 },
+						children: i.map((e, t) => /* @__PURE__ */ _(Sn, {
+							icono: e.icono,
+							etiqueta: e.nombre,
+							nota: e.bloqueado && e.notaBloqueado || e.descripcion,
+							color: e.color,
+							onClick: e.bloqueado ? void 0 : e.onClick,
+							estilo: {
+								animation: `ds-rise var(--ds-t-scene) var(--ds-ease) ${Ka + Math.min(t * qa, Ja)}ms both`,
+								backdropFilter: "blur(14px) saturate(140%)",
+								WebkitBackdropFilter: "blur(14px) saturate(140%)",
+								...e.bloqueado && {
+									opacity: .7,
+									cursor: "default"
+								}
+							}
+						}, e.id ?? e.nombre))
+					})]
+				})
+			}),
+			a && /* @__PURE__ */ _("footer", {
+				style: {
+					padding: o ? "16px 20px 24px" : "20px 32px 28px",
+					textAlign: "center",
+					fontSize: 13,
+					color: "var(--ds-ink-2)"
+				},
+				children: a
+			})
+		]
+	});
+}
 // src/EntradaCuenta.jsx
-var Ka = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, qa = "\n.ds-entrada-fila { position: relative; background: var(--ds-surface-solid);\n  border: 1px solid var(--ds-ink-3); transition: border-color var(--ds-t-state) var(--ds-ease), box-shadow var(--ds-t-state) var(--ds-ease); }\n.ds-entrada-fila:focus-within { z-index: 1; border-color: var(--ds-accent-trazo);\n  box-shadow: 0 0 0 1px var(--ds-accent-trazo), 0 0 0 5px var(--ds-accent-ring); }\n.ds-entrada-fila[data-error=\"si\"] { border-color: var(--ds-risk); }\n.ds-entrada-fila[data-error=\"si\"]:focus-within { border-color: var(--ds-risk);\n  box-shadow: 0 0 0 1px var(--ds-risk), 0 0 0 5px color-mix(in srgb, var(--ds-risk) 22%, transparent); }\n.ds-entrada-fila input { display: block; width: 100%; box-sizing: border-box; height: 56px; margin: 0;\n  padding: 22px 56px 6px 16px; border: 0; outline: 0; background: transparent;\n  font-family: inherit; font-size: 17px; font-weight: 400; line-height: 1.2; color: var(--ds-ink); letter-spacing: -0.01em; }\n.ds-entrada-fila input::placeholder { color: transparent; }\n.ds-entrada-fila label { position: absolute; left: 17px; top: 50%; transform: translateY(-50%);\n  font-size: 17px; color: var(--ds-ink-3); pointer-events: none; transform-origin: left center;\n  transition: top var(--ds-t-move) var(--ds-ease), transform var(--ds-t-move) var(--ds-ease), font-size var(--ds-t-move) var(--ds-ease); }\n.ds-entrada-fila input:focus + label, .ds-entrada-fila input:not(:placeholder-shown) + label {\n  top: 9px; transform: none; font-size: 12px; }\n.ds-entrada-flecha { position: absolute; right: 12px; top: 50%; translate: 0 -50%;\n  display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%;\n  border: 1.5px solid var(--ds-ink-3); background: transparent; color: var(--ds-ink-3); cursor: pointer;\n  transition: color var(--ds-t-state) var(--ds-ease), border-color var(--ds-t-state) var(--ds-ease), background var(--ds-t-state) var(--ds-ease); }\n.ds-entrada-flecha[data-listo=\"si\"] { border-color: var(--ds-ink); color: var(--ds-ink); }\n.ds-entrada-flecha[data-listo=\"si\"]:hover { background: var(--ds-ink); color: var(--ds-surface-solid); }\n.ds-entrada-flecha:disabled { cursor: default; }\n.ds-entrada-pliegue { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ds-ease); }\n.ds-entrada-pliegue[data-abierto=\"si\"] { grid-template-rows: 1fr; }\n/* Recorta sólo mientras se despliega: abierto, el anillo de foco y el borde de error salen del campo. */\n.ds-entrada-pliegue > div { overflow: hidden; }\n.ds-entrada-pliegue[data-listo=\"si\"] > div { overflow: visible; }\n.ds-entrada-recordar { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ds-ink-2); cursor: pointer; }\n.ds-entrada-recordar input { width: 18px; height: 18px; margin: 0; accent-color: var(--ds-accent); }\n", Ja = /* @__PURE__ */ _("svg", {
+var Za = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, Qa = "\n.ds-entrada-fila { position: relative; background: var(--ds-surface-solid);\n  border: 1px solid var(--ds-ink-3); transition: border-color var(--ds-t-state) var(--ds-ease), box-shadow var(--ds-t-state) var(--ds-ease); }\n.ds-entrada-fila:focus-within { z-index: 1; border-color: var(--ds-accent-trazo);\n  box-shadow: 0 0 0 1px var(--ds-accent-trazo), 0 0 0 5px var(--ds-accent-ring); }\n.ds-entrada-fila[data-error=\"si\"] { border-color: var(--ds-risk); }\n.ds-entrada-fila[data-error=\"si\"]:focus-within { border-color: var(--ds-risk);\n  box-shadow: 0 0 0 1px var(--ds-risk), 0 0 0 5px color-mix(in srgb, var(--ds-risk) 22%, transparent); }\n.ds-entrada-fila input { display: block; width: 100%; box-sizing: border-box; height: 56px; margin: 0;\n  padding: 22px 56px 6px 16px; border: 0; outline: 0; background: transparent;\n  font-family: inherit; font-size: 17px; font-weight: 400; line-height: 1.2; color: var(--ds-ink); letter-spacing: -0.01em; }\n.ds-entrada-fila input::placeholder { color: transparent; }\n.ds-entrada-fila label { position: absolute; left: 17px; top: 50%; transform: translateY(-50%);\n  font-size: 17px; color: var(--ds-ink-3); pointer-events: none; transform-origin: left center;\n  transition: top var(--ds-t-move) var(--ds-ease), transform var(--ds-t-move) var(--ds-ease), font-size var(--ds-t-move) var(--ds-ease); }\n.ds-entrada-fila input:focus + label, .ds-entrada-fila input:not(:placeholder-shown) + label {\n  top: 9px; transform: none; font-size: 12px; }\n.ds-entrada-flecha { position: absolute; right: 12px; top: 50%; translate: 0 -50%;\n  display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%;\n  border: 1.5px solid var(--ds-ink-3); background: transparent; color: var(--ds-ink-3); cursor: pointer;\n  transition: color var(--ds-t-state) var(--ds-ease), border-color var(--ds-t-state) var(--ds-ease), background var(--ds-t-state) var(--ds-ease); }\n.ds-entrada-flecha[data-listo=\"si\"] { border-color: var(--ds-ink); color: var(--ds-ink); }\n.ds-entrada-flecha[data-listo=\"si\"]:hover { background: var(--ds-ink); color: var(--ds-surface-solid); }\n.ds-entrada-flecha:disabled { cursor: default; }\n.ds-entrada-pliegue { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 420ms var(--ds-ease); }\n.ds-entrada-pliegue[data-abierto=\"si\"] { grid-template-rows: 1fr; }\n/* Recorta sólo mientras se despliega: abierto, el anillo de foco y el borde de error salen del campo. */\n.ds-entrada-pliegue > div { overflow: hidden; }\n.ds-entrada-pliegue[data-listo=\"si\"] > div { overflow: visible; }\n.ds-entrada-recordar { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ds-ink-2); cursor: pointer; }\n.ds-entrada-recordar input { width: 18px; height: 18px; margin: 0; accent-color: var(--ds-accent); }\n", $a = /* @__PURE__ */ _("svg", {
 	width: "15",
 	height: "15",
 	viewBox: "0 0 16 16",
@@ -9628,7 +9772,7 @@ var Ka = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, qa = "\n.ds-entrada-fila { position: rela
 	"aria-hidden": !0,
 	children: /* @__PURE__ */ _("path", { d: "M2.5 8h11M9 3.5 13.5 8 9 12.5" })
 });
-function Ya({ texto: e, listo: t, esperando: n }) {
+function eo({ texto: e, listo: t, esperando: n }) {
 	return /* @__PURE__ */ _("button", {
 		type: "submit",
 		className: "ds-entrada-flecha",
@@ -9636,10 +9780,10 @@ function Ya({ texto: e, listo: t, esperando: n }) {
 		"data-listo": t ? "si" : void 0,
 		disabled: n,
 		"aria-busy": n || void 0,
-		children: n ? /* @__PURE__ */ _(ue, {}) : Ja
+		children: n ? /* @__PURE__ */ _(ue, {}) : $a
 	});
 }
-function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlaces: i, correoInicial: a = "", etiquetaCorreo: o = "Correo", etiquetaClave: s = "Contraseña" }) {
+function to({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlaces: i, correoInicial: a = "", etiquetaCorreo: o = "Correo", etiquetaClave: s = "Contraseña" }) {
 	let c = d(), [l, f] = h(a ? 2 : 1), [p, g] = h(a), [y, b] = h(""), [x, S] = h(!1), [C, w] = h(null), [T, E] = h(!!a), D = m(null), O = m(null);
 	u(() => {
 		if (l !== 2 || T) return;
@@ -9652,10 +9796,10 @@ function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlace
 		k.current = t, !(!n || !e && t) && (b(""), O.current?.focus());
 	}, [n, t]);
 	let A = () => {
-		Ka.test(p.trim()) ? (w(null), f(2), requestAnimationFrame(() => O.current?.focus())) : (w("Escribe un correo válido, por ejemplo nombre@empresa.com."), D.current?.focus());
+		Za.test(p.trim()) ? (w(null), f(2), requestAnimationFrame(() => O.current?.focus())) : (w("Escribe un correo válido, por ejemplo nombre@empresa.com."), D.current?.focus());
 	}, j = (n) => {
 		if (n.preventDefault(), !t) {
-			if (l === 1 || !Ka.test(p.trim())) return A();
+			if (l === 1 || !Za.test(p.trim())) return A();
 			y ? (w(null), e?.({
 				correo: p.trim(),
 				clave: y,
@@ -9671,7 +9815,7 @@ function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlace
 			gap: 20
 		},
 		children: [
-			/* @__PURE__ */ _("style", { children: qa }),
+			/* @__PURE__ */ _("style", { children: Qa }),
 			/* @__PURE__ */ v("div", { children: [
 				/* @__PURE__ */ v("div", {
 					className: "ds-entrada-fila",
@@ -9699,9 +9843,9 @@ function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlace
 							htmlFor: `${c}-correo`,
 							children: o
 						}),
-						!N && /* @__PURE__ */ _(Ya, {
+						!N && /* @__PURE__ */ _(eo, {
 							texto: "Continuar",
-							listo: Ka.test(p.trim())
+							listo: Za.test(p.trim())
 						})
 					]
 				}),
@@ -9740,7 +9884,7 @@ function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlace
 									htmlFor: `${c}-clave`,
 									children: s
 								}),
-								N && /* @__PURE__ */ _(Ya, {
+								N && /* @__PURE__ */ _(eo, {
 									texto: "Entrar",
 									listo: !!y,
 									esperando: t
@@ -9783,7 +9927,7 @@ function Xa({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlace
 	});
 }
 // src/primitivas/CampoClave.jsx
-var Za = /* @__PURE__ */ v("svg", {
+var no = /* @__PURE__ */ v("svg", {
 	width: "18",
 	height: "18",
 	viewBox: "0 0 24 24",
@@ -9798,7 +9942,7 @@ var Za = /* @__PURE__ */ v("svg", {
 		cy: "12",
 		r: "3"
 	})]
-}), Qa = /* @__PURE__ */ v("svg", {
+}), ro = /* @__PURE__ */ v("svg", {
 	width: "18",
 	height: "18",
 	viewBox: "0 0 24 24",
@@ -9810,7 +9954,7 @@ var Za = /* @__PURE__ */ v("svg", {
 	"aria-hidden": !0,
 	children: [/* @__PURE__ */ _("path", { d: "M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.6 3.5M6.1 6.1A17.4 17.4 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.9-1.9" }), /* @__PURE__ */ _("path", { d: "M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18" })]
 });
-function $a({ ayuda: e, ...t }) {
+function io({ ayuda: e, ...t }) {
 	let n = d(), [i, a] = h(!1), [o, s] = h(!1), c = (e) => s(!!e.getModifierState?.("CapsLock"));
 	return /* @__PURE__ */ _(r, {
 		...t,
@@ -9842,12 +9986,12 @@ function $a({ ayuda: e, ...t }) {
 				cursor: "pointer",
 				color: "var(--ds-ink-3)"
 			},
-			children: i ? Qa : Za
+			children: i ? ro : no
 		})
 	});
 }
 // src/Cuenta/PantallaCuenta.jsx
-function eo({ usuario: e, accion: t, angosto: n, figura: r }) {
+function ao({ usuario: e, accion: t, angosto: n, figura: r }) {
 	return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -9901,7 +10045,7 @@ function eo({ usuario: e, accion: t, angosto: n, figura: r }) {
 		]
 	});
 }
-function to({ s: e, esta: t, onIr: n, angosto: r }) {
+function oo({ s: e, esta: t, onIr: n, angosto: r }) {
 	let i = e.peligro;
 	return r ? /* @__PURE__ */ v("button", {
 		type: "button",
@@ -9970,7 +10114,7 @@ function to({ s: e, esta: t, onIr: n, angosto: r }) {
 		}), e.texto]
 	});
 }
-function no({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figura: a = !1, children: o }) {
+function so({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figura: a = !1, children: o }) {
 	let s = G(), c = n.find((e) => e.id === r), l = /* @__PURE__ */ _("nav", {
 		"aria-label": "Secciones de la cuenta",
 		style: {
@@ -9980,7 +10124,7 @@ function no({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figu
 			overflowX: s ? "auto" : "visible",
 			paddingBottom: s ? 4 : 0
 		},
-		children: n.map((e) => /* @__PURE__ */ _(to, {
+		children: n.map((e) => /* @__PURE__ */ _(oo, {
 			s: e,
 			esta: e.id === r,
 			onIr: i,
@@ -9999,7 +10143,7 @@ function no({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figu
 				position: "sticky",
 				top: "var(--ds-reserva-arriba, var(--ds-6))"
 			},
-			children: [/* @__PURE__ */ _(eo, {
+			children: [/* @__PURE__ */ _(ao, {
 				usuario: e,
 				accion: t,
 				angosto: s,
@@ -10026,7 +10170,7 @@ function no({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figu
 	});
 }
 // src/Cuenta/Ajustes.jsx
-var ro = /* @__PURE__ */ _("svg", {
+var co = /* @__PURE__ */ _("svg", {
 	width: "8",
 	height: "13",
 	viewBox: "0 0 8 13",
@@ -10038,7 +10182,7 @@ var ro = /* @__PURE__ */ _("svg", {
 	"aria-hidden": !0,
 	children: /* @__PURE__ */ _("path", { d: "M1.5 1.5 6.5 6.5 1.5 11.5" })
 });
-function io({ id: e, titulo: t, descripcion: n, estado: r, children: i, pie: a }) {
+function lo({ id: e, titulo: t, descripcion: n, estado: r, children: i, pie: a }) {
 	return /* @__PURE__ */ v("section", {
 		id: e,
 		"aria-labelledby": e ? `${e}-titulo` : void 0,
@@ -10095,7 +10239,7 @@ function io({ id: e, titulo: t, descripcion: n, estado: r, children: i, pie: a }
 		]
 	});
 }
-function ao({ children: e, color: t }) {
+function uo({ children: e, color: t }) {
 	return /* @__PURE__ */ _("span", {
 		"aria-hidden": !0,
 		style: {
@@ -10109,7 +10253,7 @@ function ao({ children: e, color: t }) {
 		children: e
 	});
 }
-function oo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i, color: a, onClick: o, valor: s }) {
+function fo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i, color: a, onClick: o, valor: s }) {
 	let c = G(), l = !!o, u = /* @__PURE__ */ v("div", {
 		style: { minWidth: 0 },
 		children: [/* @__PURE__ */ _("div", {
@@ -10128,7 +10272,7 @@ function oo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i,
 			},
 			children: t
 		})]
-	}), d = /* @__PURE__ */ v(g, { children: [i && /* @__PURE__ */ _(ao, {
+	}), d = /* @__PURE__ */ v(g, { children: [i && /* @__PURE__ */ _(uo, {
 		color: a,
 		children: i
 	}), /* @__PURE__ */ _("div", {
@@ -10170,7 +10314,7 @@ function oo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i,
 						color: "var(--ds-ink-3)",
 						lineHeight: 0
 					},
-					children: ro
+					children: co
 				})
 			]
 		}) : /* @__PURE__ */ v("div", {
@@ -10233,7 +10377,7 @@ function oo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i,
 		children: d
 	});
 }
-var so = /* @__PURE__ */ _("svg", {
+var po = /* @__PURE__ */ _("svg", {
 	width: "14",
 	height: "14",
 	viewBox: "0 0 24 24",
@@ -10245,7 +10389,7 @@ var so = /* @__PURE__ */ _("svg", {
 	"aria-hidden": !0,
 	children: /* @__PURE__ */ _("path", { d: "M20 6L9 17l-5-5" })
 });
-function co({ estado: e }) {
+function mo({ estado: e }) {
 	return /* @__PURE__ */ v("span", {
 		role: "status",
 		"aria-live": "polite",
@@ -10259,7 +10403,7 @@ function co({ estado: e }) {
 			fontWeight: 600,
 			color: e === "error" ? "var(--ds-risk)" : e === "guardado" ? "var(--ds-ok)" : "var(--ds-ink-2)"
 		},
-		children: [e === "guardado" && so, e ? {
+		children: [e === "guardado" && po, e ? {
 			guardando: "Guardando…",
 			guardado: "Guardado",
 			error: "No se pudo guardar"
@@ -10267,19 +10411,19 @@ function co({ estado: e }) {
 	});
 }
 // src/Cuenta/CargaFoto.jsx
-var lo = 512;
-function uo(e) {
+var ho = 512;
+function go(e) {
 	return new Promise((t, n) => {
 		let r = URL.createObjectURL(e), i = new Image();
 		i.onload = () => {
 			let e = Math.min(i.naturalWidth, i.naturalHeight), a = document.createElement("canvas");
-			a.width = lo, a.height = lo, a.getContext("2d").drawImage(i, (i.naturalWidth - e) / 2, (i.naturalHeight - e) / 2, e, e, 0, 0, lo, lo), URL.revokeObjectURL(r), a.toBlob((e) => e ? t(new File([e], "foto.jpg", { type: "image/jpeg" })) : n(/* @__PURE__ */ Error("recorte")), "image/jpeg", .88);
+			a.width = ho, a.height = ho, a.getContext("2d").drawImage(i, (i.naturalWidth - e) / 2, (i.naturalHeight - e) / 2, e, e, 0, 0, ho, ho), URL.revokeObjectURL(r), a.toBlob((e) => e ? t(new File([e], "foto.jpg", { type: "image/jpeg" })) : n(/* @__PURE__ */ Error("recorte")), "image/jpeg", .88);
 		}, i.onerror = () => {
 			URL.revokeObjectURL(r), n(/* @__PURE__ */ Error("imagen"));
 		}, i.src = r;
 	});
 }
-function fo({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, error: a, maxMb: o = 5, figura: s = !1 }) {
+function _o({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, error: a, maxMb: o = 5, figura: s = !1 }) {
 	let c = d(), l = m(null), [f, p] = h(null), [g, y] = h(!1), [b, x] = h(null);
 	u(() => () => {
 		f && URL.revokeObjectURL(f);
@@ -10291,7 +10435,7 @@ function fo({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, er
 			if (!/^image\/(png|jpeg|webp)$/.test(e.type)) x("Elige una imagen JPG, PNG o WebP.");
 			else if (e.size > o * 1024 * 1024) x(`La imagen pesa más de ${o} MB. Elige una más ligera.`);
 			else try {
-				let t = await uo(e);
+				let t = await go(e);
 				x(null), p(URL.createObjectURL(t)), n?.(t);
 			} catch {
 				x("No pudimos leer esa imagen. Prueba con otra.");
@@ -10377,7 +10521,7 @@ function fo({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, er
 	});
 }
 // src/Cuenta/ZonaPeligro.jsx
-function po({ titulo: e, descripcion: t, boton: n, consecuencias: i, palabra: a = "BORRAR", pideClave: o = !0, onConfirmar: s, esperando: c = !1, error: l }) {
+function vo({ titulo: e, descripcion: t, boton: n, consecuencias: i, palabra: a = "BORRAR", pideClave: o = !0, onConfirmar: s, esperando: c = !1, error: l }) {
 	let [u, d] = h(!1), [f, p] = h(""), [m, y] = h(""), [b, x] = h({}), S = () => {
 		d(!1), p(""), y(""), x({});
 	};
@@ -10467,7 +10611,7 @@ function po({ titulo: e, descripcion: t, boton: n, consecuencias: i, palabra: a 
 						},
 						children: l
 					}),
-					o && /* @__PURE__ */ _($a, {
+					o && /* @__PURE__ */ _(io, {
 						etiqueta: "Tu contraseña",
 						valor: m,
 						onCambio: y,
@@ -10487,13 +10631,13 @@ function po({ titulo: e, descripcion: t, boton: n, consecuencias: i, palabra: a 
 	});
 }
 // src/primitivas/SelectorPeriodo.jsx
-var mo = (e) => String(e).padStart(2, "0"), ho = (e) => `${e.getFullYear()}-${mo(e.getMonth() + 1)}-${mo(e.getDate())}`, go = (e) => {
+var yo = (e) => String(e).padStart(2, "0"), bo = (e) => `${e.getFullYear()}-${yo(e.getMonth() + 1)}-${yo(e.getDate())}`, xo = (e) => {
 	let [t, n, r] = String(e).slice(0, 10).split("-").map(Number);
 	return new Date(t, n - 1, r);
-}, _o = (e, t) => {
+}, So = (e, t) => {
 	let n = new Date(e);
 	return n.setDate(n.getDate() + t), n;
-}, vo = [
+}, Co = [
 	{
 		clave: "hoy",
 		etiqueta: "Hoy"
@@ -10531,20 +10675,20 @@ var mo = (e) => String(e).padStart(2, "0"), ho = (e) => `${e.getFullYear()}-${mo
 		etiqueta: "Año anterior"
 	}
 ];
-function yo(e, t = /* @__PURE__ */ new Date()) {
-	let n = t instanceof Date ? new Date(t.getFullYear(), t.getMonth(), t.getDate()) : go(t), r = n.getFullYear(), i = n.getMonth(), a, o;
+function wo(e, t = /* @__PURE__ */ new Date()) {
+	let n = t instanceof Date ? new Date(t.getFullYear(), t.getMonth(), t.getDate()) : xo(t), r = n.getFullYear(), i = n.getMonth(), a, o;
 	switch (e) {
 		case "hoy":
 			a = n, o = n;
 			break;
 		case "ayer":
-			a = _o(n, -1), o = a;
+			a = So(n, -1), o = a;
 			break;
 		case "7d":
-			a = _o(n, -6), o = n;
+			a = So(n, -6), o = n;
 			break;
 		case "30d":
-			a = _o(n, -29), o = n;
+			a = So(n, -29), o = n;
 			break;
 		case "mes":
 			a = new Date(r, i, 1), o = new Date(r, i + 1, 0);
@@ -10565,19 +10709,19 @@ function yo(e, t = /* @__PURE__ */ new Date()) {
 			break;
 		default: return null;
 	}
-	let s = vo.find((t) => t.clave === e);
+	let s = Co.find((t) => t.clave === e);
 	return {
 		clave: e,
-		desde: ho(a),
-		hasta: ho(o),
+		desde: bo(a),
+		hasta: bo(o),
 		etiqueta: s?.etiqueta ?? e
 	};
 }
-function bo(e, t) {
+function To(e, t) {
 	return e ? e === t ? Y(e, "media") : `${Y(e, "media")} – ${Y(t, "media")}` : "";
 }
-function xo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "Periodo", estilo: a }) {
-	let o = m(null), [s, c] = h(!1), l = r ?? /* @__PURE__ */ new Date(), u = vo.filter((e) => !n || n.includes(e.clave)), d = e ? yo(e, l) : null;
+function Eo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "Periodo", estilo: a }) {
+	let o = m(null), [s, c] = h(!1), l = r ?? /* @__PURE__ */ new Date(), u = Co.filter((e) => !n || n.includes(e.clave)), d = e ? wo(e, l) : null;
 	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ v("button", {
 		ref: o,
 		type: "button",
@@ -10667,10 +10811,10 @@ function xo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "P
 		etiqueta: i,
 		minAncho: 250,
 		children: u.map((n) => {
-			let r = yo(n.clave, l);
+			let r = wo(n.clave, l);
 			return /* @__PURE__ */ _(Pn, {
 				elegida: n.clave === e,
-				nota: bo(r.desde, r.hasta),
+				nota: To(r.desde, r.hasta),
 				onClick: () => {
 					c(!1), t?.(r);
 				},
@@ -10680,7 +10824,7 @@ function xo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "P
 	})] });
 }
 // src/primitivas/Chip.jsx
-function So({ texto: e, valor: t, onQuitar: n, estilo: r }) {
+function Do({ texto: e, valor: t, onQuitar: n, estilo: r }) {
 	let i = t != null && t !== "" ? `${e}: ${t}` : e;
 	return /* @__PURE__ */ v("span", {
 		style: {
@@ -10755,7 +10899,7 @@ function So({ texto: e, valor: t, onQuitar: n, estilo: r }) {
 		})]
 	});
 }
-function Co({ children: e, activos: t = [], onQuitar: n, onLimpiar: r, resultado: i, estilo: a }) {
+function Oo({ children: e, activos: t = [], onQuitar: n, onLimpiar: r, resultado: i, estilo: a }) {
 	return /* @__PURE__ */ v("div", {
 		role: "search",
 		style: {
@@ -10789,7 +10933,7 @@ function Co({ children: e, activos: t = [], onQuitar: n, onLimpiar: r, resultado
 				gap: "var(--ds-2)",
 				marginTop: "var(--ds-3)"
 			},
-			children: [t.map((e) => /* @__PURE__ */ _(So, {
+			children: [t.map((e) => /* @__PURE__ */ _(Do, {
 				texto: e.texto,
 				valor: e.valor,
 				onQuitar: n ? () => n(e.clave) : void 0
@@ -10813,14 +10957,14 @@ function Co({ children: e, activos: t = [], onQuitar: n, onLimpiar: r, resultado
 	});
 }
 // src/graficas/GraficaLinea.jsx
-var wo = 6.6, To = (e) => [...String(e ?? "")].reduce((e, t) => e + (t >= "A" && t <= "Z" ? 8 : t === " " ? 3.4 : wo), 0), Eo = 140, Do = (e, t) => {
+var ko = 6.6, Ao = (e) => [...String(e ?? "")].reduce((e, t) => e + (t >= "A" && t <= "Z" ? 8 : t === " " ? 3.4 : ko), 0), jo = 140, Mo = (e, t) => {
 	let n = String(e ?? "");
-	if (To(n) <= t) return n;
+	if (Ao(n) <= t) return n;
 	let r = n;
-	for (; r.length > 1 && To(r + "…") > t;) r = r.slice(0, -1);
+	for (; r.length > 1 && Ao(r + "…") > t;) r = r.slice(0, -1);
 	return r.trimEnd() + "…";
 };
-function Oo({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "numero", area: i = !1, apilada: a = !1, meta: o, titulo: s, cero: c = !0, estilo: l, onActivo: d, globo: f = !0 }) {
+function No({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "numero", area: i = !1, apilada: a = !1, meta: o, titulo: s, cero: c = !0, estilo: l, onActivo: d, globo: f = !0 }) {
 	let [g, y] = pi(), [b, x] = h(null), S = m(d);
 	S.current = d, u(() => {
 		S.current?.(b);
@@ -10848,9 +10992,9 @@ function Oo({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 		w
 	]), O = D.flatMap((e) => e.arriba.filter((e) => e !== null));
 	T !== null && O.push(Number(T));
-	let k = O.length > 0 && C > 0, A = k ? Math.min(...O) : 0, j = k ? Math.max(...O) : 1, { marcas: M, min: ee, max: N } = mi(c ? Math.min(0, A) : A, c ? Math.max(0, j) : j, n < 200 ? 3 : 4), P = r === "moneda" ? "monedaCompacta" : r === "numero" ? "compacto" : r, te = e.length > 1 && e.length <= 4 && y >= 420 && !w, F = Math.max(...M.map((e) => String($(e, P)).length)) * wo + 12, ne = te ? Math.min(Eo, Math.max(...e.map((e) => To(e.nombre))) + 14) : 10, I = Math.max(10, y - F - ne), L = n - 10 - 24, R = (e) => F + (C <= 1 ? I / 2 : e / (C - 1) * I), z = hi(ee, N, 10 + L, 10), re = Math.max(3, ...Array.from({ length: C }, (e, n) => String(t[n] ?? n + 1).length)) * wo + 12, ie = Math.max(2, Math.min(y < 420 ? 4 : Infinity, Math.floor(I / re))), ae = Math.max(1, Math.ceil(C / ie)), B = [], V = -Infinity;
+	let k = O.length > 0 && C > 0, A = k ? Math.min(...O) : 0, j = k ? Math.max(...O) : 1, { marcas: M, min: ee, max: N } = mi(c ? Math.min(0, A) : A, c ? Math.max(0, j) : j, n < 200 ? 3 : 4), P = r === "moneda" ? "monedaCompacta" : r === "numero" ? "compacto" : r, te = e.length > 1 && e.length <= 4 && y >= 420 && !w, F = Math.max(...M.map((e) => String($(e, P)).length)) * ko + 12, ne = te ? Math.min(jo, Math.max(...e.map((e) => Ao(e.nombre))) + 14) : 10, I = Math.max(10, y - F - ne), L = n - 10 - 24, R = (e) => F + (C <= 1 ? I / 2 : e / (C - 1) * I), z = hi(ee, N, 10 + L, 10), re = Math.max(3, ...Array.from({ length: C }, (e, n) => String(t[n] ?? n + 1).length)) * ko + 12, ie = Math.max(2, Math.min(y < 420 ? 4 : Infinity, Math.floor(I / re))), ae = Math.max(1, Math.ceil(C / ie)), B = [], V = -Infinity;
 	for (let e = 0; e < C; e += ae) {
-		let n = String(t[e] ?? e + 1).length * wo, r = C > 1 && e === 0 ? "start" : C > 1 && e >= C - 1 ? "end" : "middle", i = r === "start" ? R(e) : r === "end" ? R(e) - n : R(e) - n / 2;
+		let n = String(t[e] ?? e + 1).length * ko, r = C > 1 && e === 0 ? "start" : C > 1 && e >= C - 1 ? "end" : "middle", i = r === "start" ? R(e) : r === "end" ? R(e) - n : R(e) - n / 2;
 		i >= V + 8 && (B.push({
 			i: e,
 			ancla: r
@@ -10988,7 +11132,7 @@ function Oo({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 								fill: "var(--ds-ink-2)",
 								fontWeight: 600
 							},
-							children: [/* @__PURE__ */ _("title", { children: e[t.si].nombre }), Do(e[t.si].nombre, ne - 12)]
+							children: [/* @__PURE__ */ _("title", { children: e[t.si].nombre }), Mo(e[t.si].nombre, ne - 12)]
 						}, t.si));
 					})(),
 					b !== null && /* @__PURE__ */ v("g", {
@@ -11033,7 +11177,7 @@ function Oo({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 	});
 }
 // src/graficas/GraficaDestacada.jsx
-function ko({ titulo: e, serie: t, etiquetas: n = [], formato: r = "numero", unidad: i, resumen: a, valor: o, detalle: s, periodos: c, periodo: l, onPeriodo: u, alto: d = 200, area: f = !0, estilo: p }) {
+function Po({ titulo: e, serie: t, etiquetas: n = [], formato: r = "numero", unidad: i, resumen: a, valor: o, detalle: s, periodos: c, periodo: l, onPeriodo: u, alto: d = 200, area: f = !0, estilo: p }) {
 	let [m, g] = h(null), y = t?.valores || [], b = [...y].reverse().find((e) => e != null), x = m !== null && y[m] !== null && y[m] !== void 0, S = x ? y[m] : o ?? b;
 	return /* @__PURE__ */ v("section", {
 		"aria-label": e,
@@ -11099,7 +11243,7 @@ function ko({ titulo: e, serie: t, etiquetas: n = [], formato: r = "numero", uni
 				},
 				children: x ? n[m] : s
 			}),
-			/* @__PURE__ */ _(Oo, {
+			/* @__PURE__ */ _(No, {
 				series: t ? [t] : [],
 				etiquetas: n,
 				formato: r,
@@ -11115,17 +11259,17 @@ function ko({ titulo: e, serie: t, etiquetas: n = [], formato: r = "numero", uni
 	});
 }
 // src/graficas/GraficaBarras.jsx
-var Ao = 6.6, jo = 4, Mo = 2;
-function No(e, t, n, r, i) {
+var Fo = 6.6, Io = 4, Lo = 2;
+function Ro(e, t, n, r, i) {
 	if (n <= 0 || r <= 0) return "";
-	let a = Math.min(jo, n / 2, r / 2);
+	let a = Math.min(Io, n / 2, r / 2);
 	return i === "arriba" ? `M${e},${t + r} L${e},${t + a} Q${e},${t} ${e + a},${t} L${e + n - a},${t} Q${e + n},${t} ${e + n},${t + a} L${e + n},${t + r} Z` : i === "abajo" ? `M${e},${t} L${e + n},${t} L${e + n},${t + r - a} Q${e + n},${t + r} ${e + n - a},${t + r} L${e + a},${t + r} Q${e},${t + r} ${e},${t + r - a} Z` : i === "derecha" ? `M${e},${t} L${e + n - a},${t} Q${e + n},${t} ${e + n},${t + a} L${e + n},${t + r - a} Q${e + n},${t + r} ${e + n - a},${t + r} L${e},${t + r} Z` : i === "izquierda" ? `M${e + n},${t} L${e + n},${t + r} L${e + a},${t + r} Q${e},${t + r} ${e},${t + r - a} L${e},${t + a} Q${e},${t} ${e + a},${t} Z` : `M${e},${t} h${n} v${r} h${-n} Z`;
 }
-var Po = (e, t) => {
-	let n = String(e ?? ""), r = Math.max(3, Math.floor(t / Ao));
+var zo = (e, t) => {
+	let n = String(e ?? ""), r = Math.max(3, Math.floor(t / Fo));
 	return n.length > r ? `${n.slice(0, r - 1)}…` : n;
 };
-function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: i = !1, etiquetas: a = !1, resaltar: o, alto: s, formato: c = "numero", titulo: l, estilo: u }) {
+function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: i = !1, etiquetas: a = !1, resaltar: o, alto: s, formato: c = "numero", titulo: l, estilo: u }) {
 	let [d, f] = pi(), [p, m] = h(null), g = e ? e.map((e) => e.etiqueta) : t || [], y = e ? [{
 		clave: "valor",
 		nombre: l || "Valor",
@@ -11146,7 +11290,7 @@ function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 		let n = S(t, e);
 		n !== null && (w = Math.max(w, n), C = Math.min(C, n));
 	}
-	let T = b > 0 && x > 0 && y.some((e, t) => g.some((e, n) => S(t, n) !== null)), E = r ? f - Math.min(f * .38, 170) - 10 - (a ? 64 : 12) : 0, D = r ? Math.max(2, Math.min(4, Math.floor(E / 72))) : 4, { marcas: O, min: k, max: A } = mi(C, w, D), j = c === "moneda" ? "monedaCompacta" : c === "numero" ? "compacto" : c, M = s ?? (r ? Math.max(120, b * (x > 1 && !i ? 18 * x + 14 : 34) + 34) : 240), ee = r ? Math.min(f * .38, 170) : 0, N = a ? 64 : 12, P = r ? ee + 10 : Math.max(...O.map((e) => String($(e, j)).length)) * Ao + 12, te = r ? N : 6, F = a && !r ? 18 : 8, ne = y.some((e) => (e.valores || []).some((e) => Number(e) < 0)), I = r ? 22 : 24 + (a && ne ? 16 : 0), L = Math.max(10, f - P - te), R = M - F - I, z = (r ? R : L) / Math.max(1, b), re = z * (r ? .22 : .26), ie = z - re, ae = i || x === 1 ? ie : (ie - Mo * (x - 1)) / x, B = r ? hi(k, A, P, P + L) : hi(k, A, F + R, F), V = B(0), oe = (e) => o == null || o === e ? 1 : .35, se = (e) => {
+	let T = b > 0 && x > 0 && y.some((e, t) => g.some((e, n) => S(t, n) !== null)), E = r ? f - Math.min(f * .38, 170) - 10 - (a ? 64 : 12) : 0, D = r ? Math.max(2, Math.min(4, Math.floor(E / 72))) : 4, { marcas: O, min: k, max: A } = mi(C, w, D), j = c === "moneda" ? "monedaCompacta" : c === "numero" ? "compacto" : c, M = s ?? (r ? Math.max(120, b * (x > 1 && !i ? 18 * x + 14 : 34) + 34) : 240), ee = r ? Math.min(f * .38, 170) : 0, N = a ? 64 : 12, P = r ? ee + 10 : Math.max(...O.map((e) => String($(e, j)).length)) * Fo + 12, te = r ? N : 6, F = a && !r ? 18 : 8, ne = y.some((e) => (e.valores || []).some((e) => Number(e) < 0)), I = r ? 22 : 24 + (a && ne ? 16 : 0), L = Math.max(10, f - P - te), R = M - F - I, z = (r ? R : L) / Math.max(1, b), re = z * (r ? .22 : .26), ie = z - re, ae = i || x === 1 ? ie : (ie - Lo * (x - 1)) / x, B = r ? hi(k, A, P, P + L) : hi(k, A, F + R, F), V = B(0), oe = (e) => o == null || o === e ? 1 : .35, se = (e) => {
 		let t = [], n = (r ? F : P) + e * z + re / 2;
 		if (i) {
 			let r = 0, i = 0, a = [...y.keys()].reverse().find((t) => (S(t, e) ?? 0) > 0), o = [...y.keys()].reverse().find((t) => (S(t, e) ?? 0) < 0);
@@ -11166,7 +11310,7 @@ function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 		} else y.forEach((r, i) => {
 			let a = S(i, e);
 			a !== null && t.push({
-				off: n + i * (ae + Mo),
+				off: n + i * (ae + Lo),
 				grueso: ae,
 				desde: 0,
 				hasta: a,
@@ -11176,13 +11320,13 @@ function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 		});
 		return t;
 	}, ce = (e) => {
-		let t = B(e.desde), n = B(e.hasta), a = e.hasta >= e.desde, o = i && !e.extremo ? Mo : 0;
+		let t = B(e.desde), n = B(e.hasta), a = e.hasta >= e.desde, o = i && !e.extremo ? Lo : 0;
 		if (r) {
 			let r = Math.min(t, n), i = Math.abs(n - t), s = e.extremo ? a ? "derecha" : "izquierda" : "ninguno";
-			return No(a ? r : r + o, e.off, i - o, e.grueso, s);
+			return Ro(a ? r : r + o, e.off, i - o, e.grueso, s);
 		}
 		let s = Math.min(t, n), c = Math.abs(n - t), l = e.extremo ? a ? "arriba" : "abajo" : "ninguno";
-		return a ? No(e.off, s + o, e.grueso, c - o, l) : No(e.off, s, e.grueso, c - o, l);
+		return a ? Ro(e.off, s + o, e.grueso, c - o, l) : Ro(e.off, s, e.grueso, c - o, l);
 	}, le = (e) => y.reduce((t, n, r) => t + (S(r, e) ?? 0), 0), ue = {
 		columnas: ["", ...y.map((e) => e.nombre)],
 		filas: g.map((e, t) => [e, ...y.map((e, n) => $(S(n, t), c))])
@@ -11285,13 +11429,13 @@ function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 									fontSize: 12,
 									fill: "var(--ds-ink-2)"
 								},
-								children: [/* @__PURE__ */ _("title", { children: e }), Po(e, ee)]
+								children: [/* @__PURE__ */ _("title", { children: e }), zo(e, ee)]
 							}) : t % fe === 0 && /* @__PURE__ */ v("text", {
 								x: H(t),
 								y: M - 6,
 								textAnchor: "middle",
 								style: Q,
-								children: [/* @__PURE__ */ _("title", { children: e }), Po(e, z * fe - 4)]
+								children: [/* @__PURE__ */ _("title", { children: e }), zo(e, z * fe - 4)]
 							}),
 							a && (() => {
 								let e = i || x === 1 ? i ? le(t) : S(0, t) : null;
@@ -11361,19 +11505,19 @@ function Fo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 	});
 }
 // src/graficas/Dona.jsx
-var Io = 6;
-function Lo(e, t, n, r, i, a) {
+var Vo = 6;
+function Ho(e, t, n, r, i, a) {
 	let o = (n, r) => [e + n * Math.sin(r), t - n * Math.cos(r)], s = +(a - i > Math.PI), [c, l] = o(r, i), [u, d] = o(r, a), [f, p] = o(n, a), [m, h] = o(n, i);
 	return `M${c},${l} A${r},${r} 0 ${s} 1 ${u},${d} L${f},${p} A${n},${n} 0 ${s} 0 ${m},${h} Z`;
 }
-function Ro({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", tamano: r = 200, grosor: i = 26, titulo: a, estilo: o }) {
+function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", tamano: r = 200, grosor: i = 26, titulo: a, estilo: o }) {
 	let [s, c] = h(null), l = e.map((e, t) => ({
 		...e,
 		propio: e.color,
 		color: e.color || Z(null, t),
 		valor: Number(e.valor)
 	})).filter((e) => Number.isFinite(e.valor) && e.valor > 0), u = l;
-	if (l.length > Io) {
+	if (l.length > Vo) {
 		let e = [...l].sort((e, t) => t.valor - e.valor), t = e.slice(5);
 		u = [...e.slice(0, 5).map((e, t) => ({
 			...e,
@@ -11436,10 +11580,10 @@ function Ro({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 					style: { display: "block" },
 					"aria-label": `${a ? `${a}: ` : ""}${u.map((e) => `${e.etiqueta} ${J(e.valor / d)}`).join(", ")}`,
 					children: u.length === 1 ? /* @__PURE__ */ _("path", {
-						d: `${Lo(f, p, g, m, 0, Math.PI)} ${Lo(f, p, g, m, Math.PI, Math.PI * 2)}`,
+						d: `${Ho(f, p, g, m, 0, Math.PI)} ${Ho(f, p, g, m, Math.PI, Math.PI * 2)}`,
 						fill: u[0].color
 					}) : u.map((e, t) => /* @__PURE__ */ _("path", {
-						d: Lo(f, p, s === t ? g - 3 : g, s === t ? m + 2 : m, x[t].a0, x[t].a1),
+						d: Ho(f, p, s === t ? g - 3 : g, s === t ? m + 2 : m, x[t].a0, x[t].a1),
 						fill: e.color,
 						opacity: s === null || s === t ? 1 : .4,
 						onMouseEnter: () => c(t),
@@ -11571,13 +11715,13 @@ function Ro({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 	});
 }
 // src/graficas/Embudo.jsx
-var zo = [
+var Wo = [
 	5,
 	4,
 	3,
 	2
-], Bo = (e, t) => zo[t <= 1 ? 0 : Math.round(e / (t - 1) * (zo.length - 1))];
-function Vo({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
+], Go = (e, t) => Wo[t <= 1 ? 0 : Math.round(e / (t - 1) * (Wo.length - 1))];
+function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 	let [i, a] = pi(), o = e.filter((e) => Number.isFinite(Number(e.valor))), s = Math.max(0, ...o.map((e) => Number(e.valor))), c = Number(o[0]?.valor), l = a > 0 && a < 460, u = {
 		columnas: [
 			"Etapa",
@@ -11620,7 +11764,7 @@ function Vo({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 						children: /* @__PURE__ */ _("div", { style: {
 							width: `${Math.max(1.5, r / s * 100)}%`,
 							height: "100%",
-							background: `var(--ds-sec-${Bo(n, o.length)})`,
+							background: `var(--ds-sec-${Go(n, o.length)})`,
 							borderRadius: "var(--ds-r-item)",
 							transition: "width var(--ds-t-move) var(--ds-ease)"
 						} })
@@ -11704,8 +11848,8 @@ function Vo({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 	});
 }
 // src/graficas/Cascada.jsx
-var Ho = 6.6, Uo = 4;
-function Wo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r = !0, titulo: i, estilo: a }) {
+var qo = 6.6, Jo = 4;
+function Yo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r = !0, titulo: i, estilo: a }) {
 	let [o, s] = pi(), [c, l] = h(null), u = 0, d = e.map((e) => {
 		let t = Number(e.valor);
 		if (e.tipo === "total") {
@@ -11726,8 +11870,8 @@ function Wo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 			delta: n,
 			total: !1
 		};
-	}), f = d.length > 0, p = d.flatMap((e) => [e.desde, e.hasta]), { marcas: m, min: g, max: y } = mi(Math.min(0, ...p), Math.max(0, ...p), 4), b = n === "moneda" ? "monedaCompacta" : n === "numero" ? "compacto" : n, x = Math.max(...m.map((e) => String($(e, b)).length)) * Ho + 12, S = r ? 20 : 8, C = Math.max(10, s - x - 6), w = t - S - 24, T = C / Math.max(1, d.length), E = T * .62, D = hi(g, y, S + w, S), O = (e) => e.total ? "var(--ds-serie-1)" : e.delta >= 0 ? "var(--ds-ok)" : "var(--ds-risk)", k = (e, t = n) => e.total ? $(e.hasta, t) : `${e.delta > 0 ? "+" : ""}${$(e.delta, t)}`, A = (e, t) => {
-		let n = Math.max(3, Math.floor(t / Ho));
+	}), f = d.length > 0, p = d.flatMap((e) => [e.desde, e.hasta]), { marcas: m, min: g, max: y } = mi(Math.min(0, ...p), Math.max(0, ...p), 4), b = n === "moneda" ? "monedaCompacta" : n === "numero" ? "compacto" : n, x = Math.max(...m.map((e) => String($(e, b)).length)) * qo + 12, S = r ? 20 : 8, C = Math.max(10, s - x - 6), w = t - S - 24, T = C / Math.max(1, d.length), E = T * .62, D = hi(g, y, S + w, S), O = (e) => e.total ? "var(--ds-serie-1)" : e.delta >= 0 ? "var(--ds-ok)" : "var(--ds-risk)", k = (e, t = n) => e.total ? $(e.hasta, t) : `${e.delta > 0 ? "+" : ""}${$(e.delta, t)}`, A = (e, t) => {
+		let n = Math.max(3, Math.floor(t / qo));
 		return e.length > n ? `${e.slice(0, n - 1)}…` : e;
 	}, j = {
 		columnas: [
@@ -11775,7 +11919,7 @@ function Wo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 					style: Q,
 					children: $(e, b)
 				})] }, e)), d.map((e, i) => {
-					let a = x + i * T + (T - E) / 2, o = D(Math.max(e.desde, e.hasta)), s = D(Math.min(e.desde, e.hasta)), u = Math.max(1, s - o), f = e.hasta >= e.desde, p = Math.min(Uo, E / 2, u / 2), m = f ? `M${a},${o + u} L${a},${o + p} Q${a},${o} ${a + p},${o} L${a + E - p},${o} Q${a + E},${o} ${a + E},${o + p} L${a + E},${o + u} Z` : `M${a},${o} L${a + E},${o} L${a + E},${o + u - p} Q${a + E},${o + u} ${a + E - p},${o + u} L${a + p},${o + u} Q${a},${o + u} ${a},${o + u - p} Z`, h = d[i + 1];
+					let a = x + i * T + (T - E) / 2, o = D(Math.max(e.desde, e.hasta)), s = D(Math.min(e.desde, e.hasta)), u = Math.max(1, s - o), f = e.hasta >= e.desde, p = Math.min(Jo, E / 2, u / 2), m = f ? `M${a},${o + u} L${a},${o + p} Q${a},${o} ${a + p},${o} L${a + E - p},${o} Q${a + E},${o} ${a + E},${o + p} L${a + E},${o + u} Z` : `M${a},${o} L${a + E},${o} L${a + E},${o + u - p} Q${a + E},${o + u} ${a + E - p},${o + u} L${a + p},${o + u} Q${a},${o + u} ${a},${o + u - p} Z`, h = d[i + 1];
 					return /* @__PURE__ */ v("g", {
 						tabIndex: 0,
 						style: { outline: "none" },
@@ -11847,21 +11991,21 @@ function Wo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 		})
 	});
 }
-function Go(e) {
+function Xo(e) {
 	let t = e.filter((e) => e != null && Number.isFinite(Number(e))).map(Number);
 	return t.length ? {
 		min: Math.min(...t),
 		max: Math.max(...t)
 	} : null;
 }
-function Ko(e, t) {
+function Zo(e, t) {
 	if (e == null || !Number.isFinite(Number(e)) || !t) return 0;
 	if (t.max === t.min) return 3;
 	let n = (Number(e) - t.min) / (t.max - t.min);
 	return Math.min(5, 1 + Math.floor(n * 5));
 }
-var qo = (e) => `var(--ds-sec-${e})`;
-function Jo({ rango: e, formato: t }) {
+var Qo = (e) => `var(--ds-sec-${e})`;
+function $o({ rango: e, formato: t }) {
 	if (!e) return null;
 	let n = (e.max - e.min) / 5;
 	return /* @__PURE__ */ v("div", {
@@ -11886,7 +12030,7 @@ function Jo({ rango: e, formato: t }) {
 					width: 22,
 					height: 10,
 					borderRadius: "var(--ds-r-mini)",
-					background: qo(i + 1)
+					background: Qo(i + 1)
 				}
 			}, i)),
 			/* @__PURE__ */ _("span", {
@@ -11904,15 +12048,15 @@ function Jo({ rango: e, formato: t }) {
 					width: 10,
 					height: 10,
 					borderRadius: "var(--ds-r-mini)",
-					background: qo(0)
+					background: Qo(0)
 				} }), "Sin dato"]
 			})
 		]
 	});
 }
 // src/graficas/MapaCalor.jsx
-function Yo({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "numero", celdaMinima: i = 28, altoCelda: a = 28, titulo: o, estilo: s }) {
-	let c = m(null), l = d().replace(/:/g, ""), [u, f] = h(null), p = Go(n.flat()), y = Math.min(140, Math.max(36, ...e.map((e) => String(e).length * 7 + 12))), b = (e, t) => n?.[e]?.[t], x = (e, n) => ({
+function es({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "numero", celdaMinima: i = 28, altoCelda: a = 28, titulo: o, estilo: s }) {
+	let c = m(null), l = d().replace(/:/g, ""), [u, f] = h(null), p = Xo(n.flat()), y = Math.min(140, Math.max(36, ...e.map((e) => String(e).length * 7 + 12))), b = (e, t) => n?.[e]?.[t], x = (e, n) => ({
 		x: y + (n + .5) * (c.current ? (c.current.scrollWidth - y) / Math.max(1, t.length) : i),
 		y: 22 + e * (a + 3)
 	}), S = (n, r) => f((i) => {
@@ -12008,7 +12152,7 @@ function Yo({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "nu
 							style: {
 								height: a,
 								borderRadius: "var(--ds-r-mini)",
-								background: qo(Ko(s, p)),
+								background: Qo(Zo(s, p)),
 								boxShadow: o ? "0 0 0 2px var(--ds-ink)" : "none",
 								transition: "box-shadow var(--ds-t-tap) var(--ds-ease-out)"
 							}
@@ -12026,14 +12170,14 @@ function Yo({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "nu
 					valor: $(b(...u), r)
 				}] : []
 			})]
-		}), /* @__PURE__ */ _(Jo, {
+		}), /* @__PURE__ */ _($o, {
 			rango: p,
 			formato: r
 		})] }) : /* @__PURE__ */ _(Si, {})
 	});
 }
 // src/graficas/CalendarioCalor.jsx
-var Xo = 13, Zo = [
+var ts = 13, ns = [
 	"L",
 	"",
 	"M",
@@ -12041,14 +12185,14 @@ var Xo = 13, Zo = [
 	"V",
 	"",
 	""
-], Qo = (e) => {
+], rs = (e) => {
 	if (e instanceof Date) return new Date(e.getFullYear(), e.getMonth(), e.getDate());
 	let [t, n, r] = String(e).slice(0, 10).split("-").map(Number);
 	return new Date(t, n - 1, r);
-}, $o = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
-function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: i, estilo: a }) {
+}, is = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
+function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: i, estilo: a }) {
 	let o = m(null), [s, c] = h(null), { dias: l, semanas: u, mapa: d, rango: y } = p(() => {
-		let r = new Map(e.map((e) => [String(e.fecha).slice(0, 10), e.valor])), i = e.map((e) => Qo(e.fecha)).sort((e, t) => e - t), a = t ? Qo(t) : i[0], o = n ? Qo(n) : i[i.length - 1];
+		let r = new Map(e.map((e) => [String(e.fecha).slice(0, 10), e.valor])), i = e.map((e) => rs(e.fecha)).sort((e, t) => e - t), a = t ? rs(t) : i[0], o = n ? rs(n) : i[i.length - 1];
 		if (!a || !o || o < a) return {
 			dias: [],
 			semanas: 0,
@@ -12059,7 +12203,7 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 		s.setDate(s.getDate() - (s.getDay() + 6) % 7);
 		let c = [];
 		for (let e = new Date(s); e <= o; e.setDate(e.getDate() + 1)) {
-			let t = $o(e);
+			let t = is(e);
 			c.push({
 				fecha: new Date(e),
 				k: t,
@@ -12072,7 +12216,7 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 			dias: c,
 			semanas: Math.ceil(c.length / 7),
 			mapa: r,
-			rango: Go(l)
+			rango: Xo(l)
 		};
 	}, [
 		e,
@@ -12157,9 +12301,9 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 							},
 							children: e.texto
 						}, e.sem)),
-						Zo.map((e, t) => e && /* @__PURE__ */ _("text", {
+						ns.map((e, t) => e && /* @__PURE__ */ _("text", {
 							x: 0,
-							y: 18 + t * 16 + Xo - 2,
+							y: 18 + t * 16 + ts - 2,
 							style: {
 								fontSize: 10,
 								fontWeight: 600,
@@ -12174,10 +12318,10 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 							return /* @__PURE__ */ _("rect", {
 								x: n,
 								y: r,
-								width: Xo,
-								height: Xo,
+								width: ts,
+								height: ts,
 								rx: "3",
-								fill: qo(Ko(e.valor, y)),
+								fill: Qo(Zo(e.valor, y)),
 								stroke: s === t ? "var(--ds-ink)" : "none",
 								strokeWidth: "2",
 								onMouseEnter: () => c(t)
@@ -12187,7 +12331,7 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 				}),
 				/* @__PURE__ */ _(vi, {
 					visible: !!T,
-					x: E.x + Xo / 2,
+					x: E.x + ts / 2,
 					y: E.y,
 					ancho: C,
 					titulo: T ? Y(T.fecha, "larga") : "",
@@ -12197,19 +12341,19 @@ function es({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 					}] : []
 				})
 			]
-		}), /* @__PURE__ */ _(Jo, {
+		}), /* @__PURE__ */ _($o, {
 			rango: y,
 			formato: r
 		})] }) : /* @__PURE__ */ _(Si, {})
 	});
 }
 // src/graficas/Bala.jsx
-var ts = [
+var os = [
 	"var(--ds-line-firm)",
 	"var(--ds-esqueleto-brillo)",
 	"var(--ds-surface-sunk)"
 ];
-function ns({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
+function ss({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 	let { etiqueta: i, valor: a, meta: o, rangos: s = [], menorEsMejor: c = !1, nota: l } = e, u = Number(a), d = Math.max(...[
 		...s,
 		u,
@@ -12218,7 +12362,7 @@ function ns({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 		0,
 		...s.slice(0, 2),
 		d
-	], m = c ? [...ts].reverse() : ts, h = !Number.isFinite(u), g = /* @__PURE__ */ v("div", {
+	], m = c ? [...os].reverse() : os, h = !Number.isFinite(u), g = /* @__PURE__ */ v("div", {
 		style: {
 			position: "relative",
 			height: 22,
@@ -12328,7 +12472,7 @@ function ns({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 		})
 	});
 }
-function rs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) {
+function cs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) {
 	let [a, o] = pi(), s = e || (t ? [t] : []), c = o > 0 && o < 460, l = Math.min(180, Math.max(90, o * .26)), u = {
 		columnas: [
 			"",
@@ -12356,7 +12500,7 @@ function rs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) 
 					display: "grid",
 					gap: c ? 16 : 12
 				},
-				children: s.map((e, t) => /* @__PURE__ */ _(ns, {
+				children: s.map((e, t) => /* @__PURE__ */ _(ss, {
 					item: e,
 					formato: n,
 					angosto: c,
@@ -12367,18 +12511,18 @@ function rs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) 
 	});
 }
 // src/graficas/BarraDistribucion.jsx
-var is = {
+var ls = {
 	ok: "var(--ds-ok)",
 	aviso: "var(--ds-warn)",
 	riesgo: "var(--ds-risk)",
 	neutro: "var(--ds-ink-3)",
 	acento: "var(--ds-accent-trazo)"
 };
-function as({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r = !0, titulo: i, estilo: a }) {
+function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r = !0, titulo: i, estilo: a }) {
 	let [o, s] = pi(), [c, l] = h(null), u = e.map((e, t) => ({
 		...e,
 		valor: Number(e.valor),
-		color: e.color || is[e.tono] || Z(null, t)
+		color: e.color || ls[e.tono] || Z(null, t)
 	})).filter((e) => Number.isFinite(e.valor) && e.valor > 0), d = u.reduce((e, t) => e + t.valor, 0), f = 0, p = u.map((e) => {
 		let t = f + e.valor / 2;
 		return f += e.valor, d ? t / d * s : 0;
@@ -12501,4 +12645,4 @@ function as({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 		})
 	});
 }
-export { Rn as ALTO_CABECERA_MOVIL, Ln as ALTO_DOCK, ia as Actividad, I as Anillo, Cr as Armazon, jn as Aviso, Sn as Azulejo, rs as Bala, bn as Barra, as as BarraDistribucion, Co as BarraFiltros, Er as BarraSeleccion, ae as Barras, M as Bento, H as Boton, Ca as BotonApariencia, a as Buscador, n as CAJA, Pa as CIAN_ZENTRYA, ma as Calendario, es as CalendarioCalor, r as Campo, $a as CampoClave, jr as Campos, fo as CargaFoto, Jr as Cargando, Wo as Cascada, Tr as Casilla, ee as Celda, So as Chip, ne as Cifra, Ei as CuerpoKpi, Ri as Detalles, Ro as Dona, Vo as Embudo, ha as EncabezadoPagina, Xa as EntradaCuenta, t as Envoltura, z as Esqueleto, re as EsqueletoFila, ie as EsqueletoLista, co as EstadoGuardado, Vi as EstadoVacio, un as Fila, oo as FilaAjuste, Oi as FilaKpis, Nn as Flotante, Ar as Formulario, ue as Giro, vi as Globo, Fo as GraficaBarras, ko as GraficaDestacada, Oo as GraficaLinea, Hi as GrupoRetratos, N as Heroe, ao as IconoAjuste, oe as Insignia, Cn as Interruptor, ea as Kanban, La as LETRA_SISTEMA, xn as Lamina, _i as Leyenda, Ki as LineaTiempo, Bi as Llamado, Yo as MapaCalor, bi as MarcoGrafica, R as Medidor, Da as MenuUsuario, yn as Migas, kn as Modal, Sa as ModalApariencia, Na as Notificaciones, Pn as OpcionFlotante, S as PALETAS, vo as PERIODOS, $r as PanelInicio, Ga as PantallaAcceso, no as PantallaCuenta, Zi as Pasos, V as Pastilla, qr as Pestanas, O as ProveedorTema, dn as Retrato, fi as SERIES, ni as SIN_DATO, fn as Seccion, io as SeccionAjustes, ga as Segmentado, e as Selector, wr as SelectorArmazon, _a as SelectorPaleta, xo as SelectorPeriodo, Fa as SimboloZentrya, Si as SinDatos, Ci as Sparkline, j as Superficie, Dr as Tabla, Mi as TarjetaComparativa, Fi as TarjetaEntidad, Di as TarjetaKpi, ji as TarjetaMeta, Ni as TarjetaRanking, Wa as TarjetaVitrina, On as Transicion, di as Variacion, P as Vidrio, po as ZonaPeligro, oi as compacto, Vr as condicion, ti as configurarFormato, zr as correo, Lr as digitos, Y as fecha, li as fechaRelativa, X as formatear, ei as formato, Pr as maximo, Fr as minimo, ai as moneda, Ir as numero, Br as patron, J as porcentaje, yo as rangoPeriodo, Nr as requerido, Rr as soloDigitos, bo as textoRango, G as useAngosto, Bn as useArmazon, Kr as useFiltros, Hr as useFormulario, pn as useMedia, pi as useMedida, k as useTema, ui as variacion };
+export { Rn as ALTO_CABECERA_MOVIL, Ln as ALTO_DOCK, ia as Actividad, I as Anillo, Cr as Armazon, jn as Aviso, Sn as Azulejo, cs as Bala, bn as Barra, us as BarraDistribucion, Oo as BarraFiltros, Er as BarraSeleccion, ae as Barras, M as Bento, H as Boton, Ca as BotonApariencia, a as Buscador, n as CAJA, Pa as CIAN_ZENTRYA, ma as Calendario, as as CalendarioCalor, r as Campo, io as CampoClave, jr as Campos, _o as CargaFoto, Jr as Cargando, Yo as Cascada, Tr as Casilla, ee as Celda, Do as Chip, ne as Cifra, Ei as CuerpoKpi, Ri as Detalles, Uo as Dona, Ko as Embudo, ha as EncabezadoPagina, to as EntradaCuenta, t as Envoltura, z as Esqueleto, re as EsqueletoFila, ie as EsqueletoLista, mo as EstadoGuardado, Vi as EstadoVacio, un as Fila, fo as FilaAjuste, Oi as FilaKpis, Nn as Flotante, Ar as Formulario, ue as Giro, vi as Globo, Bo as GraficaBarras, Po as GraficaDestacada, No as GraficaLinea, Hi as GrupoRetratos, N as Heroe, uo as IconoAjuste, oe as Insignia, Cn as Interruptor, ea as Kanban, La as LETRA_SISTEMA, xn as Lamina, _i as Leyenda, Ki as LineaTiempo, Bi as Llamado, es as MapaCalor, bi as MarcoGrafica, R as Medidor, Da as MenuUsuario, yn as Migas, kn as Modal, Sa as ModalApariencia, Na as Notificaciones, Pn as OpcionFlotante, S as PALETAS, Co as PERIODOS, $r as PanelInicio, Ga as PantallaAcceso, so as PantallaCuenta, Xa as PantallaProductos, Zi as Pasos, V as Pastilla, qr as Pestanas, O as ProveedorTema, dn as Retrato, fi as SERIES, ni as SIN_DATO, fn as Seccion, lo as SeccionAjustes, ga as Segmentado, e as Selector, wr as SelectorArmazon, _a as SelectorPaleta, Eo as SelectorPeriodo, Fa as SimboloZentrya, Si as SinDatos, Ci as Sparkline, j as Superficie, Dr as Tabla, Mi as TarjetaComparativa, Fi as TarjetaEntidad, Di as TarjetaKpi, ji as TarjetaMeta, Ni as TarjetaRanking, Wa as TarjetaVitrina, On as Transicion, di as Variacion, P as Vidrio, vo as ZonaPeligro, oi as compacto, Vr as condicion, ti as configurarFormato, zr as correo, Lr as digitos, Y as fecha, li as fechaRelativa, X as formatear, ei as formato, Pr as maximo, Fr as minimo, ai as moneda, Ir as numero, Br as patron, J as porcentaje, wo as rangoPeriodo, Nr as requerido, Rr as soloDigitos, To as textoRango, G as useAngosto, Bn as useArmazon, Kr as useFiltros, Hr as useFormulario, pn as useMedia, pi as useMedida, k as useTema, ui as variacion };
