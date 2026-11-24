@@ -73,12 +73,13 @@ export const ALTO_CABECERA_MOVIL = 52;
 const ArmazonCtx = createContext({ modo: "topbar", movil: false, fijarModo: () => {} });
 export const useArmazon = () => useContext(ArmazonCtx);
 
-function inicial() {
+/** Lo que la persona eligió en Apariencia; si nunca eligió, el modo con el que arranca el producto. */
+function inicial(porOmision) {
   try {
     const g = localStorage.getItem(LLAVE);
     if (MODOS.includes(g)) return g;
   } catch (e) { /* sin almacenamiento */ }
-  return "topbar";
+  return MODOS.includes(porOmision) ? porOmision : "topbar";
 }
 
 /* ---------------- piezas compartidas ---------------- */
@@ -1056,9 +1057,9 @@ const FLECHA_ATRAS = (
 
 export default function Armazon({
   marca, logo, onInicio, icono, secciones = [], activa, onIr, derecha,
-  inicio, inicioAbierto, onInicioAbierto, migas, modo: modoFijo, vista, children,
+  inicio, inicioAbierto, onInicioAbierto, migas, modo: modoFijo, modoInicial, vista, children,
 }) {
-  const [modo, setModo] = useState(() => modoFijo || inicial());
+  const [modo, setModo] = useState(() => modoFijo || inicial(modoInicial));
   const movil = useAngosto();
 
   /* La vista nueva empieza arriba. Llegar a un expediente a media página
@@ -1070,11 +1071,16 @@ export default function Armazon({
   }, [vista]);
 
   useEffect(() => {
-    if (modoFijo) { setModo(modoFijo); return; }
-    try { localStorage.setItem(LLAVE, modo); } catch (e) { /* sin persistencia */ }
-  }, [modo, modoFijo]);
+    if (modoFijo) setModo(modoFijo);
+  }, [modoFijo]);
 
-  const fijarModo = useCallback((m) => { if (MODOS.includes(m)) setModo(m); }, []);
+  /* Sólo se guarda lo que la persona elige: si se guardara el de arranque, cambiar `modoInicial` después ya no
+     llegaría a nadie que hubiera abierto la app antes (v2.12). */
+  const fijarModo = useCallback((m) => {
+    if (!MODOS.includes(m)) return;
+    setModo(m);
+    try { localStorage.setItem(LLAVE, m); } catch (e) { /* sin persistencia */ }
+  }, []);
 
   /* Las migas entran en la transición con el contenido: son parte de la vista
      —cambian con ella— y dejarlas fuera las haría saltar mientras lo demás

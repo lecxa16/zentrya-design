@@ -154,6 +154,10 @@ quien no, mira. `Escape` y un clic fuera lo cierran, y el foco entra al buscador
 `modo="…"` fija uno y desactiva la preferencia, para una pantalla que sólo tenga sentido de
 una forma.
 
+`modoInicial="…"` (v2.12) es el modo con el que arranca **el producto** mientras la persona no elija otro en
+Apariencia (Tacos Lalo arranca en `sidebar`; sin él, `topbar`). Sólo se guarda lo que la persona elige, así que
+cambiar `modoInicial` llega a todos los que nunca eligieron.
+
 ### En el teléfono, un solo chasis (v1.4)
 
 Debajo de 760 px los tres modos se vuelven **uno**: cabecera compacta de borde a borde (la

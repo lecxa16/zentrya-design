@@ -2881,12 +2881,12 @@ var Fn = "ds-nav", In = [
 	movil: !1,
 	fijarModo: () => {}
 }), Bn = () => l(zn);
-function Vn() {
+function Vn(e) {
 	try {
 		let e = localStorage.getItem(Fn);
 		if (In.includes(e)) return e;
 	} catch {}
-	return "topbar";
+	return In.includes(e) ? e : "topbar";
 }
 var Hn = {
 	background: "var(--ds-frame)",
@@ -4405,25 +4405,27 @@ var Sr = /* @__PURE__ */ _("svg", {
 	style: { flexShrink: 0 },
 	children: /* @__PURE__ */ _("path", { d: "M15 18l-6-6 6-6" })
 });
-function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: d, onInicioAbierto: f, migas: p, modo: m, vista: g, children: y }) {
-	let [b, x] = h(() => m || Vn()), S = G();
+function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: d, onInicioAbierto: f, migas: p, modo: m, modoInicial: g, vista: y, children: b }) {
+	let [x, S] = h(() => m || Vn(g)), C = G();
 	u(() => {
-		g !== void 0 && window.scrollTo({
+		y !== void 0 && window.scrollTo({
 			top: 0,
 			left: 0
 		});
-	}, [g]), u(() => {
-		if (m) x(m);
-		else try {
-			localStorage.setItem(Fn, b);
-		} catch {}
-	}, [b, m]);
-	let C = c((e) => {
-		In.includes(e) && x(e);
-	}, []), w = Array.isArray(p) ? [...xr(i, a, o), ...p] : null, T = w && w.length > 1 ? w[w.length - 2] : null, E = w ? !S && w.length > 1 ? /* @__PURE__ */ _(yn, { ruta: w }) : null : p, D = /* @__PURE__ */ v(On, {
-		vista: g,
-		children: [E, y]
-	}), O = {
+	}, [y]), u(() => {
+		m && S(m);
+	}, [m]);
+	let w = c((e) => {
+		if (In.includes(e)) {
+			S(e);
+			try {
+				localStorage.setItem(Fn, e);
+			} catch {}
+		}
+	}, []), T = Array.isArray(p) ? [...xr(i, a, o), ...p] : null, E = T && T.length > 1 ? T[T.length - 2] : null, D = T ? !C && T.length > 1 ? /* @__PURE__ */ _(yn, { ruta: T }) : null : p, O = /* @__PURE__ */ v(On, {
+		vista: y,
+		children: [D, b]
+	}), k = {
 		marca: e,
 		logo: t,
 		onInicio: n,
@@ -4435,21 +4437,21 @@ function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activ
 		inicio: l,
 		inicioAbierto: d,
 		onInicioAbierto: f,
-		children: D,
-		volver: T?.ir ? {
-			texto: T.texto,
-			ir: T.ir
+		children: O,
+		volver: E?.ir ? {
+			texto: E.texto,
+			ir: E.ir
 		} : null
-	}, k = S ? yr : b === "sidebar" ? dr : b === "dock" ? hr : cr;
+	}, A = C ? yr : x === "sidebar" ? dr : x === "dock" ? hr : cr;
 	return /* @__PURE__ */ _(zn.Provider, {
 		value: {
-			modo: S ? "dock" : b,
-			preferencia: b,
-			movil: S,
-			fijarModo: C,
+			modo: C ? "dock" : x,
+			preferencia: x,
+			movil: C,
+			fijarModo: w,
 			modos: In
 		},
-		children: /* @__PURE__ */ _(k, { ...O })
+		children: /* @__PURE__ */ _(A, { ...k })
 	});
 }
 function wr() {
