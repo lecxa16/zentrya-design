@@ -4615,15 +4615,38 @@ function wr() {
 	});
 }
 // src/primitivas/Seleccion.jsx
-function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1 }) {
-	let i = e === "mixta", a = e === !0 || i;
+function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, texto: r, deshabilitado: i = !1 }) {
+	if (r !== void 0) return /* @__PURE__ */ v("div", {
+		style: {
+			display: "flex",
+			alignItems: "center",
+			gap: "var(--ds-2)",
+			minHeight: 44
+		},
+		children: [/* @__PURE__ */ _(Tr, {
+			marcada: e,
+			onCambio: t,
+			etiqueta: n || r,
+			deshabilitado: i
+		}), /* @__PURE__ */ _("span", {
+			"aria-hidden": !0,
+			onClick: () => !i && t?.(e !== !0),
+			style: {
+				color: "var(--ds-ink)",
+				cursor: i ? "default" : "pointer",
+				userSelect: "none"
+			},
+			children: r
+		})]
+	});
+	let a = e === "mixta", o = e === !0 || a;
 	return /* @__PURE__ */ _("button", {
 		type: "button",
 		role: "checkbox",
-		"aria-checked": i ? "mixed" : !!e,
+		"aria-checked": a ? "mixed" : !!e,
 		"aria-label": n,
 		title: n,
-		disabled: r,
+		disabled: i,
 		onClick: (n) => {
 			n.stopPropagation(), t?.(e !== !0);
 		},
@@ -4635,14 +4658,14 @@ function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1 }
 			padding: 0,
 			flexShrink: 0,
 			borderRadius: "var(--ds-r-mini)",
-			cursor: r ? "not-allowed" : "pointer",
-			border: `1.5px solid ${a ? "var(--ds-accent-trazo)" : "var(--ds-line-firm)"}`,
-			background: a ? "var(--ds-accent)" : "var(--ds-surface-solid)",
+			cursor: i ? "not-allowed" : "pointer",
+			border: `1.5px solid ${o ? "var(--ds-accent-trazo)" : "var(--ds-line-firm)"}`,
+			background: o ? "var(--ds-accent)" : "var(--ds-surface-solid)",
 			color: "var(--ds-ink-on-accent)",
-			opacity: r ? .5 : 1,
+			opacity: i ? .5 : 1,
 			transition: "background var(--ds-t-tap) var(--ds-ease), border-color var(--ds-t-tap) var(--ds-ease)"
 		},
-		children: a && /* @__PURE__ */ _("svg", {
+		children: o && /* @__PURE__ */ _("svg", {
 			width: "13",
 			height: "13",
 			viewBox: "0 0 24 24",
@@ -4652,7 +4675,7 @@ function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1 }
 			strokeLinecap: "round",
 			strokeLinejoin: "round",
 			"aria-hidden": !0,
-			children: /* @__PURE__ */ _("path", { d: i ? "M6 12h12" : "M20 6L9 17l-5-5" })
+			children: /* @__PURE__ */ _("path", { d: a ? "M6 12h12" : "M20 6L9 17l-5-5" })
 		})
 	});
 }
@@ -4714,34 +4737,49 @@ function Er({ cantidad: e = 0, onQuitar: t, children: n, singular: r = "seleccio
 	}) : null;
 }
 // src/primitivas/Tabla.jsx
-function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i = "No hay nada que mostrar.", cargando: a = !1, porPagina: o = 0, seleccion: s, estilo: c }) {
-	let [l, d] = h(1), f = t.length, m = o > 0 && f > o, g = m ? Math.ceil(f / o) : 1;
+function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i = "No hay nada que mostrar.", cargando: a = !1, porPagina: o = 0, seleccion: s, etiqueta: c = "Tabla", estilo: l }) {
+	let [d, f] = h(1), g = m(null), [y, b] = h(!1);
 	u(() => {
-		d((e) => Math.min(Math.max(1, e), Math.max(1, g)));
-	}, [g, f]), u(() => {
-		d(1);
+		let e = g.current;
+		if (!e || typeof ResizeObserver > "u") return;
+		let t = () => b(e.scrollWidth > e.clientWidth + 1);
+		t();
+		let n = new ResizeObserver(t);
+		return n.observe(e), e.firstElementChild && n.observe(e.firstElementChild), () => n.disconnect();
+	}, []);
+	let x = t.length, S = o > 0 && x > o, C = S ? Math.ceil(x / o) : 1;
+	u(() => {
+		f((e) => Math.min(Math.max(1, e), Math.max(1, C)));
+	}, [C, x]), u(() => {
+		f(1);
 	}, [o]);
-	let y = p(() => m ? t.slice((l - 1) * o, l * o) : t, [
+	let w = p(() => S ? t.slice((d - 1) * o, d * o) : t, [
 		t,
-		l,
+		d,
 		o,
-		m
-	]), b = !!(s && n), x = p(() => new Set((s?.elegidos || []).map(String)), [s?.elegidos]), S = p(() => b ? t.map((e) => String(n(e))) : [], [
-		b,
+		S
+	]), T = !!(s && n), E = p(() => new Set((s?.elegidos || []).map(String)), [s?.elegidos]), D = p(() => T ? t.map((e) => String(n(e))) : [], [
+		T,
 		t,
 		n
-	]), C = S.filter((e) => x.has(e)).length, w = C === 0 ? !1 : C === S.length || "mixta", T = () => s.onCambio(w === !0 ? [] : S), E = (e) => s.onCambio(x.has(e) ? [...x].filter((t) => t !== e) : [...x, e]), D = e.length + +!!b, O = f === 0 ? 0 : (l - 1) * o + 1, k = m ? Math.min(l * o, f) : f;
+	]), O = D.filter((e) => E.has(e)).length, k = O === 0 ? !1 : O === D.length || "mixta", A = () => s.onCambio(k === !0 ? [] : D), j = (e) => s.onCambio(E.has(e) ? [...E].filter((t) => t !== e) : [...E, e]), M = e.length + +!!T, ee = x === 0 ? 0 : (d - 1) * o + 1, N = S ? Math.min(d * o, x) : x;
 	return /* @__PURE__ */ v("div", {
-		style: c,
+		style: l,
 		children: [/* @__PURE__ */ _("div", {
+			ref: g,
 			style: { overflowX: "auto" },
+			...y ? {
+				tabIndex: 0,
+				role: "region",
+				"aria-label": `${c} (se desplaza de lado)`
+			} : {},
 			children: /* @__PURE__ */ v("table", {
 				style: {
 					width: "100%",
 					borderCollapse: "collapse",
 					fontFamily: "var(--ds-font)"
 				},
-				children: [/* @__PURE__ */ _("thead", { children: /* @__PURE__ */ v("tr", { children: [b && /* @__PURE__ */ _("th", {
+				children: [/* @__PURE__ */ _("thead", { children: /* @__PURE__ */ v("tr", { children: [T && /* @__PURE__ */ _("th", {
 					scope: "col",
 					style: {
 						width: 36,
@@ -4749,10 +4787,10 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						borderBottom: "1px solid var(--ds-line)"
 					},
 					children: /* @__PURE__ */ _(Tr, {
-						marcada: w,
-						onCambio: T,
-						deshabilitado: S.length === 0,
-						etiqueta: w === !0 ? "Quitar todos" : "Elegir todos"
+						marcada: k,
+						onCambio: A,
+						deshabilitado: D.length === 0,
+						etiqueta: k === !0 ? "Quitar todos" : "Elegir todos"
 					})
 				}), e.map((e) => /* @__PURE__ */ _("th", {
 					scope: "col",
@@ -4771,7 +4809,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 				}, e.clave))] }) }), /* @__PURE__ */ v("tbody", { children: [
 					a && Array.from({ length: Math.max(3, Math.min(o || 6, 8)) }, (t, n) => /* @__PURE__ */ v("tr", {
 						style: { opacity: 1 - n * .1 },
-						children: [b && /* @__PURE__ */ _("td", { style: { borderBottom: "1px solid var(--ds-line)" } }), e.map((e, t) => /* @__PURE__ */ _("td", {
+						children: [T && /* @__PURE__ */ _("td", { style: { borderBottom: "1px solid var(--ds-line)" } }), e.map((e, t) => /* @__PURE__ */ _("td", {
 							style: {
 								padding: "var(--ds-3)",
 								borderBottom: "1px solid var(--ds-line)"
@@ -4793,8 +4831,8 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 							})
 						}, e.clave))]
 					}, `esq-${n}`)),
-					!a && f === 0 && /* @__PURE__ */ _("tr", { children: /* @__PURE__ */ _("td", {
-						colSpan: D,
+					!a && x === 0 && /* @__PURE__ */ _("tr", { children: /* @__PURE__ */ _("td", {
+						colSpan: M,
 						style: {
 							padding: "var(--ds-8) 0",
 							textAlign: "center",
@@ -4803,10 +4841,10 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						},
 						children: i
 					}) }),
-					!a && y.map((t, i) => {
-						let a = !!r, o = b ? String(n(t)) : null, c = b && x.has(o), l = c ? "var(--ds-accent-soft)" : "transparent";
+					!a && w.map((t, i) => {
+						let a = !!r, o = T ? String(n(t)) : null, c = T && E.has(o), l = c ? "var(--ds-accent-soft)" : "transparent";
 						return /* @__PURE__ */ v("tr", {
-							"aria-selected": b ? c : void 0,
+							"aria-selected": T ? c : void 0,
 							onClick: a ? () => r(t) : void 0,
 							style: {
 								cursor: a ? "pointer" : void 0,
@@ -4819,7 +4857,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 							onMouseLeave: a ? (e) => {
 								e.currentTarget.style.background = l;
 							} : void 0,
-							children: [b && /* @__PURE__ */ _("td", {
+							children: [T && /* @__PURE__ */ _("td", {
 								style: {
 									padding: "var(--ds-3) var(--ds-2) var(--ds-3) var(--ds-3)",
 									width: 36,
@@ -4828,7 +4866,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 								},
 								children: /* @__PURE__ */ _(Tr, {
 									marcada: c,
-									onCambio: () => E(o),
+									onCambio: () => j(o),
 									etiqueta: s.etiqueta ? s.etiqueta(t) : "Elegir renglón"
 								})
 							}), e.map((e) => /* @__PURE__ */ _("td", {
@@ -4848,7 +4886,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 					})
 				] })]
 			})
-		}), m && !a && /* @__PURE__ */ v("div", {
+		}), S && !a && /* @__PURE__ */ v("div", {
 			style: {
 				display: "flex",
 				alignItems: "center",
@@ -4867,19 +4905,19 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						fontWeight: 600
 					},
 					children: [
-						O,
+						ee,
 						"–",
-						k,
+						N,
 						" de ",
-						f
+						x
 					]
 				}),
 				/* @__PURE__ */ _("span", { style: { flex: 1 } }),
 				/* @__PURE__ */ _(Or, {
 					texto: "Anterior",
 					hacia: "M15 18l-6-6 6-6",
-					inactivo: l <= 1,
-					onClick: () => d((e) => Math.max(1, e - 1))
+					inactivo: d <= 1,
+					onClick: () => f((e) => Math.max(1, e - 1))
 				}),
 				/* @__PURE__ */ v("span", {
 					className: "ds-num",
@@ -4889,17 +4927,17 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						color: "var(--ds-ink-2)"
 					},
 					children: [
-						l,
+						d,
 						" / ",
-						g
+						C
 					]
 				}),
 				/* @__PURE__ */ _(Or, {
 					texto: "Siguiente",
 					hacia: "M9 18l6-6-6-6",
-					inactivo: l >= g,
+					inactivo: d >= C,
 					derecha: !0,
-					onClick: () => d((e) => Math.min(g, e + 1))
+					onClick: () => f((e) => Math.min(C, e + 1))
 				})
 			]
 		})]
@@ -6279,15 +6317,16 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 			/* @__PURE__ */ v("div", {
 				style: {
 					display: "flex",
+					flexWrap: "wrap",
 					alignItems: "flex-start",
-					gap: 8,
+					gap: "4px 8px",
 					minWidth: 0
 				},
 				children: [
 					/* @__PURE__ */ _("div", {
 						style: {
-							flex: 1,
-							minWidth: 0,
+							flex: "1 1 auto",
+							minWidth: "min-content",
 							fontSize: "var(--ds-t-micro)",
 							fontWeight: 600,
 							letterSpacing: "0.05em",

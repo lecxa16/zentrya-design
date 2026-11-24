@@ -18,16 +18,32 @@
  * `BarraSeleccion`). Exige `claveFila`. La casilla del encabezado elige TODOS los renglones filtrados, no sólo la
  * página visible: quien filtró «inactivos» y pulsa «todos» espera los 40, no los 20 de esta página.
  *   seleccion={{ elegidos: [claves], onCambio: (claves) => …, etiqueta: (fila) => "Elegir a Ana" }}
+ *
+ * Cuando la tabla no cabe y se desplaza de lado (v2.12), su contenedor entra al orden de tabulación como región con
+ * nombre (`etiqueta`, por omisión «Tabla»): sin eso, quien usa teclado no puede ver las columnas de la derecha (axe
+ * `scrollable-region-focusable`, hallado en Tacos Lalo). Si cabe, no agrega una parada de tabulador de más.
  */
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Esqueleto from "./Esqueleto";
 import { Casilla } from "./Seleccion";
 
 export default function Tabla({
   columnas = [], filas = [], claveFila, onFila, vacio = "No hay nada que mostrar.",
-  cargando = false, porPagina = 0, seleccion, estilo,
+  cargando = false, porPagina = 0, seleccion, etiqueta = "Tabla", estilo,
 }) {
   const [pagina, setPagina] = useState(1);
+  const caja = useRef(null);
+  const [desborda, setDesborda] = useState(false);
+  useEffect(() => {
+    const el = caja.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const medir = () => setDesborda(el.scrollWidth > el.clientWidth + 1);
+    medir();
+    const ro = new ResizeObserver(medir);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
   const total = filas.length;
   const paginado = porPagina > 0 && total > porPagina;
   const paginas = paginado ? Math.ceil(total / porPagina) : 1;
@@ -58,7 +74,8 @@ export default function Tabla({
 
   return (
     <div style={estilo}>
-    <div style={{ overflowX: "auto" }}>
+    <div ref={caja} style={{ overflowX: "auto" }}
+      {...(desborda ? { tabIndex: 0, role: "region", "aria-label": `${etiqueta} (se desplaza de lado)` } : {})}>
       <table style={{ width: "100%", borderCollapse: "collapse",
         fontFamily: "var(--ds-font)" }}>
         <thead>

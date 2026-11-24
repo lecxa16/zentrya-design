@@ -78,6 +78,8 @@ puede diseñar.
 | Periodo de consulta | `SelectorPeriodo` (`rangoPeriodo` para calcularlo fuera) | dos `CampoFecha` cuando basta un atajo |
 | Filtros aplicados | `BarraFiltros` + `Chip` | |
 | Menú propio | `Flotante` + `OpcionFlotante` (portal, Escape, flechas) | un `div` absoluto |
+| Elegir un conjunto en un formulario (días, sucursales) | `Casilla texto="Lunes"`: nombre visible que también acciona | una casilla sola con `aria-label` |
+| Imprimir o guardar en PDF | `window.print()`: el sistema ya esconde el armazón; marca filtros y botones con `data-no-imprimir` y lo que solo va en papel con `data-solo-imprimir` | una hoja de estilos de impresión por proyecto |
 
 **¿No está en la tabla?** Se agrega una primitiva, con su comentario de por qué existe. No
 se resuelve dentro de la pantalla.

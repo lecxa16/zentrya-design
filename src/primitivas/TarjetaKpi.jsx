@@ -52,8 +52,11 @@ export function CuerpoKpi({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", minWidth: 0, height: "100%" }}>
-      <div style={{ display: "flex", alignItems: "flex-start", gap: 8, minWidth: 0 }}>
-        <div style={{ flex: 1, minWidth: 0, fontSize: "var(--ds-t-micro)", fontWeight: 600,
+      {/* Si la etiqueta y la pastilla no caben juntas (dos columnas en el teléfono), la pastilla baja a su renglón: la
+          etiqueta nunca se encoge por debajo de su palabra más larga (v2.12; antes «VALORIZADOS» quedaba debajo de la
+          pastilla). */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "4px 8px", minWidth: 0 }}>
+        <div style={{ flex: "1 1 auto", minWidth: "min-content", fontSize: "var(--ds-t-micro)", fontWeight: 600,
           letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--ds-ink-3)",
           lineHeight: 1.35 }}>
           {etiqueta}

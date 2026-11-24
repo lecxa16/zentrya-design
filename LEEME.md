@@ -71,6 +71,13 @@ Carlos (2026-10-27), tras el login tipo Apple: «haz todas» las mejoras basadas
   vio en Tacos Lalo, el primer proyecto con cuatro secciones en el teléfono. `--ds-ink-2` oscuro sube a `#B3B3B3` y
   `#B3ADC4` (4.95 y 4.9 sobre el dock; 8.6 y 8.5 sobre la tarjeta). `npm run contraste` no lo detecta porque el material
   es translúcido: este par se mide con axe en una pantalla real.
+- **v2.12.0 · lo que pidieron los reportes de Tacos Lalo.** (Hechos el 2026-11-05 como una v2.11.0 local que nunca salió: chocaba con la v2.11.0 publicada.)
+  - `Tabla` que no cabe y se desplaza de lado: su contenedor entra al orden de tabulación como región con nombre
+    (`etiqueta`). Antes quien usaba teclado no podía ver las columnas de la derecha (axe `scrollable-region-focusable`).
+  - `TarjetaKpi`/`FilaKpis`: en dos columnas la pastilla de estado baja a su renglón en vez de tapar la etiqueta.
+  - `Casilla texto="…"`: nombre visible que también acciona, para elegir un conjunto en un formulario.
+  - Impresión: el armazón ya no sale en papel; `data-no-imprimir` y `data-solo-imprimir` para filtros, botones y el
+    periodo (ver GUIA.md).
 
 ## Los tres modos de navegación
 

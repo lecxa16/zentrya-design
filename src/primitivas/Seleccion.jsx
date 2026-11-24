@@ -15,7 +15,21 @@ import React from "react";
 import Boton from "./Boton";
 import { useArmazon, ALTO_DOCK } from "../Armazon";
 
-export function Casilla({ marcada = false, onCambio, etiqueta, deshabilitado = false }) {
+/**
+ * `texto` (v2.12): la casilla con su nombre visible al lado, y el nombre también la acciona. Sin él sirve en la columna
+ * de una tabla; para elegir un conjunto en un formulario (días, sucursales) hace falta: sin nombre nadie sabe qué
+ * marca. El lector ya oye el nombre en la casilla, así que el texto va oculto para él (no es un segundo control).
+ */
+export function Casilla({ marcada = false, onCambio, etiqueta, texto, deshabilitado = false }) {
+  if (texto !== undefined) {
+    return (
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--ds-2)", minHeight: 44 }}>
+        <Casilla marcada={marcada} onCambio={onCambio} etiqueta={etiqueta || texto} deshabilitado={deshabilitado} />
+        <span aria-hidden onClick={() => !deshabilitado && onCambio?.(!(marcada === true))}
+          style={{ color: "var(--ds-ink)", cursor: deshabilitado ? "default" : "pointer", userSelect: "none" }}>{texto}</span>
+      </div>
+    );
+  }
   const mixta = marcada === "mixta";
   const llena = marcada === true || mixta;
   return (

@@ -395,3 +395,20 @@
 
 /* La inicial del monograma del Armazón: generada, para que no cuente como texto visible. */
 .ds-monograma::before { content: attr(data-inicial); }
+
+/*
+ * Impresión (v2.12): «Imprimir o guardar PDF» saca solo el contenido. Se esconde lo del armazón (su barra y su
+ * navegación viven fuera de <main>; el EncabezadoPagina está dentro y se queda) y lo marcado [data-no-imprimir]
+ * (filtros, botones). [data-solo-imprimir] sale solo en papel (p. ej. el periodo que en pantalla dice un selector).
+ * El armazón reserva su sitio con márgenes en línea: por eso el !important. Hallado en los reportes de Tacos Lalo.
+ */
+@media screen {
+  [data-solo-imprimir] { display: none; }
+}
+@media print {
+  .ds-root header:not(main header),
+  .ds-root nav:not(main nav),
+  [data-no-imprimir] { display: none !important; }
+  .ds-root main { padding: 0 !important; margin: 0 !important; }
+  .ds-root::before { display: none; }
+}
