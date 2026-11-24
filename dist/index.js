@@ -1,4 +1,5 @@
 import "./estilos.css";
+import "./letras/letras.css";
 import { a as e, i as t, n, r, s as i, t as a } from "./Campo-qQXThDfo.js";
 import o, { createContext as s, useCallback as c, useContext as l, useEffect as u, useId as d, useLayoutEffect as f, useMemo as p, useRef as m, useState as h } from "react";
 import { Fragment as g, jsx as _, jsxs as v } from "react/jsx-runtime";
@@ -337,6 +338,7 @@ function ne({ valor: e, etiqueta: t, nota: n, tono: r = "neutro", tamano: i = "l
 			/* @__PURE__ */ _("div", {
 				className: "ds-num",
 				style: {
+					fontFamily: "var(--ds-font-titulo)",
 					fontSize: F[i],
 					fontWeight: 700,
 					lineHeight: 1.05,
@@ -1864,6 +1866,7 @@ function fn({ titulo: e, nota: t, accion: n, children: r, estilo: i }) {
 					children: [/* @__PURE__ */ _("h2", {
 						style: {
 							margin: 0,
+							fontFamily: "var(--ds-font-titulo)",
 							fontSize: "var(--ds-t-title)",
 							fontWeight: 700,
 							letterSpacing: "-0.03em",
@@ -2574,6 +2577,7 @@ function kn({ abierto: e, onCerrar: t, titulo: n, nota: r, children: i, acciones
 					children: [/* @__PURE__ */ _("h2", {
 						style: {
 							margin: 0,
+							fontFamily: "var(--ds-font-titulo)",
 							fontSize: "var(--ds-t-title)",
 							fontWeight: 700,
 							letterSpacing: "-0.02em",
@@ -2680,6 +2684,7 @@ function jn({ abierto: e, severidad: t = "info", titulo: n, mensaje: r, onCerrar
 				}),
 				/* @__PURE__ */ _("div", {
 					style: {
+						fontFamily: "var(--ds-font-titulo)",
 						fontSize: "var(--ds-t-title)",
 						fontWeight: 700,
 						letterSpacing: "-0.03em",
@@ -4251,6 +4256,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 								translate: "-50% 0",
 								maxWidth: d ? "38%" : "50%",
 								pointerEvents: "none",
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: "var(--ds-t-body)",
 								fontWeight: 600,
 								color: "var(--ds-ink)",
@@ -5000,6 +5006,7 @@ function Ar({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i =
 				children: [/* @__PURE__ */ _("h1", {
 					style: {
 						margin: 0,
+						fontFamily: "var(--ds-font-titulo)",
 						fontSize: "var(--ds-t-display)",
 						fontWeight: 700,
 						letterSpacing: "-0.045em",
@@ -6356,6 +6363,7 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 				children: /* @__PURE__ */ _("div", {
 					className: "ds-num",
 					style: {
+						fontFamily: "var(--ds-font-titulo)",
 						fontSize: hn(m ? "var(--ds-num-m)" : "var(--ds-num-l)", y),
 						fontWeight: 700,
 						lineHeight: 1.05,
@@ -6574,6 +6582,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 						children: /* @__PURE__ */ _("span", {
 							className: "ds-num",
 							style: {
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: "var(--ds-num-m)",
 								fontWeight: 700,
 								letterSpacing: "-0.03em"
@@ -6585,6 +6594,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 						children: [/* @__PURE__ */ _("div", {
 							className: "ds-num",
 							style: {
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: "var(--ds-num-m)",
 								fontWeight: 700,
 								letterSpacing: "-0.03em"
@@ -6616,6 +6626,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 						children: [/* @__PURE__ */ _("span", {
 							className: "ds-num",
 							style: {
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: "var(--ds-num-l)",
 								fontWeight: 700,
 								letterSpacing: "-0.035em",
@@ -6763,6 +6774,7 @@ function Mi({ titulo: e, valores: t = [], formato: n = "numero", opcionesFormato
 								children: /* @__PURE__ */ _("div", {
 									className: "ds-num",
 									style: {
+										fontFamily: "var(--ds-font-titulo)",
 										fontSize: hn(t === 0 ? "var(--ds-num-m)" : "var(--ds-num-s)", X(e.valor, n, r)),
 										fontWeight: 700,
 										letterSpacing: "-0.03em",
@@ -7324,6 +7336,7 @@ function Vi({ titulo: e = "Aún no hay nada aquí", children: t, acciones: n, ic
 			}),
 			/* @__PURE__ */ _("div", {
 				style: {
+					fontFamily: "var(--ds-font-titulo)",
 					fontWeight: 700,
 					letterSpacing: "-0.015em",
 					color: "var(--ds-ink)",
@@ -8382,6 +8395,7 @@ function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, 
 				"aria-live": "polite",
 				style: {
 					margin: 0,
+					fontFamily: "var(--ds-font-titulo)",
 					fontSize: "var(--ds-t-title)",
 					fontWeight: 700,
 					letterSpacing: "-0.03em",
@@ -8608,6 +8622,7 @@ function ha({ titulo: e, descripcion: t, migas: n, meta: r, acciones: i, estilo:
 						ref: c,
 						style: {
 							margin: 0,
+							fontFamily: "var(--ds-font-titulo)",
 							fontSize: o ? "var(--ds-t-display)" : "var(--ds-num-l)",
 							fontWeight: 700,
 							letterSpacing: "-0.02em",
@@ -9611,6 +9626,7 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 						/* @__PURE__ */ _("h1", {
 							style: {
 								margin: s ? "22px 0 0" : "28px 0 0",
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: s ? 28 : 34,
 								lineHeight: 1.12,
 								fontWeight: 600,
@@ -9744,6 +9760,7 @@ function Xa({ marca: e, acciones: t, titulo: n, nota: r, productos: i = [], pie:
 							/* @__PURE__ */ _("h1", {
 								style: {
 									margin: o ? "22px 0 0" : "28px 0 0",
+									fontFamily: "var(--ds-font-titulo)",
 									fontSize: o ? 28 : 34,
 									lineHeight: 1.12,
 									fontWeight: 600,
@@ -10198,6 +10215,7 @@ function so({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figu
 			children: [c && /* @__PURE__ */ _("h1", {
 				style: {
 					margin: s ? "var(--ds-2) 0 0" : 0,
+					fontFamily: "var(--ds-font-titulo)",
 					fontSize: s ? "var(--ds-t-title)" : "var(--ds-num-m)",
 					fontWeight: 700,
 					letterSpacing: "-0.02em",
@@ -11257,6 +11275,7 @@ function Po({ titulo: e, serie: t, etiquetas: n = [], formato: r = "numero", uni
 				},
 				children: [/* @__PURE__ */ _("span", {
 					style: {
+						fontFamily: "var(--ds-font-titulo)",
 						fontSize: "var(--ds-num-l)",
 						fontWeight: 700,
 						letterSpacing: "-0.02em",
@@ -11662,6 +11681,7 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 						/* @__PURE__ */ _("div", {
 							className: "ds-num",
 							style: {
+								fontFamily: "var(--ds-font-titulo)",
 								fontSize: "var(--ds-num-m)",
 								fontWeight: 700,
 								letterSpacing: "-0.03em",

@@ -98,7 +98,7 @@ export default function PantallaCuenta({ usuario, accion, secciones = [], activa
       </aside>
       <div style={{ display: "grid", gap: "var(--ds-6)", minWidth: 0, maxWidth: 760 }}>
         {actual && (
-          <h1 style={{ margin: angosto ? "var(--ds-2) 0 0" : 0, fontSize: angosto ? "var(--ds-t-title)" : "var(--ds-num-m)",
+          <h1 style={{ margin: angosto ? "var(--ds-2) 0 0" : 0, fontFamily: "var(--ds-font-titulo)", fontSize: angosto ? "var(--ds-t-title)" : "var(--ds-num-m)",
             fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.15 }}>{actual.texto}</h1>
         )}
         {children}

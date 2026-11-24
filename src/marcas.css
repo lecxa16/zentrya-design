@@ -311,3 +311,71 @@
 
   --ds-info:  #A3B8D2;  --ds-info-soft:  #1C2735;
 }
+
+/* ---------- Tacos Lalo ---------- */
+/* Marca de producto, no paleta para elegir (entregada 2026-11-24): rojo carmín #8B1E1E (principal), crema #F7F1E4,
+   dorado #C9A96A (acento), café #3A2A1A y gris piedra #B7B1A7. Es la única marca roja: el carmín está a medio camino
+   del riesgo (#CD2121 en claro), así que aquí un estado nunca se dice sólo con color (la Pastilla ya lleva palabra).
+   Letras propias: Montserrat en el texto y Rokkitt (en lugar de Rockwell Bold, por licencia) en títulos y cifras.
+   Sin floración en el lienzo ni degradado en el héroe: papel crema liso y carmín plano, como el letrero (Carlos: nada
+   de decoración sin función). Medido contra el lienzo crema: tinta 12.2 · 7.5 · 5.7; carmín 8.1 como texto y como
+   trazo; crema sobre el carmín 8.1; carmín sobre el dorado suave 7.2. El dorado no sirve como texto en claro (2.0:1):
+   aquí sólo es el fondo suave de lo elegido. */
+[data-ds-marca="tacoslalo"] {
+  --ds-font: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ds-font-titulo: "Rokkitt", Rockwell, "Roboto Slab", Georgia, serif;
+
+  --ds-canvas:        #F7F1E4;
+  --ds-canvas-grad:   none;
+  --ds-frame:         rgba(255,252,245,0.64);
+  --ds-panel:         rgba(250,245,233,0.95);
+
+  --ds-ink:           #3A2A1A;
+  --ds-ink-2:         #5C4A38;
+  --ds-ink-3:         #6E5C49;
+  --ds-ink-on-accent: #F7F1E4;
+
+  --ds-accent:        #8B1E1E;
+  --ds-accent-press:  #721818;
+  --ds-accent-soft:   #EFE4CC;
+  --ds-accent-ring:   rgba(139,30,30,0.28);
+  --ds-accent-tinta:  #8B1E1E;
+  --ds-accent-trazo:  #8B1E1E;
+
+  --ds-hero:          linear-gradient(#8B1E1E, #8B1E1E);
+  --ds-ink-on-hero:   #F7F1E4;
+  --ds-lift-accent: 0 8px 22px -8px rgba(139,30,30,0.40);
+
+  --ds-info:  #8B1E1E;  --ds-info-soft:  #EFE4CC;
+}
+
+/* Oscuro: café casi negro. El relleno sigue siendo el carmín con crema encima (8.1), como el letrero en la noche; lo
+   que se lee como texto o trazo pasa al dorado, que sobre el café da 7.9 en la tarjeta y 8.6 en el lienzo (el carmín
+   ahí daría 2.1). Lo elegido va en carmín profundo con el dorado encima (6.8). Tinta: crema 15.7 · 10.8 · piedra 8.3
+   sobre la tarjeta (#1E1711). */
+[data-ds-theme="dark"][data-ds-marca="tacoslalo"] {
+  --ds-canvas:        #120D09;
+  --ds-canvas-grad:   none;
+  --ds-frame:         rgba(30,23,17,0.74);
+  --ds-panel:         rgba(30,23,17,0.95);
+  --ds-surface-solid: #1E1711;
+
+  --ds-ink:           #F7F1E4;
+  --ds-ink-2:         #D3C9B8;
+  --ds-ink-3:         #B7B1A7;
+  --ds-ink-on-dark:   #F7F1E4;
+  --ds-ink-on-accent: #F7F1E4;
+
+  --ds-accent:        #8B1E1E;
+  --ds-accent-press:  #A32626;
+  --ds-accent-soft:   #3A1D18;
+  --ds-accent-ring:   rgba(201,169,106,0.35);
+  --ds-accent-tinta:  #C9A96A;
+  --ds-accent-trazo:  #C9A96A;
+
+  --ds-hero:          linear-gradient(#8B1E1E, #8B1E1E);
+  --ds-ink-on-hero:   #F7F1E4;
+  --ds-lift-accent: 0 8px 22px -8px rgba(0,0,0,0.60);
+
+  --ds-info:  #C9A96A;  --ds-info-soft:  #3A1D18;
+}

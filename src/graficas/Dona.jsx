@@ -94,7 +94,7 @@ export default function Dona({
                 overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%", whiteSpace: "nowrap" }}>
                 {centro.t}
               </div>
-              <div className="ds-num" style={{ fontSize: "var(--ds-num-m)", fontWeight: 700,
+              <div className="ds-num" style={{ fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-num-m)", fontWeight: 700,
                 letterSpacing: "-0.03em", color: "var(--ds-ink)", lineHeight: 1.1, marginTop: 2,
                 maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {centro.v}

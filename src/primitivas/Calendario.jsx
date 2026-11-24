@@ -135,7 +135,7 @@ export default function Calendario({
   const cabecera = (
     <div style={{ display: "flex", alignItems: "center", gap: "var(--ds-2)", flexWrap: "wrap",
       marginBottom: "var(--ds-4)" }}>
-      <h3 aria-live="polite" style={{ margin: 0, fontSize: "var(--ds-t-title)", fontWeight: 700,
+      <h3 aria-live="polite" style={{ margin: 0, fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-t-title)", fontWeight: 700,
         letterSpacing: "-0.03em", color: "var(--ds-ink)", marginRight: "auto",
         textTransform: "capitalize" }}>
         {titulo}

@@ -9,6 +9,8 @@ import { createRoot } from "react-dom/client";
 import { ProveedorTema, Armazon, MenuUsuario, Notificaciones, SimboloZentrya } from "../src/index.js";
 import DemoAcceso from "./acceso.jsx";
 import DemoProductos from "./productos.jsx";
+// Las letras de marca: en el paquete las carga dist/index.js; aquí el catálogo lee src/.
+import "../src/letras/letras.css";
 
 const modulos = import.meta.glob("./secciones/*.jsx", { eager: true });
 const SECCIONES = Object.values(modulos)
@@ -98,7 +100,11 @@ function Catalogo() {
 const ACCESO = new URLSearchParams(location.search).has("acceso");
 /* `?productos`: la entrada a la suite, también a pantalla completa. */
 const PRODUCTOS = new URLSearchParams(location.search).has("productos");
+/* `?marca=tacoslalo`: una marca de producto que no es paleta (no se ofrece a elegir), fija, como la ve su app. */
+const MARCA = new URLSearchParams(location.search).get("marca") || undefined;
 
 createRoot(document.getElementById("root")).render(
-  <ProveedorTema paletas>{ACCESO ? <DemoAcceso /> : PRODUCTOS ? <DemoProductos /> : <Catalogo />}</ProveedorTema>,
+  <ProveedorTema marca={MARCA} paletas={!MARCA}>
+    {ACCESO ? <DemoAcceso /> : PRODUCTOS ? <DemoProductos /> : <Catalogo />}
+  </ProveedorTema>,
 );

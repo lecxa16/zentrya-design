@@ -1,7 +1,8 @@
 # Sistema de diseño
 
 Lenguaje visual compartido, empaquetado como `@zentrya/design` para cualquier proyecto de
-React. La letra es la del sistema (SF en Apple, desde v2.9) y los estilos se cargan solos al importar.
+React. La letra es la del sistema (SF en Apple, desde v2.9), salvo en una marca que trae la suya (v2.12), y los estilos
+y las letras se cargan solos al importar.
 
 ```jsx
 import { ProveedorTema, Bento, Celda, Heroe, Superficie, Cifra, Boton } from "@zentrya/design";
@@ -19,6 +20,48 @@ Pantalla de referencia construida al 100% con el sistema: `/zentrya/rh`.
 📐 **Para agregar algo nuevo, lee [`GUIA.md`](GUIA.md) primero.** Este archivo dice qué
 existe; la guía dice qué hacer, con las trampas que ya se pagaron y la lista de lo que hay
 que comprobar antes de dar algo por terminado.
+
+## Letra por marca y la marca Tacos Lalo (v2.12)
+
+Una marca ya no sólo cambia colores: también puede traer **su letra de texto y su letra de títulos**.
+
+- `--ds-font` es la letra del texto (como siempre) y **`--ds-font-titulo`** (nuevo) la de los títulos y las cifras
+  protagonistas: el `h1` de `EncabezadoPagina`, `Formulario`, `PantallaCuenta`, `PantallaAcceso` y `PantallaProductos`;
+  el de `Seccion`, `Modal`, `Aviso`, `Calendario` y `EstadoVacio`; el título compacto del teléfono; y la cifra de
+  `Cifra`, `TarjetaKpi`, `TarjetaMeta`, `TarjetaComparativa`, `GraficaDestacada` y el centro de `Dona`. En Zentrya y
+  las demás marcas vale lo mismo que `--ds-font`, así que nada cambia para ellas. Las columnas de números siguen en
+  `--ds-font` (la de títulos puede no traer numerales tabulares).
+- Las letras viajan en el paquete, en `dist/letras/` (woff2 variables, subconjunto latino, con su licencia OFL al
+  lado), y `dist/index.js` las declara solo. **No van dentro de `estilos.css`**: en modo biblioteca Vite las metería en
+  base64 (~80 KB más para todos los productos; por eso se fue Manrope en v2.9). El proyecto que instala el paquete las
+  compila desde `node_modules` y las sirve desde su propio origen: la CSP `font-src 'self'` basta. Declarar una letra
+  no la descarga: el navegador sólo la pide si un texto la usa, y sólo la usa la marca que la nombra.
+- El proyecto no escribe `@font-face` ni nombres de letra: `<ProveedorTema marca="tacoslalo">` y listo. Quien sólo use
+  la hoja (sin React) importa también `@zentrya/design/letras.css`.
+
+**`tacoslalo`**, la marca de Tacos Lalo (entregada 2026-11-24): rojo carmín `#8B1E1E` (principal), crema `#F7F1E4`,
+dorado `#C9A96A` (acento), café `#3A2A1A` y gris piedra `#B7B1A7`. Títulos en **Rokkitt** (la marca pide Rockwell Bold,
+que no se puede incrustar en web por licencia; decidido con Carlos), texto en **Montserrat** (Regular; SemiBold en
+subtítulos y etiquetas, que el sistema ya pone a 600).
+
+| | claro | oscuro |
+|---|---|---|
+| Lienzo | crema `#F7F1E4`, liso | café casi negro `#120D09`, liso |
+| Tinta (sobre el lienzo) | café `#3A2A1A` 12.2 · `#5C4A38` 7.5 · `#6E5C49` 5.7 | crema 17.2 · `#D3C9B8` 11.8 · piedra `#B7B1A7` 9.1 |
+| Relleno (`--ds-accent`) | carmín, crema encima 8.1 | carmín, crema encima 8.1 |
+| Texto teñido y trazo | carmín (8.1 sobre el lienzo) | dorado `#C9A96A` (8.6 sobre el lienzo, 7.9 sobre la tarjeta) |
+| Lo elegido (`--ds-accent-soft`) | dorado suave `#EFE4CC`, carmín encima 7.2 | carmín profundo `#3A1D18`, dorado encima 6.8 |
+| Héroe | carmín plano, crema encima 8.1 | igual |
+
+- **Sin floración ni degradado** (Carlos: nada de decoración sin función): el lienzo es papel crema liso y el héroe
+  carmín plano, como el letrero.
+- **En oscuro el relleno no cambia de color**: el botón sigue carmín con crema, como el letrero de noche. Lo que se lee
+  como texto o línea pasa al dorado, porque el carmín sobre el café daría 2.1:1.
+- **El dorado no es texto en claro** (2.0:1 sobre el crema): ahí sólo es el fondo de lo elegido.
+- **Es la única marca roja.** Las paletas evitan el rojo porque es el color del riesgo; esta marca es la de un cliente y
+  no se elige. El carmín (oscuro, apagado) se distingue del riesgo `#CD2121`, pero en esta marca un estado nunca se
+  dice sólo con color (la `Pastilla` ya lleva palabra).
+- Catálogo: `?marca=tacoslalo` (la marca fija, sin selector de paleta).
 
 ## La entrada a la suite (v2.11)
 
@@ -442,13 +485,15 @@ ahí el contraste no está en juego.
 El mismo sistema puede vestir a otro producto. `<ProveedorTema marca="nykza">` pone
 `data-ds-marca` en el elemento raíz y `marcas.css` redefine **sólo** los tokens de
 identidad: lienzo, tinta, acento y héroe. Estados, series, radios, espacios y movimiento no
-cambian. Claro y oscuro siguen existiendo dentro de cada marca. Sin `marca` se ve Zentrya.
+cambian. Claro y oscuro siguen existiendo dentro de cada marca. Sin `marca` se ve Zentrya. Desde la v2.12 una marca
+también puede traer su letra (`--ds-font` y `--ds-font-titulo`; ver «Letra por marca»).
 En el catálogo se recorren con el selector de paleta de la barra (ver «Paletas»).
 
 | Marca | Producto | Acento claro / oscuro |
 |---|---|---|
 | `nykza` (v1.2) | Nykza | negro / blanco |
 | `workos` (v1.4) | Zentrya Work OS | violeta `#6D3FD9` / `#B79CFF` |
+| `tacoslalo` (v2.12) | Tacos Lalo | carmín `#8B1E1E` / relleno carmín, texto y trazo dorado `#C9A96A`; trae letra propia (Rokkitt + Montserrat) |
 
 Una marca clara obligó a separar los **tres oficios del acento**, que con un teal oscuro
 cabían en un solo color:
@@ -611,7 +656,8 @@ Fucsia sale del «Pop Pink» de los colores clave 2027 de WGSN/Coloro (a ~35° d
 pérdida). Pizarra es la sobria: azul grisáceo tipo zinc, distinta de Océano (saturado) y de Grafito (neutro).
 
 **Sin rojo, verde ni ámbar**, a propósito: ya significan riesgo, bien y aviso (pérdida, ganancia y alerta en
-finanzas), y un acento de esos colores se confundiría con un estado. Una paleta nueva cambia sólo identidad
+finanzas), y un acento de esos colores se confundiría con un estado. (La marca `tacoslalo` es carmín porque es la
+de un cliente; no se ofrece como paleta.) Una paleta nueva cambia sólo identidad
 (acento con sus tres oficios, lienzo, héroe e `info`) y se mide igual que una marca: texto ≥ 4.5 sobre lienzo,
 tarjeta y `accent-soft` en los dos temas, trazo ≥ 3, y el blanco del héroe ≥ 4.5 en su tono más claro.
 
@@ -631,18 +677,21 @@ no se distingue de una elección. Para volver a seguir al sistema basta borrar `
 
 ## Tipografía
 
-**Manrope** variable, auto-hospedada (40 KB, pesos 400–800). Se eligió por sus numerales
-tabulares: este sistema muestra cifras en columna todo el día, y ahí una geométrica bonita
-de números anchos estorba más de lo que aporta.
+La **letra del sistema** (SF en Apple, desde v2.9; antes Manrope auto-hospedada) en `--ds-font`, y en
+`--ds-font-titulo` la de títulos y cifras protagonistas, que en Zentrya es la misma. Una marca puede traer las suyas
+(v2.12, ver «Letra por marca»). Las cifras en columna llevan `ds-num` (numerales tabulares) y van en `--ds-font`.
 
 | Uso | Token |
 |---|---|
-| Cifra protagonista | `--ds-num-xl` · 800 |
-| Cifra de tarjeta | `--ds-num-l` / `--ds-num-m` · 800 |
-| Título de pantalla | `--ds-t-display` · 800 |
-| Título de sección | `--ds-t-title` · 800 |
-| Cuerpo | `--ds-t-body` · 500 |
-| Etiqueta | `--ds-t-micro` · 600, versalitas |
+| Cifra protagonista | `--ds-font-titulo` · `--ds-num-xl` · 700 |
+| Cifra de tarjeta | `--ds-font-titulo` · `--ds-num-l` / `--ds-num-m` · 700 |
+| Título de pantalla | `--ds-font-titulo` · `--ds-t-display` · 700 |
+| Título de sección | `--ds-font-titulo` · `--ds-t-title` · 700 |
+| Cuerpo | `--ds-font` · `--ds-t-body` · 400 |
+| Etiqueta y subtítulo | `--ds-font` · `--ds-t-micro` / `--ds-t-small` · 600 |
+
+`cabe()` supone que un numeral mide como mucho 0.62 em: una letra de títulos más ancha haría que la cifra se saliera de
+su columna. Rokkitt a 700 mide 0.56; Montserrat, 0.69 (por eso las cifras de Tacos Lalo van en Rokkitt).
 
 **Sin eyebrows.** El título carga su propio peso; `Seccion` lo acompaña con una regla que se
 desvanece.
@@ -812,7 +861,7 @@ Tokens nuevos: `--ds-serie-1…6` (series, por tema), `--ds-sec-0…5` (rampa de
 ## Para llevarlo a otro proyecto
 
 1. Instalar el paquete con la versión fija (el tag):
-   `npm install github:lecxa16/zentrya-design#v2.10.0`
+   `npm install github:lecxa16/zentrya-design#v2.12.0`
 2. Tener React 18 o más nuevo. Nada más: desde la v2.10 MUI, emotion y dayjs vienen dentro
    del paquete (ver «La capa de MUI»).
 3. Envolver la app en `<ProveedorTema>`.
@@ -821,8 +870,8 @@ Tokens nuevos: `--ds-serie-1…6` (series, por tema), `--ds-sec-0…5` (rampa de
 
 Para actualizar, se cambia el tag en `package.json` y se vuelve a instalar. Una versión
 nueva se publica así: cambiar `src/`, subir `version` en `package.json`, `npm run build`,
-commitear **también `dist/`** (los proyectos instalan lo compilado, no compilan nada) y
-crear el tag `vX.Y.Z`.
+commitear **también `dist/`** (los proyectos instalan lo compilado, no compilan nada; las letras de
+marca salen en `dist/letras/`) y crear el tag `vX.Y.Z`.
 
 ## Lo que este sistema rechaza
 

@@ -185,7 +185,7 @@ export default function PantallaAcceso({ marca, lema, titulo, nota, error, child
           width: "100%", maxWidth: 380, display: "grid", justifyItems: "center", textAlign: "center",
         }}>
           <SimboloQueSeDibuja tamano={angosto ? 56 : 64} />
-          <h1 style={{ margin: angosto ? "22px 0 0" : "28px 0 0", fontSize: angosto ? 28 : 34, lineHeight: 1.12,
+          <h1 style={{ margin: angosto ? "22px 0 0" : "28px 0 0", fontFamily: "var(--ds-font-titulo)", fontSize: angosto ? 28 : 34, lineHeight: 1.12,
             fontWeight: 600, letterSpacing: "-0.015em", textWrap: "balance" }}>{titulo}</h1>
           {(nota || lema) && (
             <p style={{ margin: "10px 0 0", fontSize: 17, lineHeight: 1.45, color: "var(--ds-ink-2)",

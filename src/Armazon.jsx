@@ -965,7 +965,7 @@ function ModoMovil({
         <span aria-hidden style={{
           position: "absolute", left: "50%", bottom: 0, height: ALTO_CABECERA_MOVIL, display: "flex", alignItems: "center",
           translate: "-50% 0", maxWidth: volver ? "38%" : "50%", pointerEvents: "none",
-          fontSize: "var(--ds-t-body)", fontWeight: 600, color: "var(--ds-ink)",
+          fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-t-body)", fontWeight: 600, color: "var(--ds-ink)",
           overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
           opacity: tituloBarra ? 1 : 0, transition: "opacity var(--ds-t-state) var(--ds-ease)",
         }}>{tituloBarra}</span>

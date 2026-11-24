@@ -148,7 +148,7 @@ export default function Modal({
             onPointerCancel: soltar } : null)}
             style={{ padding: hoja ? "var(--ds-2) var(--ds-5) 0" : "var(--ds-5) var(--ds-5) 0", flexShrink: 0,
               paddingRight: derecha ? 64 : undefined, touchAction: hoja ? "none" : undefined }}>
-            <h2 style={{ margin: 0, fontSize: "var(--ds-t-title)", fontWeight: 700,
+            <h2 style={{ margin: 0, fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-t-title)", fontWeight: 700,
               letterSpacing: "-0.02em", color: "var(--ds-ink)" }}>{titulo}</h2>
             {nota && (
               <p style={{ margin: "5px 0 0", fontSize: "var(--ds-t-small)",
@@ -221,7 +221,7 @@ export function Aviso({ abierto, severidad = "info", titulo, mensaje, onCerrar, 
             <path d={cfg.d} />
           </svg>
         </div>
-        <div style={{ fontSize: "var(--ds-t-title)", fontWeight: 700,
+        <div style={{ fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-t-title)", fontWeight: 700,
           letterSpacing: "-0.03em", color: "var(--ds-ink)" }}>
           {titulo || cfg.titulo}
         </div>

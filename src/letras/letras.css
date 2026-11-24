@@ -1,0 +1,38 @@
+/**
+ * LETRAS DE MARCA (v2.12) — las que una marca trae en lugar de la del sistema.
+ *
+ * Declarar una letra no la descarga: el navegador sólo pide el archivo cuando un texto la usa, y sólo la marca que la
+ * nombra en `--ds-font` / `--ds-font-titulo` (marcas.css) la usa. Zentrya y las demás marcas siguen con la del sistema
+ * y no bajan nada.
+ *
+ * No se compilan dentro de estilos.css: en modo biblioteca Vite mete todo recurso como base64 en la hoja, y eran ~80 KB
+ * más para cada producto (por eso se fue Manrope en v2.9). Viajan como archivos en dist/letras/ y el proyecto los sirve
+ * desde su propio origen: la CSP `font-src 'self'` basta.
+ *
+ * Subconjunto latino (español completo, $ y %), variables de 100 a 900. Licencia SIL OFL 1.1: sus textos van al lado
+ * (*-OFL.txt) y viajan con las letras.
+ */
+
+/* Tacos Lalo: Rokkitt hace de Rockwell Bold (la letra de su marca, que no se puede incrustar en web por licencia;
+   decidido con Carlos, 2026-11-24). Sin `tnum`: va en títulos y cifras protagonistas, no en columnas. */
+@font-face {
+  font-family: "Rokkitt";
+  src: url("./Rokkitt-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Tacos Lalo: Montserrat, Regular en el texto y SemiBold en subtítulos y etiquetas. Trae `tnum`: las columnas de
+   cifras se alinean igual que con la del sistema. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("./Montserrat-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

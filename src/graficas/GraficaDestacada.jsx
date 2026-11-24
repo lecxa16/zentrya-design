@@ -42,7 +42,7 @@ export default function GraficaDestacada({
         {viendo ? titulo : resumen ? `${titulo} · ${resumen}` : titulo}
       </div>
       <div className="ds-num" style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 2 }}>
-        <span style={{ fontSize: "var(--ds-num-l)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1,
+        <span style={{ fontFamily: "var(--ds-font-titulo)", fontSize: "var(--ds-num-l)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1,
           color: "var(--ds-ink)" }}>{cifra === undefined ? "—" : fmt(cifra, formato)}</span>
         {unidad && <span style={{ fontSize: "var(--ds-t-body)", fontWeight: 600, color: "var(--ds-ink-2)" }}>{unidad}</span>}
       </div>

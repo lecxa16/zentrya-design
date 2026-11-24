@@ -80,7 +80,7 @@ export default function PantallaProductos({ marca, acciones, titulo, nota, produ
         <div style={{ width: "100%", maxWidth: 980 }}>
           <div className="ds-acceso-columna" style={{ display: "grid", justifyItems: "center", textAlign: "center" }}>
             <SimboloQueSeDibuja tamano={angosto ? 56 : 64} />
-            <h1 style={{ margin: angosto ? "22px 0 0" : "28px 0 0", fontSize: angosto ? 28 : 34, lineHeight: 1.12,
+            <h1 style={{ margin: angosto ? "22px 0 0" : "28px 0 0", fontFamily: "var(--ds-font-titulo)", fontSize: angosto ? 28 : 34, lineHeight: 1.12,
               fontWeight: 600, letterSpacing: "-0.015em", textWrap: "balance" }}>{titulo}</h1>
             {nota && (
               <p style={{ margin: "10px 0 0", fontSize: 17, lineHeight: 1.45, color: "var(--ds-ink-2)",

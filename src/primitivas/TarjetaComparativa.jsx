@@ -61,7 +61,7 @@ export default function TarjetaComparativa({
               ) : (
                 <div style={CONTENEDOR_CIFRA}>
                   <div className="ds-num" style={{
-                    fontSize: cabe(i === 0 ? "var(--ds-num-m)" : "var(--ds-num-s)", formatear(v.valor, formato, opcionesFormato)), fontWeight: 700,
+                    fontFamily: "var(--ds-font-titulo)", fontSize: cabe(i === 0 ? "var(--ds-num-m)" : "var(--ds-num-s)", formatear(v.valor, formato, opcionesFormato)), fontWeight: 700,
                     letterSpacing: "-0.03em", lineHeight: 1.15, marginTop: 4,
                     color: v.valor === null || v.valor === undefined ? "var(--ds-ink-3)"
                       : i === 0 ? "var(--ds-ink)" : "var(--ds-ink-2)",

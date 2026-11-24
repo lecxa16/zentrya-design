@@ -79,6 +79,7 @@ puede diseñar.
 | Filtros aplicados | `BarraFiltros` + `Chip` | |
 | Menú propio | `Flotante` + `OpcionFlotante` (portal, Escape, flechas) | un `div` absoluto |
 | Elegir un conjunto en un formulario (días, sucursales) | `Casilla texto="Lunes"`: nombre visible que también acciona | una casilla sola con `aria-label` |
+| Un título o una cifra protagonista en una pieza nueva | `fontFamily: "var(--ds-font-titulo)"` (v2.12): sigue a la letra de títulos de la marca | la letra del texto, o un nombre de letra escrito a mano |
 | Imprimir o guardar en PDF | `window.print()`: el sistema ya esconde el armazón; marca filtros y botones con `data-no-imprimir` y lo que solo va en papel con `data-solo-imprimir` | una hoja de estilos de impresión por proyecto |
 
 **¿No está en la tabla?** Se agrega una primitiva, con su comentario de por qué existe. No
@@ -132,6 +133,8 @@ Cada una costó una sesión encontrarla. Están medidas, no supuestas.
 | Un selector se queda en blanco tras elegir | Se puso «Todas» como opción con `valor: ""`, y `""` es justo el caso que el componente reserva para «sin elegir» | Pasar `vacio="Todas"` y sacarla de `opciones` |
 | Una cuadrícula «cabe» en el teléfono pero no se lee | No desbordar no es ser legible: siete columnas en 375 px dan celdas de 38 px y el texto se recorta en silencio | `useAngosto` y **otra forma** (lista por día), no la misma con letra más chica. Medir el ancho del contenido, no sólo el del documento |
 | Una tarjeta con `height: 100%` se monta sobre la fila de abajo | `Superficie`/`Heroe` eran `content-box`: el relleno se sumaba a la altura de la celda | Desde v1.3.1 son `border-box`; en una pieza propia, `boxSizing: "border-box"` |
+| Con una marca de letra propia, un título sale con la letra del texto | La pieza no usa `--ds-font-titulo` | Títulos y cifras protagonistas con `--ds-font-titulo`; columnas de números con `--ds-font` y `ds-num` |
+| Una marca con letra propia infla `estilos.css` para todos | En modo biblioteca Vite mete en base64 todo `url()` de la hoja | La letra va en `src/letras/` y sale como archivo en `dist/letras/` (lo hace `vite.config.js`) |
 | Una lista pierde sus filtros al volver de un detalle | El estado vive en `useState` y la pantalla se desmonta | `useFiltros(nombre, porOmisión)` |
 
 ## 4.1 Reglas de las gráficas
@@ -159,6 +162,9 @@ Cada una costó una sesión encontrarla. Están medidas, no supuestas.
 - [ ] ¿Se recorre con **teclado**, y `Escape` cierra lo que se abre?
 - [ ] ¿Los cuatro niveles de tinta pasan **AA** donde los puse? Medido, no estimado.
 - [ ] Si toqué `tokens.css` o `marcas.css`: ¿`npm run contraste` en verde? (texto sobre acento y sobre cada `-soft`)
+- [ ] Si una marca trae letra: woff2 (subconjunto latino) y su licencia en `src/letras/`, su `@font-face` en
+      `letras.css`, `--ds-font` / `--ds-font-titulo` en su bloque de `marcas.css`; nunca en el proyecto. ¿La cifra cabe
+      con esa letra (numeral ≤ 0.62 em)?
 - [ ] ¿**Cero errores** de consola?
 - [ ] ¿Algún color, radio o sombra escrito a mano? Si sí, va al sistema.
 

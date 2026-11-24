@@ -31,7 +31,7 @@ export default function EstadoVacio({
         <div aria-hidden style={{ display: "grid", placeItems: "center", color: "var(--ds-ink-3)", lineHeight: 1,
           fontSize: compacto ? 32 : 48, fontWeight: 300, marginBottom: compacto ? 2 : 6 }}>{icono}</div>
       )}
-      <div style={{ fontWeight: 700, letterSpacing: "-0.015em", color: "var(--ds-ink)",
+      <div style={{ fontFamily: "var(--ds-font-titulo)", fontWeight: 700, letterSpacing: "-0.015em", color: "var(--ds-ink)",
         fontSize: compacto ? "var(--ds-t-body)" : "var(--ds-t-title)" }}>
         {titulo}
       </div>

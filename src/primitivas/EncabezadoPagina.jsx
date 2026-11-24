@@ -48,7 +48,7 @@ export default function EncabezadoPagina({
       }}>
         <div style={{ flex: 1, minWidth: 0 }}>
           <h1 ref={h1} style={{
-            margin: 0, fontSize: angosto ? "var(--ds-t-display)" : "var(--ds-num-l)", fontWeight: 700,
+            margin: 0, fontFamily: "var(--ds-font-titulo)", fontSize: angosto ? "var(--ds-t-display)" : "var(--ds-num-l)", fontWeight: 700,
             letterSpacing: "-0.02em", lineHeight: 1.1, color: "var(--ds-ink)",
             overflowWrap: "anywhere",
           }}>

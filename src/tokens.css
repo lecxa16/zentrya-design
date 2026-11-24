@@ -118,6 +118,11 @@
      Roboto en Android. Antes era Manrope auto-hospedada; con SF no se usaba y eran 40 KB de más. */
   --ds-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI Variable", "Segoe UI",
     Roboto, "Helvetica Neue", sans-serif;
+  /* La letra de los títulos y de las cifras protagonistas (v2.12): encabezados de página, de sección y de modal, y la
+     cifra de Cifra, TarjetaKpi y compañía. En Zentrya es la misma del texto; una marca con letra de títulos propia
+     (Tacos Lalo: Rokkitt) la cambia aquí sin tocar el resto. Las columnas de números siguen en `--ds-font`: la de
+     títulos puede no traer numerales tabulares. Su ancho de cifra no debe pasar de 0.62 em (lo que supone `cabe()`). */
+  --ds-font-titulo: var(--ds-font);
   /* La cifra es la protagonista de este sistema: tiene su propia escala. */
   --ds-num-xl: 3.4rem;  --ds-num-l: 2.3rem;  --ds-num-m: 1.6rem;  --ds-num-s: 1.15rem;
   /* Escala de Apple (HIG): Large Title 34 · Title 2 22 · Subheadline 15 (el cuerpo de una app densa) ·
