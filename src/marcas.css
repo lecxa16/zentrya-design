@@ -350,9 +350,10 @@
 }
 
 /* Oscuro: café casi negro. El relleno sigue siendo el carmín con crema encima (8.1), como el letrero en la noche; lo
-   que se lee como texto o trazo pasa al dorado, que sobre el café da 7.9 en la tarjeta y 8.6 en el lienzo (el carmín
-   ahí daría 2.1). Lo elegido va en carmín profundo con el dorado encima (6.8). Tinta: crema 15.7 · 10.8 · piedra 8.3
-   sobre la tarjeta (#1E1711). */
+   que se lee como texto o trazo pasa al dorado (el carmín ahí daría 2.1). El trazo es el dorado de la marca (8.6 sobre
+   el lienzo); el texto teñido, un dorado un punto más claro (#D4B67A): con el de la marca, la pestaña activa del dock
+   sobre el material con contenido debajo (#47413C medido por axe) daba 4.48; éste da 5.2, y 9.1 sobre la tarjeta y
+   7.9 sobre lo elegido (carmín profundo). Tinta: crema 15.7 · 10.8 · piedra 8.3 sobre la tarjeta (#1E1711). */
 [data-ds-theme="dark"][data-ds-marca="tacoslalo"] {
   --ds-canvas:        #120D09;
   --ds-canvas-grad:   none;
@@ -370,12 +371,12 @@
   --ds-accent-press:  #A32626;
   --ds-accent-soft:   #3A1D18;
   --ds-accent-ring:   rgba(201,169,106,0.35);
-  --ds-accent-tinta:  #C9A96A;
+  --ds-accent-tinta:  #D4B67A;
   --ds-accent-trazo:  #C9A96A;
 
   --ds-hero:          linear-gradient(#8B1E1E, #8B1E1E);
   --ds-ink-on-hero:   #F7F1E4;
   --ds-lift-accent: 0 8px 22px -8px rgba(0,0,0,0.60);
 
-  --ds-info:  #C9A96A;  --ds-info-soft:  #3A1D18;
+  --ds-info:  #D4B67A;  --ds-info-soft:  #3A1D18;
 }

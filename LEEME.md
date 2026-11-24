@@ -49,14 +49,18 @@ subtítulos y etiquetas, que el sistema ya pone a 600).
 | Lienzo | crema `#F7F1E4`, liso | café casi negro `#120D09`, liso |
 | Tinta (sobre el lienzo) | café `#3A2A1A` 12.2 · `#5C4A38` 7.5 · `#6E5C49` 5.7 | crema 17.2 · `#D3C9B8` 11.8 · piedra `#B7B1A7` 9.1 |
 | Relleno (`--ds-accent`) | carmín, crema encima 8.1 | carmín, crema encima 8.1 |
-| Texto teñido y trazo | carmín (8.1 sobre el lienzo) | dorado `#C9A96A` (8.6 sobre el lienzo, 7.9 sobre la tarjeta) |
-| Lo elegido (`--ds-accent-soft`) | dorado suave `#EFE4CC`, carmín encima 7.2 | carmín profundo `#3A1D18`, dorado encima 6.8 |
+| Texto teñido (`--ds-accent-tinta`) | carmín (8.1 sobre el lienzo) | dorado claro `#D4B67A` (9.9 sobre el lienzo, 9.1 sobre la tarjeta, 5.2 en el dock con contenido debajo) |
+| Trazo (`--ds-accent-trazo`) | carmín | dorado de la marca `#C9A96A` (8.6 sobre el lienzo) |
+| Lo elegido (`--ds-accent-soft`) | dorado suave `#EFE4CC`, carmín encima 7.2 | carmín profundo `#3A1D18`, dorado claro encima 7.9 |
 | Héroe | carmín plano, crema encima 8.1 | igual |
 
 - **Sin floración ni degradado** (Carlos: nada de decoración sin función): el lienzo es papel crema liso y el héroe
   carmín plano, como el letrero.
 - **En oscuro el relleno no cambia de color**: el botón sigue carmín con crema, como el letrero de noche. Lo que se lee
-  como texto o línea pasa al dorado, porque el carmín sobre el café daría 2.1:1.
+  como texto o línea pasa al dorado, porque el carmín sobre el café daría 2.1:1. El texto usa un dorado un punto más
+  claro que el de la marca: con `#C9A96A`, la pestaña activa del dock sobre el material translúcido con contenido
+  debajo medía 4.48:1 en axe (Tacos Lalo, catálogos en el teléfono); `npm run contraste` no lo ve porque el material es
+  translúcido.
 - **El dorado no es texto en claro** (2.0:1 sobre el crema): ahí sólo es el fondo de lo elegido.
 - **Es la única marca roja.** Las paletas evitan el rojo porque es el color del riesgo; esta marca es la de un cliente y
   no se elige. El carmín (oscuro, apagado) se distingue del riesgo `#CD2121`, pero en esta marca un estado nunca se
@@ -493,7 +497,7 @@ En el catálogo se recorren con el selector de paleta de la barra (ver «Paletas
 |---|---|---|
 | `nykza` (v1.2) | Nykza | negro / blanco |
 | `workos` (v1.4) | Zentrya Work OS | violeta `#6D3FD9` / `#B79CFF` |
-| `tacoslalo` (v2.12) | Tacos Lalo | carmín `#8B1E1E` / relleno carmín, texto y trazo dorado `#C9A96A`; trae letra propia (Rokkitt + Montserrat) |
+| `tacoslalo` (v2.12) | Tacos Lalo | carmín `#8B1E1E` / relleno carmín, texto dorado `#D4B67A` y trazo dorado `#C9A96A`; trae letra propia (Rokkitt + Montserrat) |
 
 Una marca clara obligó a separar los **tres oficios del acento**, que con un teal oscuro
 cabían en un solo color:
