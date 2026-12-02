@@ -21,6 +21,10 @@
  * se desplaza unos pixeles con el ratón, sólo mientras se mueve. Con
  * «reducir movimiento» todo aparece ya dibujado. `error` sacude el formulario
  * una vez cada que cambia, para que el fallo se sienta además de leerse.
+ *
+ * v2.13 (Carlos, 2026-12-01, Tacos Lalo: «que solo aparezca el logo de tacos lalo… otra variante en vez de la z de
+ * zentrya»; el proyecto es de Lecxa, no de Zentrya): `simbolo` pone el logo del producto al centro en lugar del
+ * símbolo de Zentrya, y entonces tampoco se dibuja la Z grabada de fondo. Sin `simbolo`, todo sigue igual.
  */
 import React, { useEffect, useRef, useState } from "react";
 import { useAngosto } from "./ancho";
@@ -136,10 +140,12 @@ export function TarjetaVitrina({ titulo, cifra, detalle, children, ancho = 260 }
   );
 }
 
-export default function PantallaAcceso({ marca, lema, titulo, nota, error, children, pie }) {
+export default function PantallaAcceso({ marca, simbolo, lema, titulo, nota, error, children, pie }) {
   const angosto = useAngosto();
   const zRef = useRef(null);
   const [golpe, setGolpe] = useState(0);
+  /* Un producto con logo propio (p. ej. de Lecxa) no lleva marcas de Zentrya: ni el símbolo ni la Z de fondo. */
+  const conZ = simbolo == null;
 
   /* Cada error nuevo sacude una vez. Se alterna entre dos animaciones iguales
      para reiniciarla sin desmontar el formulario (perdería el foco y lo escrito). */
@@ -155,7 +161,7 @@ export default function PantallaAcceso({ marca, lema, titulo, nota, error, child
   };
 
   return (
-    <main onPointerMove={angosto ? undefined : mover}
+    <main onPointerMove={angosto || !conZ ? undefined : mover}
       style={{
         position: "relative", isolation: "isolate", overflow: "hidden",
         minHeight: "100dvh", boxSizing: "border-box", display: "grid", gridTemplateRows: "auto 1fr auto",
@@ -165,7 +171,7 @@ export default function PantallaAcceso({ marca, lema, titulo, nota, error, child
 
       {/* La Z grande, tenue, a la izquierda de la columna (termina 56 px antes de ella).
           Sólo donde cabe: en una pantalla angosta quedaría debajo del formulario. */}
-      {!angosto && (
+      {!angosto && conZ && (
         <div ref={zRef} aria-hidden className="ds-z-capa" style={{
           position: "absolute", zIndex: -1, pointerEvents: "none",
           top: "16%", bottom: "9%", left: "-6%", right: "calc(50% + 256px)",
@@ -184,7 +190,7 @@ export default function PantallaAcceso({ marca, lema, titulo, nota, error, child
         <div className="ds-acceso-columna" style={{
           width: "100%", maxWidth: 380, display: "grid", justifyItems: "center", textAlign: "center",
         }}>
-          <SimboloQueSeDibuja tamano={angosto ? 56 : 64} />
+          {conZ ? <SimboloQueSeDibuja tamano={angosto ? 56 : 64} /> : simbolo}
           <h1 style={{ margin: angosto ? "22px 0 0" : "28px 0 0", fontFamily: "var(--ds-font-titulo)", fontSize: angosto ? 28 : 34, lineHeight: 1.12,
             fontWeight: 600, letterSpacing: "-0.015em", textWrap: "balance" }}>{titulo}</h1>
           {(nota || lema) && (

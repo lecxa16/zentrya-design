@@ -9558,15 +9558,15 @@ function Wa({ titulo: e, cifra: t, detalle: n, children: r, ancho: i = 260 }) {
 		]
 	});
 }
-function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie: o }) {
-	let s = G(), c = m(null), [l, d] = h(0);
+function Ga({ marca: e, simbolo: t, lema: n, titulo: r, nota: i, error: a, children: o, pie: s }) {
+	let c = G(), l = m(null), [d, f] = h(0), p = t == null;
 	return u(() => {
-		i && d((e) => e + 1);
-	}, [i]), /* @__PURE__ */ v("main", {
-		onPointerMove: s ? void 0 : (e) => {
-			if (!c.current || e.pointerType !== "mouse" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+		a && f((e) => e + 1);
+	}, [a]), /* @__PURE__ */ v("main", {
+		onPointerMove: c || !p ? void 0 : (e) => {
+			if (!l.current || e.pointerType !== "mouse" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 			let t = e.clientX / window.innerWidth - .5, n = e.clientY / window.innerHeight - .5;
-			c.current.style.transform = `translate3d(${(-t * 22).toFixed(1)}px, ${(-n * 16).toFixed(1)}px, 0)`;
+			l.current.style.transform = `translate3d(${(-t * 22).toFixed(1)}px, ${(-n * 16).toFixed(1)}px, 0)`;
 		},
 		style: {
 			position: "relative",
@@ -9581,8 +9581,8 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 		},
 		children: [
 			/* @__PURE__ */ _("style", { children: Ia }),
-			!s && /* @__PURE__ */ _("div", {
-				ref: c,
+			!c && p && /* @__PURE__ */ _("div", {
+				ref: l,
 				"aria-hidden": !0,
 				className: "ds-z-capa",
 				style: {
@@ -9601,7 +9601,7 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 					display: "flex",
 					alignItems: "center",
 					gap: 10,
-					padding: s ? "18px 20px" : "24px 32px",
+					padding: c ? "18px 20px" : "24px 32px",
 					fontSize: 15,
 					fontWeight: 600,
 					letterSpacing: "-0.01em"
@@ -9611,8 +9611,8 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 			/* @__PURE__ */ _("div", {
 				style: {
 					display: "grid",
-					placeItems: s ? "start center" : "center",
-					padding: s ? "12px 20px 32px" : "24px 32px 48px"
+					placeItems: c ? "start center" : "center",
+					padding: c ? "12px 20px 32px" : "24px 32px 48px"
 				},
 				children: /* @__PURE__ */ v("div", {
 					className: "ds-acceso-columna",
@@ -9624,20 +9624,20 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 						textAlign: "center"
 					},
 					children: [
-						/* @__PURE__ */ _(Ua, { tamano: s ? 56 : 64 }),
+						p ? /* @__PURE__ */ _(Ua, { tamano: c ? 56 : 64 }) : t,
 						/* @__PURE__ */ _("h1", {
 							style: {
-								margin: s ? "22px 0 0" : "28px 0 0",
+								margin: c ? "22px 0 0" : "28px 0 0",
 								fontFamily: "var(--ds-font-titulo)",
-								fontSize: s ? 28 : 34,
+								fontSize: c ? 28 : 34,
 								lineHeight: 1.12,
 								fontWeight: 600,
 								letterSpacing: "-0.015em",
 								textWrap: "balance"
 							},
-							children: n
+							children: r
 						}),
-						(r || t) && /* @__PURE__ */ _("p", {
+						(i || n) && /* @__PURE__ */ _("p", {
 							style: {
 								margin: "10px 0 0",
 								fontSize: 17,
@@ -9646,28 +9646,28 @@ function Ga({ marca: e, lema: t, titulo: n, nota: r, error: i, children: a, pie:
 								textWrap: "pretty",
 								maxWidth: 360
 							},
-							children: r || t
+							children: i || n
 						}),
 						/* @__PURE__ */ _("div", {
 							style: {
 								width: "100%",
-								marginTop: s ? 28 : 36,
+								marginTop: c ? 28 : 36,
 								textAlign: "left",
-								animation: l ? `${l % 2 ? "ds-sacude-a" : "ds-sacude-b"} 420ms var(--ds-ease-out)` : void 0
+								animation: d ? `${d % 2 ? "ds-sacude-a" : "ds-sacude-b"} 420ms var(--ds-ease-out)` : void 0
 							},
-							children: a
+							children: o
 						})
 					]
 				})
 			}),
-			o && /* @__PURE__ */ _("footer", {
+			s && /* @__PURE__ */ _("footer", {
 				style: {
-					padding: s ? "16px 20px 24px" : "20px 32px 28px",
+					padding: c ? "16px 20px 24px" : "20px 32px 28px",
 					textAlign: "center",
 					fontSize: 13,
 					color: "var(--ds-ink-2)"
 				},
-				children: o
+				children: s
 			})
 		]
 	});

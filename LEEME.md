@@ -602,13 +602,18 @@ de adentro bajaba de 4.5:1 (lo cachó axe en las etiquetas del modal de borrar).
 
 ## Pantalla de acceso (v2.8: a la manera de Apple)
 
-`<PantallaAcceso marca titulo nota pie error><EntradaCuenta …/></PantallaAcceso>`: el login de todos los productos.
+`<PantallaAcceso marca simbolo titulo nota pie error><EntradaCuenta …/></PantallaAcceso>`: el login de todos los productos.
 Carlos (2026-10-27): el héroe con tarjetas «se veía muy de IA genérico… implementa un login tipo Apple». Una sola
 columna centrada, sin panel de color ni tarjeta: arriba a la izquierda el nombre del producto (`marca`); al centro el
 símbolo de Zentrya dibujándose, el título (`titulo`), una línea (`nota`, o `lema`) y el formulario; abajo `pie`. Detrás,
 en pantallas anchas, la Z grabada en siete líneas finas, tenue, a la izquierda de la columna, color `accent-trazo`.
 La letra es la del sistema (`LETRA_SISTEMA`: SF en Apple). Demo: `?acceso` en el catálogo (contraseña «demo»).
 `vitrina` ya no se pinta; `TarjetaVitrina` se sigue exportando para no romper importaciones.
+
+**`simbolo`** (v2.13): el logo del producto al centro, en lugar del símbolo de Zentrya; con él tampoco se dibuja la Z
+grabada de fondo. Para los productos que no son de Zentrya (los de Lecxa, como Tacos Lalo: «que solo aparezca el logo
+de tacos lalo», Carlos, 2026-12-01). Es un nodo (normalmente un `<img>` con su `alt`); el tamaño lo pone el producto.
+Si el logo ya trae el nombre, no hace falta `marca` arriba a la izquierda.
 
 **`<EntradaCuenta onEntrar esperando error recordar enlaces correoInicial />`** (v2.8): correo y contraseña en un solo
 grupo. Primero el correo con una flecha dentro («Continuar»); al continuar se despliega la contraseña debajo y la
