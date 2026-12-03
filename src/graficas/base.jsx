@@ -157,9 +157,12 @@ export function Globo({ x, y, ancho, titulo, renglones = [], visible }) {
  * los valores exactos y la única que sirve a quien no distingue colores o
  * usa lector de pantalla.
  */
-export function VistaTabla({ columnas, filas }) {
+export function VistaTabla({ columnas, filas, desplazable = true }) {
+  /* `desplazable={false}`: quien la envuelve ya pone el desplazamiento (y el foco); dos contenedores con scroll
+     anidados dejan uno sin teclado (axe: scrollable-region-focusable). */
+  const Envoltura = desplazable ? "div" : React.Fragment;
   return (
-    <div style={{ overflowX: "auto" }}>
+    <Envoltura {...(desplazable ? { style: { overflowX: "auto" } } : {})}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "var(--ds-font)",
         fontSize: "var(--ds-t-small)" }}>
         <thead>
@@ -190,7 +193,7 @@ export function VistaTabla({ columnas, filas }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </Envoltura>
   );
 }
 
@@ -198,7 +201,7 @@ export function VistaTabla({ columnas, filas }) {
  * Marco común de toda gráfica: botón «Ver tabla», leyenda y el contenido.
  * La gráfica pasa su `tabla` ({columnas, filas}) y el marco decide qué ver.
  */
-export function MarcoGrafica({ titulo, series, formaLeyenda, tabla, children, estilo, alto }) {
+export function MarcoGrafica({ titulo, series, formaLeyenda, tabla, children, estilo, alto, altoMaxTabla }) {
   const [verTabla, setVerTabla] = useState(false);
   return (
     <figure style={{ margin: 0, minWidth: 0, ...estilo }} aria-label={titulo}>
@@ -220,7 +223,12 @@ export function MarcoGrafica({ titulo, series, formaLeyenda, tabla, children, es
         </div>
       )}
       {verTabla && tabla
-        ? <div style={{ minHeight: alto }}><VistaTabla {...tabla} /></div>
+        ? (altoMaxTabla
+          /* Una tabla de cientos de renglones (una dispersión) no empuja la página: se desplaza dentro, a lo alto y a
+             lo ancho en un solo contenedor, y por eso entra con el teclado (axe: scrollable-region-focusable). */
+          ? <div role="region" tabIndex={0} aria-label={titulo ? `${titulo}: tabla` : "Tabla de la gráfica"}
+              style={{ minHeight: alto, maxHeight: altoMaxTabla, overflow: "auto" }}><VistaTabla {...tabla} desplazable={false} /></div>
+          : <div style={{ minHeight: alto }}><VistaTabla {...tabla} /></div>)
         : children}
     </figure>
   );

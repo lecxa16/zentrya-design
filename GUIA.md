@@ -63,6 +63,7 @@ puede diseñar.
 | Tendencia sin ejes | `Sparkline` | |
 | Serie en el tiempo | `GraficaLinea` (≤ 6 series, `meta`, `area`) | dos ejes verticales: **nunca**; dos gráficas |
 | Comparar categorías | `GraficaBarras` (`horizontal` para nombres largos, `apiladas`, `resaltar`) | |
+| Dónde caen muchos casos sobre dos medidas (pagos, proveedores, unidades) | `GraficaDispersion` (≤ 3 series, fecha o número en X, `referencias`) | unir con línea puntos que no son una serie en el tiempo |
 | Partes de un todo | `Dona` (≤ 6 + «Otros») o `BarraDistribucion` (una barra 100 %) | pastel con 12 rebanadas |
 | Conversión por etapas | `Embudo` | |
 | Del ingreso a la utilidad | `Cascada` | barras sueltas que no suman |

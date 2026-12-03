@@ -21,6 +21,24 @@ Pantalla de referencia construida al 100% con el sistema: `/zentrya/rh`.
 existe; la guía dice qué hacer, con las trampas que ya se pagaron y la lista de lo que hay
 que comprobar antes de dar algo por terminado.
 
+## Dispersión (v2.14)
+
+Carlos (2026-12-03), para el reporte de plazo ponderado de Tesorería: «agrega gráficas de dispersión de pagos».
+`GraficaDispersion` pinta un punto por caso con una medida en cada eje: pagos por fecha y monto, proveedores por días de
+crédito y monto pagado. Hasta tres series (los tres primeros colores, como manda `tokens.css`; lo demás va a «Otros» en
+gris). El eje X es número o fecha (`formatoX="fecha"`, AAAA-MM-DD, contado por día de calendario). `referencias` traza
+metas o promedios punteados en cualquiera de los dos ejes. Globo con el punto más cercano al cursor o al dedo, flechas
+para recorrer de izquierda a derecha, y su tabla se desplaza dentro (cientos de renglones no empujan la página).
+
+```jsx
+<GraficaDispersion titulo="Pagos en el tiempo" formatoX="fecha" formatoY="moneda" ejeX="Fecha de pago" ejeY="Monto"
+  referencias={[{ eje: "x", valor: "2026-11-15", texto: "Corte" }]}
+  series={[{ nombre: "CAMPER", puntos: [{ x: "2026-11-03", y: 125000, etiqueta: "Proveedor", detalle: [{ nombre: "Pago", valor: "P-1" }] }] }]} />
+```
+
+También: la leyenda de `Dona` recorta los nombres largos con «…» en vez de salirse del teléfono, y `MarcoGrafica`
+acepta `altoMaxTabla` (la tabla se desplaza dentro, en un solo contenedor con foco).
+
 ## Letra por marca y la marca Tacos Lalo (v2.12)
 
 Una marca ya no sólo cambia colores: también puede traer **su letra de texto y su letra de títulos**.
@@ -854,7 +872,7 @@ pieza con datos de ejemplo de varios giros y seis tableros completos armados só
 | Formato | `moneda`, `porcentaje`, `compacto`, `fecha`, `fechaRelativa`, `variacion`, `formatear`, `formato.numero`, `configurarFormato` (es-MX y MXN por omisión) |
 | Tarjetas | `TarjetaKpi`, `FilaKpis`, `TarjetaMeta`, `TarjetaComparativa`, `TarjetaRanking`, `TarjetaEntidad`, `Variacion` |
 | Datos | `Detalles`, `Llamado`, `EstadoVacio`, `GrupoRetratos` |
-| Gráficas | `Sparkline`, `GraficaLinea`, `GraficaBarras`, `Dona`, `Embudo`, `Cascada`, `MapaCalor`, `CalendarioCalor`, `Bala`, `BarraDistribucion` |
+| Gráficas | `Sparkline`, `GraficaLinea`, `GraficaBarras`, `GraficaDispersion`, `Dona`, `Embudo`, `Cascada`, `MapaCalor`, `CalendarioCalor`, `Bala`, `BarraDistribucion` |
 | Operación | `LineaTiempo`, `Pasos`, `Kanban`, `Actividad`, `Calendario` |
 | Estructura | `EncabezadoPagina`, `Segmentado`, `SelectorPeriodo`, `BarraFiltros`, `Chip`, `Flotante` |
 

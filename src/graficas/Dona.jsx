@@ -108,7 +108,9 @@ export default function Dona({
           </div>
           {/* La leyenda es también el control de teclado: cada renglón se
               enfoca y resalta su rebanada. */}
-          <div role="list" style={{ flex: "1 1 180px", minWidth: 0, display: "grid", gap: 2 }}>
+          {/* minmax(0, 1fr): sin él, la columna mide lo que el nombre más largo y la leyenda se sale de un
+              teléfono en vez de recortar con «…» (v2.14, un proveedor «…, S.A. de C.V.» en Tesorería). */}
+          <div role="list" style={{ flex: "1 1 180px", minWidth: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 2 }}>
             {rebanadas.map((d, i) => (
               <div role="listitem" key={i} tabIndex={0}
                 onMouseEnter={() => setActivo(i)} onMouseLeave={() => setActivo(null)}

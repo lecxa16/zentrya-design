@@ -300,18 +300,18 @@ function P({ children: e, interactivo: t = !1, estilo: n, ...r }) {
 	});
 }
 // src/primitivas/Cifra.jsx
-var te = {
+var F = {
 	neutro: "var(--ds-ink)",
 	acento: "var(--ds-accent-tinta)",
 	ok: "var(--ds-ok)",
 	aviso: "var(--ds-warn)",
 	riesgo: "var(--ds-risk)"
-}, F = {
+}, I = {
 	m: "var(--ds-num-m)",
 	l: "var(--ds-num-l)",
 	xl: "var(--ds-num-xl)"
 };
-function ne({ valor: e, etiqueta: t, nota: n, tono: r = "neutro", tamano: i = "l", icono: a, alineacion: o = "left", estilo: s }) {
+function te({ valor: e, etiqueta: t, nota: n, tono: r = "neutro", tamano: i = "l", icono: a, alineacion: o = "left", estilo: s }) {
 	return /* @__PURE__ */ v("div", {
 		style: {
 			minWidth: 0,
@@ -339,11 +339,11 @@ function ne({ valor: e, etiqueta: t, nota: n, tono: r = "neutro", tamano: i = "l
 				className: "ds-num",
 				style: {
 					fontFamily: "var(--ds-font-titulo)",
-					fontSize: F[i],
+					fontSize: I[i],
 					fontWeight: 700,
 					lineHeight: 1.05,
 					letterSpacing: "-0.035em",
-					color: te[r],
+					color: F[r],
 					marginTop: 2
 				},
 				children: e
@@ -360,7 +360,7 @@ function ne({ valor: e, etiqueta: t, nota: n, tono: r = "neutro", tamano: i = "l
 	});
 }
 // src/primitivas/Anillo.jsx
-function I({ valor: e = 0, tamano: t = 132, grosor: n = 10, tono: r = "var(--ds-accent-trazo)", pista: i = "var(--ds-surface-sunk)", children: a, animar: o = !0 }) {
+function L({ valor: e = 0, tamano: t = 132, grosor: n = 10, tono: r = "var(--ds-accent-trazo)", pista: i = "var(--ds-surface-sunk)", children: a, animar: o = !0 }) {
 	let s = Math.max(0, Math.min(100, e)), c = (t - n) / 2, l = 2 * Math.PI * c, u = l * (1 - s / 100);
 	return /* @__PURE__ */ v("div", {
 		style: {
@@ -411,13 +411,13 @@ function I({ valor: e = 0, tamano: t = 132, grosor: n = 10, tono: r = "var(--ds-
 	});
 }
 // src/primitivas/Medidor.jsx
-var L = {
+var R = {
 	acento: "var(--ds-accent-trazo)",
 	ok: "var(--ds-ok)",
 	aviso: "var(--ds-warn)",
 	riesgo: "var(--ds-risk)"
 };
-function R({ valor: e = 0, total: t = 100, tono: n = "acento", alto: r = 6, etiqueta: i, estilo: a }) {
+function z({ valor: e = 0, total: t = 100, tono: n = "acento", alto: r = 6, etiqueta: i, estilo: a }) {
 	let o = t > 0 ? Math.max(0, Math.min(100, e / t * 100)) : 0;
 	return /* @__PURE__ */ _("div", {
 		role: "progressbar",
@@ -436,13 +436,13 @@ function R({ valor: e = 0, total: t = 100, tono: n = "acento", alto: r = 6, etiq
 			height: "100%",
 			width: `${o}%`,
 			borderRadius: 99,
-			background: L[n] || L.acento,
+			background: R[n] || R.acento,
 			transition: "width var(--ds-t-move) var(--ds-ease)"
 		} })
 	});
 }
 // src/primitivas/Esqueleto.jsx
-function z({ alto: e = 14, ancho: t = "100%", radio: n = 7, circulo: r = !1, estilo: i }) {
+function B({ alto: e = 14, ancho: t = "100%", radio: n = 7, circulo: r = !1, estilo: i }) {
 	return /* @__PURE__ */ _("span", {
 		"aria-hidden": !0,
 		style: {
@@ -457,7 +457,7 @@ function z({ alto: e = 14, ancho: t = "100%", radio: n = 7, circulo: r = !1, est
 		}
 	});
 }
-function re({ retrato: e = !0, lineas: t = 2, derecha: n = !0 }) {
+function V({ retrato: e = !0, lineas: t = 2, derecha: n = !0 }) {
 	return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -466,7 +466,7 @@ function re({ retrato: e = !0, lineas: t = 2, derecha: n = !0 }) {
 			padding: "var(--ds-3) var(--ds-4)"
 		},
 		children: [
-			e && /* @__PURE__ */ _(z, {
+			e && /* @__PURE__ */ _(B, {
 				circulo: !0,
 				alto: 40
 			}),
@@ -478,29 +478,29 @@ function re({ retrato: e = !0, lineas: t = 2, derecha: n = !0 }) {
 					flexDirection: "column",
 					gap: 7
 				},
-				children: [/* @__PURE__ */ _(z, {
+				children: [/* @__PURE__ */ _(B, {
 					alto: 12,
 					ancho: "42%"
-				}), t > 1 && /* @__PURE__ */ _(z, {
+				}), t > 1 && /* @__PURE__ */ _(B, {
 					alto: 10,
 					ancho: "26%"
 				})]
 			}),
-			n && /* @__PURE__ */ _(z, {
+			n && /* @__PURE__ */ _(B, {
 				alto: 12,
 				ancho: 78
 			})
 		]
 	});
 }
-function ie({ filas: e = 5, ...t }) {
+function ne({ filas: e = 5, ...t }) {
 	return /* @__PURE__ */ _("div", { children: Array.from({ length: e }, (e, n) => /* @__PURE__ */ _("div", {
 		style: { opacity: 1 - n * .12 },
-		children: /* @__PURE__ */ _(re, { ...t })
+		children: /* @__PURE__ */ _(V, { ...t })
 	}, n)) });
 }
 // src/primitivas/Barras.jsx
-function ae({ datos: e = [], alto: t = 132, tono: n = "var(--ds-accent-trazo)", pista: r = "var(--ds-surface-sunk)", ancho: i = 7, hueco: a = 5, animar: o = !0, ejeX: s = !1 }) {
+function re({ datos: e = [], alto: t = 132, tono: n = "var(--ds-accent-trazo)", pista: r = "var(--ds-surface-sunk)", ancho: i = 7, hueco: a = 5, animar: o = !0, ejeX: s = !1 }) {
 	let c = t === "auto", l = Math.max(1, ...e.map((e) => e.total ?? e.valor ?? 0)), u = c ? {
 		flex: "1 1 0",
 		minWidth: 0,
@@ -580,15 +580,15 @@ function ae({ datos: e = [], alto: t = 132, tono: n = "var(--ds-accent-trazo)", 
 	});
 }
 // src/primitivas/Pastilla.jsx
-var B = {
+var H = {
 	neutro: ["var(--ds-surface-sunk)", "var(--ds-ink-2)"],
 	acento: ["var(--ds-accent-soft)", "var(--ds-accent-tinta)"],
 	ok: ["var(--ds-ok-soft)", "var(--ds-ok)"],
 	aviso: ["var(--ds-warn-soft)", "var(--ds-warn)"],
 	riesgo: ["var(--ds-risk-soft)", "var(--ds-risk)"]
 };
-function V({ children: e, tono: t = "neutro", icono: n, estilo: r, ...i }) {
-	let [a, o] = B[t] || B.neutro;
+function U({ children: e, tono: t = "neutro", icono: n, estilo: r, ...i }) {
+	let [a, o] = H[t] || H.neutro;
 	return /* @__PURE__ */ v("span", {
 		...i,
 		style: {
@@ -608,8 +608,8 @@ function V({ children: e, tono: t = "neutro", icono: n, estilo: r, ...i }) {
 		children: [n, e]
 	});
 }
-function oe({ children: e, tono: t = "acento", tamano: n = 38, estilo: r }) {
-	let [i, a] = B[t] || B.acento;
+function ie({ children: e, tono: t = "acento", tamano: n = 38, estilo: r }) {
+	let [i, a] = H[t] || H.acento;
 	return /* @__PURE__ */ _("div", {
 		style: {
 			width: n,
@@ -627,7 +627,7 @@ function oe({ children: e, tono: t = "acento", tamano: n = 38, estilo: r }) {
 	});
 }
 // src/primitivas/Boton.jsx
-var se = {
+var ae = {
 	display: "inline-flex",
 	alignItems: "center",
 	justifyContent: "center",
@@ -643,7 +643,7 @@ var se = {
 	padding: "10px 18px",
 	cursor: "pointer",
 	transition: "transform var(--ds-t-tap) var(--ds-ease), background var(--ds-t-state) var(--ds-ease), box-shadow var(--ds-t-state) var(--ds-ease)"
-}, ce = {
+}, oe = {
 	solido: {
 		background: "var(--ds-accent)",
 		color: "var(--ds-ink-on-accent)",
@@ -670,23 +670,23 @@ var se = {
 		backdropFilter: "blur(12px)",
 		WebkitBackdropFilter: "blur(12px)"
 	}
-}, le = "\n@keyframes ds-boton-gira { to { transform: rotate(360deg); } }\n@keyframes ds-boton-late { 50% { opacity: .35; } }\n.ds-boton-giro { width: 15px; height: 15px; flex-shrink: 0; border-radius: 50%;\n  border: 2px solid currentColor; border-right-color: transparent;\n  animation: ds-boton-gira .7s linear infinite; }\n@media (prefers-reduced-motion: reduce) { .ds-boton-giro { animation: ds-boton-late 1.2s ease-in-out infinite; } }\n";
-function ue({ estilo: e }) {
-	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _("style", { children: le }), /* @__PURE__ */ _("span", {
+}, W = "\n@keyframes ds-boton-gira { to { transform: rotate(360deg); } }\n@keyframes ds-boton-late { 50% { opacity: .35; } }\n.ds-boton-giro { width: 15px; height: 15px; flex-shrink: 0; border-radius: 50%;\n  border: 2px solid currentColor; border-right-color: transparent;\n  animation: ds-boton-gira .7s linear infinite; }\n@media (prefers-reduced-motion: reduce) { .ds-boton-giro { animation: ds-boton-late 1.2s ease-in-out infinite; } }\n";
+function se({ estilo: e }) {
+	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _("style", { children: W }), /* @__PURE__ */ _("span", {
 		className: "ds-boton-giro",
 		"aria-hidden": !0,
 		style: e
 	})] });
 }
-function H({ children: e, variante: t = "contorno", icono: n, esperando: r = !1, disabled: i, pleno: a = !1, estilo: o, ...s }) {
+function G({ children: e, variante: t = "contorno", icono: n, esperando: r = !1, disabled: i, pleno: a = !1, estilo: o, ...s }) {
 	let c = i || r;
 	return /* @__PURE__ */ v("button", {
 		...s,
 		disabled: c,
 		"aria-busy": r || void 0,
 		style: {
-			...se,
-			...ce[t],
+			...ae,
+			...oe[t],
 			width: a ? "100%" : void 0,
 			opacity: r ? .88 : i ? .55 : 1,
 			cursor: r ? "progress" : i ? "not-allowed" : "pointer",
@@ -701,11 +701,11 @@ function H({ children: e, variante: t = "contorno", icono: n, esperando: r = !1,
 		onMouseLeave: (e) => {
 			e.currentTarget.style.transform = "none";
 		},
-		children: [r ? /* @__PURE__ */ _(ue, {}) : n, e]
+		children: [r ? /* @__PURE__ */ _(se, {}) : n, e]
 	});
 }
 // node_modules/blobatar/dist/blob.js
-function de({ l: e, c: t, h: n }) {
+function ce({ l: e, c: t, h: n }) {
 	let r = n * Math.PI / 180, i = t * Math.cos(r), a = t * Math.sin(r), o = e + .3963377774 * i + .2158037573 * a, s = e - .1055613458 * i - .0638541728 * a, c = e - .0894841775 * i - 1.291485548 * a, l = o * o * o, u = s * s * s, d = c * c * c;
 	return [
 		4.0767416621 * l - 3.3077115913 * u + .2309699292 * d,
@@ -713,40 +713,40 @@ function de({ l: e, c: t, h: n }) {
 		-.0041960863 * l - .7034186147 * u + 1.707614701 * d
 	];
 }
-var fe = (e) => e.every((e) => e >= -1e-4 && e <= 1.0001);
-function pe(e) {
-	let t = de(e);
-	if (!fe(t)) {
+var le = (e) => e.every((e) => e >= -1e-4 && e <= 1.0001);
+function ue(e) {
+	let t = ce(e);
+	if (!le(t)) {
 		let n = 0, r = e.c;
 		for (let t = 0; t < 12; t++) {
 			let t = (n + r) / 2;
-			fe(de({
+			le(ce({
 				...e,
 				c: t
 			})) ? n = t : r = t;
 		}
-		t = de({
+		t = ce({
 			...e,
 			c: n
 		});
 	}
 	return t.map((e) => Math.min(1, Math.max(0, e)));
 }
-function me(e) {
-	let [t, n, r] = pe(e);
+function de(e) {
+	let [t, n, r] = ue(e);
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function he(e, t) {
-	let n = me(e), r = me(t);
+function fe(e, t) {
+	let n = de(e), r = de(t);
 	return (Math.max(n, r) + .05) / (Math.min(n, r) + .05);
 }
-function ge(e, t, n) {
-	if (he(e, t) >= n) return e;
+function pe(e, t, n) {
+	if (fe(e, t) >= n) return e;
 	let r = e.l >= t.l ? 1 : -1;
 	for (let i of [r, -r]) {
 		let r = { ...e };
 		for (let e = 0; e < 60; e++) {
-			if (r.l = Math.min(1, Math.max(0, r.l + i * .02)), he(r, t) >= n) return r;
+			if (r.l = Math.min(1, Math.max(0, r.l + i * .02)), fe(r, t) >= n) return r;
 			if (r.l === 0 || r.l === 1) break;
 		}
 	}
@@ -759,15 +759,15 @@ function ge(e, t, n) {
 		l: 1,
 		c: 0
 	};
-	return he(i, t) >= he(a, t) ? i : a;
+	return fe(i, t) >= fe(a, t) ? i : a;
 }
-function _e(e) {
-	return "#" + pe(e).map((e) => {
+function me(e) {
+	return "#" + ue(e).map((e) => {
 		let t = e <= .0031308 ? 12.92 * e : 1.055 * e ** .4166666666666667 - .055;
 		return Math.round(t * 255).toString(16).padStart(2, "0");
 	}).join("");
 }
-var ve = [
+var he = [
 	[.2, {
 		l: .86,
 		c: .085
@@ -792,16 +792,16 @@ var ve = [
 		l: .34,
 		c: .035
 	}]
-], ye = (e) => ve.find(([t]) => e < t)?.[1] ?? ve[0][1], be = {
+], ge = (e) => he.find(([t]) => e < t)?.[1] ?? he[0][1], _e = {
 	l: .145,
 	c: 0,
 	h: 0
-}, xe = 1.5, Se = (e, t) => {
-	let n = ye(t), r = ge({
+}, ve = 1.5, ye = (e, t) => {
+	let n = ge(t), r = pe({
 		l: n.l,
 		c: n.c,
 		h: e
-	}, be, xe);
+	}, _e, ve);
 	return {
 		bg: {
 			l: .965,
@@ -819,7 +819,7 @@ var ve = [
 			h: e
 		}
 	};
-}, Ce = [[
+}, be = [[
 	"head",
 	"bg",
 	1.25
@@ -828,21 +828,21 @@ var ve = [
 	"head",
 	4.5
 ]];
-function we(e, t = !0, n = 0) {
-	let r = Se(e, n);
-	if (t) for (let [e, t, n] of Ce) r[e] = ge(r[e], r[t], n);
+function xe(e, t = !0, n = 0) {
+	let r = ye(e, n);
+	if (t) for (let [e, t, n] of be) r[e] = pe(r[e], r[t], n);
 	return r;
 }
-function Te(e, t = !0, n = 0) {
-	let r = we(e, t, n), i = {};
-	for (let e in r) i[e] = _e(r[e]);
+function Se(e, t = !0, n = 0) {
+	let r = xe(e, t, n), i = {};
+	for (let e in r) i[e] = me(r[e]);
 	return i;
 }
-var U = (e) => {
+var K = (e) => {
 	let t = Math.round(e * 100) / 100;
 	return Object.is(t, -0) ? "0" : String(t);
 };
-function Ee({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
+function Ce({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
 	let o = Math.min(1, (8 * 2 ** (-1 / i) - 4) / 3), s = n, c = r, l = s * o, u = c * o, d = [
 		[s, 0],
 		[s, u],
@@ -859,92 +859,92 @@ function Ee({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
 		[s, 0]
 	], f = a * Math.PI / 180, p = Math.cos(f), m = Math.sin(f), h = (n) => {
 		let [r, i] = d[n];
-		return `${U(e + r * p - i * m)} ${U(t + r * m + i * p)}`;
+		return `${K(e + r * p - i * m)} ${K(t + r * m + i * p)}`;
 	}, g = `M${h(0)}`;
 	for (let e = 1; e < 13; e += 3) g += `C${h(e)} ${h(e + 1)} ${h(e + 2)}`;
 	return g + "Z";
 }
-function De(e, t, n, r, i, a = 0) {
+function we(e, t, n, r, i, a = 0) {
 	let o = i.length, s = a * Math.PI / 180, c = i.map((i, a) => {
 		let c = s + 2 * Math.PI * a / o;
 		return [e + n * i * Math.cos(c), t + r * i * Math.sin(c)];
-	}), l = (e) => c[(e % o + o) % o], u = `M${U(l(0)[0])} ${U(l(0)[1])}`;
+	}), l = (e) => c[(e % o + o) % o], u = `M${K(l(0)[0])} ${K(l(0)[1])}`;
 	for (let e = 0; e < o; e++) {
 		let [t, n] = l(e - 1), [r, i] = l(e), [a, o] = l(e + 1), [s, c] = l(e + 2);
-		u += `C${U(r + (a - t) / 6)} ${U(i + (o - n) / 6)} ${U(a - (s - r) / 6)} ${U(o - (c - i) / 6)} ${U(a)} ${U(o)}`;
+		u += `C${K(r + (a - t) / 6)} ${K(i + (o - n) / 6)} ${K(a - (s - r) / 6)} ${K(o - (c - i) / 6)} ${K(a)} ${K(o)}`;
 	}
 	return u + "Z";
 }
-function Oe({ cx: e, cy: t, rx: n, ry: r, sides: i, round: a = .3, rot: o = 0 }) {
+function Te({ cx: e, cy: t, rx: n, ry: r, sides: i, round: a = .3, rot: o = 0 }) {
 	let s = a > 0 ? a < 1 ? a / 2 : .5 : 0, c = o * Math.PI / 180 - Math.PI / 2, l = Array.from({ length: i }, (a, o) => {
 		let s = c + 2 * Math.PI * o / i;
 		return [e + n * Math.cos(s), t + r * Math.sin(s)];
 	}), u = (e) => l[(e % i + i) % i], d = (e, t) => {
 		let [n, r] = u(e), [i, a] = u(t);
-		return `${U(n + (i - n) * s)} ${U(r + (a - r) * s)}`;
+		return `${K(n + (i - n) * s)} ${K(r + (a - r) * s)}`;
 	}, f = `M${d(0, -1)}`;
 	for (let e = 0; e < i; e++) {
 		let [t, n] = u(e);
-		f += `Q${U(t)} ${U(n)} ${d(e, e + 1)}`, s < .5 && (f += `L${d(e + 1, e)}`);
+		f += `Q${K(t)} ${K(n)} ${d(e, e + 1)}`, s < .5 && (f += `L${d(e + 1, e)}`);
 	}
 	return f + "Z";
 }
-function ke(e, t, n, r) {
-	let i = U(e - n), a = U(e + n);
-	return `M${i} ${U(t - r)}H${a}V${U(t + r)}H${i}Z`;
+function Ee(e, t, n, r) {
+	let i = K(e - n), a = K(e + n);
+	return `M${i} ${K(t - r)}H${a}V${K(t + r)}H${i}Z`;
 }
-function Ae(e, t, n, r, i) {
+function De(e, t, n, r, i) {
 	let a = Math.max(1.05, i), o = n * Math.sqrt(1 - 1 / (a * a)), s = t - r / a, c = t - a * r, l = o * .14, u = s + .86 * (c - s);
-	return `M${U(e - o)} ${U(s)}L${U(e - l)} ${U(u)}Q${U(e)} ${U(c)} ${U(e + l)} ${U(u)}L${U(e + o)} ${U(s)}Z`;
+	return `M${K(e - o)} ${K(s)}L${K(e - l)} ${K(u)}Q${K(e)} ${K(c)} ${K(e + l)} ${K(u)}L${K(e + o)} ${K(s)}Z`;
 }
-function je(e, t) {
+function Oe(e, t) {
 	for (let n = 0; n < t.length; n++) e = Math.imul(e ^ t[n], 3432918353), e = e << 13 | e >>> 19;
 	return e;
 }
-function Me(e) {
+function ke(e) {
 	return e = Math.imul(e ^ e >>> 16, 2246822507), e = Math.imul(e ^ e >>> 13, 3266489909), (e ^ e >>> 16) >>> 0;
 }
-var Ne = new TextEncoder();
-function Pe(e) {
+var Ae = new TextEncoder();
+function je(e) {
 	return e.normalize("NFC").trim().toLowerCase();
 }
-function Fe(e, t = !0) {
-	let n = t ? Pe(e) : e;
-	return je(1779033703 ^ n.length, Ne.encode(n));
+function Me(e, t = !0) {
+	let n = t ? je(e) : e;
+	return Oe(1779033703 ^ n.length, Ae.encode(n));
 }
-function Ie(e, t) {
-	return Me(je(je(e, Uint8Array.of(255)), Ne.encode(t))) / 4294967296;
+function Ne(e, t) {
+	return ke(Oe(Oe(e, Uint8Array.of(255)), Ae.encode(t))) / 4294967296;
 }
-function Le(e, t = !0, n) {
-	let r = Fe(e, t), i = (e) => {
-		let t = n?.[e], i = Array.isArray(t) ? t[Math.floor(Ie(r, e) * t.length)] : t;
-		return i === void 0 ? Ie(r, e) : i > 0 ? i < 1 ? i : .999999 : 0;
+function Pe(e, t = !0, n) {
+	let r = Me(e, t), i = (e) => {
+		let t = n?.[e], i = Array.isArray(t) ? t[Math.floor(Ne(r, e) * t.length)] : t;
+		return i === void 0 ? Ne(r, e) : i > 0 ? i < 1 ? i : .999999 : 0;
 	};
 	return i.num = (e, t, n) => t + i(e) * (n - t), i.int = (e, t, n) => t + Math.floor(i(e) * (n - t + 1)), i.pick = (e, t) => t[Math.floor(i(e) * t.length)], i.bool = (e, t = .5) => i(e) < t, i.jitter = (e, t) => (i(e) * 2 - 1) * t, i;
 }
-function Re(e, t, n) {
+function Fe(e, t, n) {
 	let r = t.expression;
 	return n || !r ? {
 		l: e,
 		wrap: ""
 	} : r.bake(e, r.p);
 }
-var ze = (e, t) => t?.tint ? t.tint(e, t.p) : e, Be = (e, t) => t ? `<g transform="${t}">${e}</g>` : e, Ve = (e) => e.replace(/[&<>]/g, (e) => e === "&" ? "&amp;" : e === "<" ? "&lt;" : "&gt;");
-function He(e, t) {
-	let n = Le(e, t.normalize ?? !0, t.traits);
+var Ie = (e, t) => t?.tint ? t.tint(e, t.p) : e, Le = (e, t) => t ? `<g transform="${t}">${e}</g>` : e, Re = (e) => e.replace(/[&<>]/g, (e) => e === "&" ? "&amp;" : e === "<" ? "&lt;" : "&gt;");
+function ze(e, t) {
+	let n = Pe(e, t.normalize ?? !0, t.traits);
 	return {
 		t: n,
 		palette: {
-			...Te(t.hue ?? n.num("hue", 0, 360), t.contrast ?? !0, t.tone ?? n("tone")),
+			...Se(t.hue ?? n.num("hue", 0, 360), t.contrast ?? !0, t.tone ?? n("tone")),
 			...t.palette
 		}
 	};
 }
-var Ue = (e) => e.title ? `<title>${Ve(e.title)}</title>` : "";
-function We(e, t, n) {
+var Be = (e) => e.title ? `<title>${Re(e.title)}</title>` : "";
+function Ve(e, t, n) {
 	let r = t.background ?? e.background;
 	if (r !== !1) return {
-		d: r === "square" ? "M0 0H100V100H0Z" : Ee({
+		d: r === "square" ? "M0 0H100V100H0Z" : Ce({
 			cx: 50,
 			cy: 50,
 			rx: 50,
@@ -954,14 +954,14 @@ function We(e, t, n) {
 		fill: n.bg
 	};
 }
-var Ge = (e) => e ? `<path d="${e.d}" fill="${e.fill}"/>` : "";
-function Ke(e) {
+var He = (e) => e ? `<path d="${e.d}" fill="${e.fill}"/>` : "";
+function Ue(e) {
 	return (t, n = {}) => {
-		let { t: r, palette: i } = He(t, n), a = ze(i, n.expression), o = n.size ? ` width="${n.size}" height="${n.size}"` : "", s = Re(e.layout(r), n);
-		return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"${o}>${Ue(n) + Ge(We(e, n, a)) + Be(e.render(s.l, a), s.wrap)}</svg>`;
+		let { t: r, palette: i } = ze(t, n), a = Ie(i, n.expression), o = n.size ? ` width="${n.size}" height="${n.size}"` : "", s = Fe(e.layout(r), n);
+		return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"${o}>${Be(n) + He(Ve(e, n, a)) + Le(e.render(s.l, a), s.wrap)}</svg>`;
 	};
 }
-var qe = (e, t, n) => {
+var We = (e, t, n) => {
 	let r = t.rx, i = e.num("eye.rx", .075, .105) * r, a = e.num("eye.ratio", 1.9, 3.2), o = e.num("eye.scale", .78, 1.24), s = e.num("eye.stretch", .85, 1.18), c = e.num("eye.gap", .1, .24) * r, l = i * Math.max(1, o), u = i * a * Math.max(1, o * s), d = l + r * .03 + c, f = e.jitter("gaze.x", .09) * n.rx, p = e.num("gaze.y", -.2, .08) * n.ry, m = e.jitter("eye.dy", .04) * n.ry, h = Math.hypot(l, u), g = Math.hypot((Math.abs(f) + d + h) / n.rx, (Math.abs(p) + Math.abs(m) + h) / n.ry), _ = g > .9 ? .9 / g : 1, v = i * _, y = v * a, b = d * _, x = Math.max(0, Math.min(1, c / u)), S = Math.min(12, Math.asin(x) * 180 / Math.PI), C = e.num("eye.lean", -1, 1) * S, w = Math.max(-12, Math.min(12, C + e.jitter("eye.lean2", 3.5))), T = n.cx + f * _, E = n.cy + p * _;
 	return [{
 		cx: T - b,
@@ -979,7 +979,7 @@ var qe = (e, t, n) => {
 		rot: w
 	}];
 };
-function Je(e, t) {
+function Ge(e, t) {
 	let n = (t) => (e.find(([, e]) => t < e) ?? e[e.length - 1])[0];
 	function r(e) {
 		let r = n(e("shape")), i = e.num("body.r", 31, 38) * r.core, a = {
@@ -1007,8 +1007,8 @@ function Je(e, t) {
 		};
 	}
 	function i(e, t, n) {
-		let r = (e) => Math.round(e * 100) / 100, i = `<g fill="${t.head}">` + e.petals.map((e) => `<circle cx="${r(e.cx)}" cy="${r(e.cy)}" r="${r(e.r)}"/>`).join("") + e.extra.map((e) => `<path d="${e}"/>`).join("") + `<path d="${e.draw ? e.draw(e.body) : Ee(e.body)}"/></g><g fill="${t.eye}"${n ? " class=\"mo-eyes\"" : ""}>` + e.eyes.map((e, t) => {
-			let i = `<path d="${Ee(e)}"/>`;
+		let r = (e) => Math.round(e * 100) / 100, i = `<g fill="${t.head}">` + e.petals.map((e) => `<circle cx="${r(e.cx)}" cy="${r(e.cy)}" r="${r(e.r)}"/>`).join("") + e.extra.map((e) => `<path d="${e}"/>`).join("") + `<path d="${e.draw ? e.draw(e.body) : Ce(e.body)}"/></g><g fill="${t.eye}"${n ? " class=\"mo-eyes\"" : ""}>` + e.eyes.map((e, t) => {
+			let i = `<path d="${Ce(e)}"/>`;
 			return n ? `<g class="mo-eye" style="--mo-wrap:${t ? 1 : -1};--mo-lean:${r(e.rot)};transform-origin:${r(e.cx)}px ${r(e.cy)}px">${i}</g>` : i;
 		}).join("") + "</g>";
 		return n ? `<g class="mo-breathe"><g class="mo-bob">${i}</g></g>` : i;
@@ -1019,32 +1019,32 @@ function Je(e, t) {
 		background: !1
 	};
 }
-var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Ze = (e) => (t) => ({
+var Ke = (e) => Te(e), qe = (e) => we(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Je = (e) => (t) => ({
 	cx: t.cx,
 	cy: t.cy,
 	rx: t.rx * e,
 	ry: t.ry * e
-}), Qe = (e) => Ze(Math.min(...e.radii) * .95)(e), $e = (e) => Ze(.84)(e), et = {
+}), Ye = (e) => Je(Math.min(...e.radii) * .95)(e), Xe = (e) => Je(.84)(e), Ze = {
 	name: "round",
 	core: 1
-}, tt = {
+}, Qe = {
 	name: "organic",
 	core: .98,
-	path: Xe,
-	face: Qe
-}, nt = {
+	path: qe,
+	face: Ye
+}, $e = {
 	name: "boxy",
 	core: .86,
 	body: (e, t) => {
 		t.n = e.num("body.n", 3.4, 6), t.rot = e.num("body.rot", -20, 20);
 	}
-}, rt = {
+}, et = {
 	name: "capsule",
 	core: 1.02,
 	body: (e, t) => {
 		t.ry *= e.num("capsule.squat", .55, .68);
 	},
-	face: Ze(.94),
+	face: Je(.94),
 	decorate: (e, t, n) => {
 		for (let e of [-1, 1]) n.petals.push({
 			cx: t.cx + e * (t.rx - t.ry),
@@ -1052,12 +1052,12 @@ var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Z
 			r: t.ry
 		});
 	},
-	path: (e) => ke(e.cx, e.cy, e.rx - e.ry, e.ry)
-}, it = Je([
-	[et, .22],
-	[tt, .48],
-	[nt, .6],
-	[rt, .7],
+	path: (e) => Ee(e.cx, e.cy, e.rx - e.ry, e.ry)
+}, tt = Ge([
+	[Ze, .22],
+	[Qe, .48],
+	[$e, .6],
+	[et, .7],
 	[{
 		name: "nub",
 		core: .88,
@@ -1076,8 +1076,8 @@ var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Z
 	[{
 		name: "cloud",
 		core: .78,
-		face: Qe,
-		path: Xe,
+		face: Ye,
+		path: qe,
 		decorate: (e, t, n) => {
 			let r = e.int("cloud.n", 4, 6);
 			for (let i = 0; i < r; i++) {
@@ -1103,14 +1103,14 @@ var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Z
 			ry: e.ry * .88
 		}),
 		decorate: (e, t, n) => {
-			n.extra.push(Ae(t.cx, t.cy, t.rx, t.ry, e.num("droplet.tip", 1.4, 1.65)));
+			n.extra.push(De(t.cx, t.cy, t.rx, t.ry, e.num("droplet.tip", 1.4, 1.65)));
 		}
 	}, .915],
 	[{
 		name: "hexagon",
 		core: 1.05,
-		path: Ye,
-		face: $e,
+		path: Ke,
+		face: Xe,
 		body: (e, t) => {
 			t.sides = 6, t.rot = e.num("body.rot", -12, 12), t.round = e.num("poly.round", .24, .5);
 		}
@@ -1133,7 +1133,7 @@ var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Z
 	[{
 		name: "triangle",
 		core: 1.15,
-		path: Ye,
+		path: Ke,
 		body: (e, t) => {
 			t.sides = 3, t.rot = e.num("body.rot", -5, 5), t.round = e.num("poly.round", .24, .5);
 		},
@@ -1144,11 +1144,11 @@ var Ye = (e) => Oe(e), Xe = (e) => De(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Z
 			ry: e.ry * .36
 		})
 	}, 1]
-], qe), at = Ke(it);
-it.layout;
+], We), nt = Ue(tt);
+tt.layout;
 // node_modules/blobatar/dist/react.js
-var ot = (e, t) => `mo-root${e === "always" ? " mo-always" : ""}${t ? " mo-expr" : ""}`;
-function st(e) {
+var rt = (e, t) => `mo-root${e === "always" ? " mo-always" : ""}${t ? " mo-expr" : ""}`;
+function it(e) {
 	let t = Math.round(e.num("motion.blink", 3500, 6500)), n = Math.round(e.num("motion.saccade", 4200, 7600)), r = e.num("motion.lookX", 1, 2.2), i = e.num("motion.lookY", .8, 1.7), a = (e) => Math.round(e * 100) / 100;
 	return {
 		phase: Math.round(e.num("motion.phase", 0, 2800)),
@@ -1163,8 +1163,8 @@ function st(e) {
 		lookMY: a(i)
 	};
 }
-function ct(e) {
-	let t = (e) => `${-e}ms`, n = st(e);
+function at(e) {
+	let t = (e) => `${-e}ms`, n = it(e);
 	return {
 		"--mo-phase": t(n.phase),
 		"--mo-bob-phase": t(n.bob),
@@ -1178,7 +1178,7 @@ function ct(e) {
 		"--mo-saccade-phase": t(n.saccadePhase)
 	};
 }
-function lt({ l: e, c: t, h: n }) {
+function ot({ l: e, c: t, h: n }) {
 	let r = n * Math.PI / 180, i = t * Math.cos(r), a = t * Math.sin(r), o = e + .3963377774 * i + .2158037573 * a, s = e - .1055613458 * i - .0638541728 * a, c = e - .0894841775 * i - 1.291485548 * a, l = o * o * o, u = s * s * s, d = c * c * c;
 	return [
 		4.0767416621 * l - 3.3077115913 * u + .2309699292 * d,
@@ -1186,40 +1186,40 @@ function lt({ l: e, c: t, h: n }) {
 		-.0041960863 * l - .7034186147 * u + 1.707614701 * d
 	];
 }
-var ut = (e) => e.every((e) => e >= -1e-4 && e <= 1.0001);
-function dt(e) {
-	let t = lt(e);
-	if (!ut(t)) {
+var st = (e) => e.every((e) => e >= -1e-4 && e <= 1.0001);
+function ct(e) {
+	let t = ot(e);
+	if (!st(t)) {
 		let n = 0, r = e.c;
 		for (let t = 0; t < 12; t++) {
 			let t = (n + r) / 2;
-			ut(lt({
+			st(ot({
 				...e,
 				c: t
 			})) ? n = t : r = t;
 		}
-		t = lt({
+		t = ot({
 			...e,
 			c: n
 		});
 	}
 	return t.map((e) => Math.min(1, Math.max(0, e)));
 }
-function ft(e) {
-	let [t, n, r] = dt(e);
+function lt(e) {
+	let [t, n, r] = ct(e);
 	return .2126 * t + .7152 * n + .0722 * r;
 }
-function pt(e, t) {
-	let n = ft(e), r = ft(t);
+function ut(e, t) {
+	let n = lt(e), r = lt(t);
 	return (Math.max(n, r) + .05) / (Math.min(n, r) + .05);
 }
-function mt(e, t, n) {
-	if (pt(e, t) >= n) return e;
+function dt(e, t, n) {
+	if (ut(e, t) >= n) return e;
 	let r = e.l >= t.l ? 1 : -1;
 	for (let i of [r, -r]) {
 		let r = { ...e };
 		for (let e = 0; e < 60; e++) {
-			if (r.l = Math.min(1, Math.max(0, r.l + i * .02)), pt(r, t) >= n) return r;
+			if (r.l = Math.min(1, Math.max(0, r.l + i * .02)), ut(r, t) >= n) return r;
 			if (r.l === 0 || r.l === 1) break;
 		}
 	}
@@ -1232,15 +1232,15 @@ function mt(e, t, n) {
 		l: 1,
 		c: 0
 	};
-	return pt(i, t) >= pt(a, t) ? i : a;
+	return ut(i, t) >= ut(a, t) ? i : a;
 }
-function ht(e) {
-	return "#" + dt(e).map((e) => {
+function ft(e) {
+	return "#" + ct(e).map((e) => {
 		let t = e <= .0031308 ? 12.92 * e : 1.055 * e ** .4166666666666667 - .055;
 		return Math.round(t * 255).toString(16).padStart(2, "0");
 	}).join("");
 }
-var gt = [
+var pt = [
 	[.2, {
 		l: .86,
 		c: .085
@@ -1265,16 +1265,16 @@ var gt = [
 		l: .34,
 		c: .035
 	}]
-], _t = (e) => gt.find(([t]) => e < t)?.[1] ?? gt[0][1], vt = {
+], mt = (e) => pt.find(([t]) => e < t)?.[1] ?? pt[0][1], ht = {
 	l: .145,
 	c: 0,
 	h: 0
-}, yt = 1.5, bt = (e, t) => {
-	let n = _t(t), r = mt({
+}, gt = 1.5, _t = (e, t) => {
+	let n = mt(t), r = dt({
 		l: n.l,
 		c: n.c,
 		h: e
-	}, vt, yt);
+	}, ht, gt);
 	return {
 		bg: {
 			l: .965,
@@ -1292,7 +1292,7 @@ var gt = [
 			h: e
 		}
 	};
-}, xt = [[
+}, vt = [[
 	"head",
 	"bg",
 	1.25
@@ -1301,21 +1301,21 @@ var gt = [
 	"head",
 	4.5
 ]];
-function St(e, t = !0, n = 0) {
-	let r = bt(e, n);
-	if (t) for (let [e, t, n] of xt) r[e] = mt(r[e], r[t], n);
+function yt(e, t = !0, n = 0) {
+	let r = _t(e, n);
+	if (t) for (let [e, t, n] of vt) r[e] = dt(r[e], r[t], n);
 	return r;
 }
-function Ct(e, t = !0, n = 0) {
-	let r = St(e, t, n), i = {};
-	for (let e in r) i[e] = ht(r[e]);
+function bt(e, t = !0, n = 0) {
+	let r = yt(e, t, n), i = {};
+	for (let e in r) i[e] = ft(r[e]);
 	return i;
 }
-var W = (e) => {
+var q = (e) => {
 	let t = Math.round(e * 100) / 100;
 	return Object.is(t, -0) ? "0" : String(t);
 };
-function wt({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
+function xt({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
 	let o = Math.min(1, (8 * 2 ** (-1 / i) - 4) / 3), s = n, c = r, l = s * o, u = c * o, d = [
 		[s, 0],
 		[s, u],
@@ -1332,92 +1332,92 @@ function wt({ cx: e, cy: t, rx: n, ry: r, n: i = 4, rot: a = 0 }) {
 		[s, 0]
 	], f = a * Math.PI / 180, p = Math.cos(f), m = Math.sin(f), h = (n) => {
 		let [r, i] = d[n];
-		return `${W(e + r * p - i * m)} ${W(t + r * m + i * p)}`;
+		return `${q(e + r * p - i * m)} ${q(t + r * m + i * p)}`;
 	}, g = `M${h(0)}`;
 	for (let e = 1; e < 13; e += 3) g += `C${h(e)} ${h(e + 1)} ${h(e + 2)}`;
 	return g + "Z";
 }
-function Tt(e, t, n, r, i, a = 0) {
+function St(e, t, n, r, i, a = 0) {
 	let o = i.length, s = a * Math.PI / 180, c = i.map((i, a) => {
 		let c = s + 2 * Math.PI * a / o;
 		return [e + n * i * Math.cos(c), t + r * i * Math.sin(c)];
-	}), l = (e) => c[(e % o + o) % o], u = `M${W(l(0)[0])} ${W(l(0)[1])}`;
+	}), l = (e) => c[(e % o + o) % o], u = `M${q(l(0)[0])} ${q(l(0)[1])}`;
 	for (let e = 0; e < o; e++) {
 		let [t, n] = l(e - 1), [r, i] = l(e), [a, o] = l(e + 1), [s, c] = l(e + 2);
-		u += `C${W(r + (a - t) / 6)} ${W(i + (o - n) / 6)} ${W(a - (s - r) / 6)} ${W(o - (c - i) / 6)} ${W(a)} ${W(o)}`;
+		u += `C${q(r + (a - t) / 6)} ${q(i + (o - n) / 6)} ${q(a - (s - r) / 6)} ${q(o - (c - i) / 6)} ${q(a)} ${q(o)}`;
 	}
 	return u + "Z";
 }
-function Et({ cx: e, cy: t, rx: n, ry: r, sides: i, round: a = .3, rot: o = 0 }) {
+function Ct({ cx: e, cy: t, rx: n, ry: r, sides: i, round: a = .3, rot: o = 0 }) {
 	let s = a > 0 ? a < 1 ? a / 2 : .5 : 0, c = o * Math.PI / 180 - Math.PI / 2, l = Array.from({ length: i }, (a, o) => {
 		let s = c + 2 * Math.PI * o / i;
 		return [e + n * Math.cos(s), t + r * Math.sin(s)];
 	}), u = (e) => l[(e % i + i) % i], d = (e, t) => {
 		let [n, r] = u(e), [i, a] = u(t);
-		return `${W(n + (i - n) * s)} ${W(r + (a - r) * s)}`;
+		return `${q(n + (i - n) * s)} ${q(r + (a - r) * s)}`;
 	}, f = `M${d(0, -1)}`;
 	for (let e = 0; e < i; e++) {
 		let [t, n] = u(e);
-		f += `Q${W(t)} ${W(n)} ${d(e, e + 1)}`, s < .5 && (f += `L${d(e + 1, e)}`);
+		f += `Q${q(t)} ${q(n)} ${d(e, e + 1)}`, s < .5 && (f += `L${d(e + 1, e)}`);
 	}
 	return f + "Z";
 }
-function Dt(e, t, n, r) {
-	let i = W(e - n), a = W(e + n);
-	return `M${i} ${W(t - r)}H${a}V${W(t + r)}H${i}Z`;
+function wt(e, t, n, r) {
+	let i = q(e - n), a = q(e + n);
+	return `M${i} ${q(t - r)}H${a}V${q(t + r)}H${i}Z`;
 }
-function Ot(e, t, n, r, i) {
+function Tt(e, t, n, r, i) {
 	let a = Math.max(1.05, i), o = n * Math.sqrt(1 - 1 / (a * a)), s = t - r / a, c = t - a * r, l = o * .14, u = s + .86 * (c - s);
-	return `M${W(e - o)} ${W(s)}L${W(e - l)} ${W(u)}Q${W(e)} ${W(c)} ${W(e + l)} ${W(u)}L${W(e + o)} ${W(s)}Z`;
+	return `M${q(e - o)} ${q(s)}L${q(e - l)} ${q(u)}Q${q(e)} ${q(c)} ${q(e + l)} ${q(u)}L${q(e + o)} ${q(s)}Z`;
 }
-function kt(e, t) {
+function Et(e, t) {
 	for (let n = 0; n < t.length; n++) e = Math.imul(e ^ t[n], 3432918353), e = e << 13 | e >>> 19;
 	return e;
 }
-function At(e) {
+function Dt(e) {
 	return e = Math.imul(e ^ e >>> 16, 2246822507), e = Math.imul(e ^ e >>> 13, 3266489909), (e ^ e >>> 16) >>> 0;
 }
-var jt = new TextEncoder();
-function Mt(e) {
+var Ot = new TextEncoder();
+function kt(e) {
 	return e.normalize("NFC").trim().toLowerCase();
 }
-function Nt(e, t = !0) {
-	let n = t ? Mt(e) : e;
-	return kt(1779033703 ^ n.length, jt.encode(n));
+function At(e, t = !0) {
+	let n = t ? kt(e) : e;
+	return Et(1779033703 ^ n.length, Ot.encode(n));
 }
-function Pt(e, t) {
-	return At(kt(kt(e, Uint8Array.of(255)), jt.encode(t))) / 4294967296;
+function jt(e, t) {
+	return Dt(Et(Et(e, Uint8Array.of(255)), Ot.encode(t))) / 4294967296;
 }
-function Ft(e, t = !0, n) {
-	let r = Nt(e, t), i = (e) => {
-		let t = n?.[e], i = Array.isArray(t) ? t[Math.floor(Pt(r, e) * t.length)] : t;
-		return i === void 0 ? Pt(r, e) : i > 0 ? i < 1 ? i : .999999 : 0;
+function Mt(e, t = !0, n) {
+	let r = At(e, t), i = (e) => {
+		let t = n?.[e], i = Array.isArray(t) ? t[Math.floor(jt(r, e) * t.length)] : t;
+		return i === void 0 ? jt(r, e) : i > 0 ? i < 1 ? i : .999999 : 0;
 	};
 	return i.num = (e, t, n) => t + i(e) * (n - t), i.int = (e, t, n) => t + Math.floor(i(e) * (n - t + 1)), i.pick = (e, t) => t[Math.floor(i(e) * t.length)], i.bool = (e, t = .5) => i(e) < t, i.jitter = (e, t) => (i(e) * 2 - 1) * t, i;
 }
-function It(e, t, n) {
+function Nt(e, t, n) {
 	let r = t.expression;
 	return n || !r ? {
 		l: e,
 		wrap: ""
 	} : r.bake(e, r.p);
 }
-var Lt = (e, t) => t?.tint ? t.tint(e, t.p) : e, Rt = (e, t) => t ? `<g transform="${t}">${e}</g>` : e, zt = (e) => e.replace(/[&<>]/g, (e) => e === "&" ? "&amp;" : e === "<" ? "&lt;" : "&gt;");
-function Bt(e, t) {
-	let n = Ft(e, t.normalize ?? !0, t.traits);
+var Pt = (e, t) => t?.tint ? t.tint(e, t.p) : e, Ft = (e, t) => t ? `<g transform="${t}">${e}</g>` : e, It = (e) => e.replace(/[&<>]/g, (e) => e === "&" ? "&amp;" : e === "<" ? "&lt;" : "&gt;");
+function Lt(e, t) {
+	let n = Mt(e, t.normalize ?? !0, t.traits);
 	return {
 		t: n,
 		palette: {
-			...Ct(t.hue ?? n.num("hue", 0, 360), t.contrast ?? !0, t.tone ?? n("tone")),
+			...bt(t.hue ?? n.num("hue", 0, 360), t.contrast ?? !0, t.tone ?? n("tone")),
 			...t.palette
 		}
 	};
 }
-var Vt = (e) => e.title ? `<title>${zt(e.title)}</title>` : "";
-function Ht(e, t, n) {
+var Rt = (e) => e.title ? `<title>${It(e.title)}</title>` : "";
+function zt(e, t, n) {
 	let r = t.background ?? e.background;
 	if (r !== !1) return {
-		d: r === "square" ? "M0 0H100V100H0Z" : wt({
+		d: r === "square" ? "M0 0H100V100H0Z" : xt({
 			cx: 50,
 			cy: 50,
 			rx: 50,
@@ -1427,25 +1427,25 @@ function Ht(e, t, n) {
 		fill: n.bg
 	};
 }
-var Ut = (e) => e ? `<path d="${e.d}" fill="${e.fill}"/>` : "";
-function Wt(e) {
+var Bt = (e) => e ? `<path d="${e.d}" fill="${e.fill}"/>` : "";
+function Vt(e) {
 	return (t, n = {}) => {
-		let { t: r, palette: i } = Bt(t, n), a = Lt(i, n.expression), o = n.size ? ` width="${n.size}" height="${n.size}"` : "", s = It(e.layout(r), n);
-		return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"${o}>${Vt(n) + Ut(Ht(e, n, a)) + Rt(e.render(s.l, a), s.wrap)}</svg>`;
+		let { t: r, palette: i } = Lt(t, n), a = Pt(i, n.expression), o = n.size ? ` width="${n.size}" height="${n.size}"` : "", s = Nt(e.layout(r), n);
+		return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"${o}>${Rt(n) + Bt(zt(e, n, a)) + Ft(e.render(s.l, a), s.wrap)}</svg>`;
 	};
 }
-function Gt(e) {
+function Ht(e) {
 	return (t, n = {}, r) => {
-		let { t: i, palette: a } = Bt(t, n), o = r?.(i, a), s = It(e.layout(i), n, o);
+		let { t: i, palette: a } = Lt(t, n), o = r?.(i, a), s = Nt(e.layout(i), n, o);
 		return {
 			cls: o?.cls,
-			bg: Ht(e, n, a),
-			inner: Rt(e.render(s.l, a, !!o), s.wrap),
+			bg: zt(e, n, a),
+			inner: Ft(e.render(s.l, a, !!o), s.wrap),
 			vars: o?.vars
 		};
 	};
 }
-var Kt = (e, t, n) => {
+var Ut = (e, t, n) => {
 	let r = t.rx, i = e.num("eye.rx", .075, .105) * r, a = e.num("eye.ratio", 1.9, 3.2), o = e.num("eye.scale", .78, 1.24), s = e.num("eye.stretch", .85, 1.18), c = e.num("eye.gap", .1, .24) * r, l = i * Math.max(1, o), u = i * a * Math.max(1, o * s), d = l + r * .03 + c, f = e.jitter("gaze.x", .09) * n.rx, p = e.num("gaze.y", -.2, .08) * n.ry, m = e.jitter("eye.dy", .04) * n.ry, h = Math.hypot(l, u), g = Math.hypot((Math.abs(f) + d + h) / n.rx, (Math.abs(p) + Math.abs(m) + h) / n.ry), _ = g > .9 ? .9 / g : 1, v = i * _, y = v * a, b = d * _, x = Math.max(0, Math.min(1, c / u)), S = Math.min(12, Math.asin(x) * 180 / Math.PI), C = e.num("eye.lean", -1, 1) * S, w = Math.max(-12, Math.min(12, C + e.jitter("eye.lean2", 3.5))), T = n.cx + f * _, E = n.cy + p * _;
 	return [{
 		cx: T - b,
@@ -1463,7 +1463,7 @@ var Kt = (e, t, n) => {
 		rot: w
 	}];
 };
-function qt(e, t) {
+function Wt(e, t) {
 	let n = (t) => (e.find(([, e]) => t < e) ?? e[e.length - 1])[0];
 	function r(e) {
 		let r = n(e("shape")), i = e.num("body.r", 31, 38) * r.core, a = {
@@ -1491,8 +1491,8 @@ function qt(e, t) {
 		};
 	}
 	function i(e, t, n) {
-		let r = (e) => Math.round(e * 100) / 100, i = `<g fill="${t.head}">` + e.petals.map((e) => `<circle cx="${r(e.cx)}" cy="${r(e.cy)}" r="${r(e.r)}"/>`).join("") + e.extra.map((e) => `<path d="${e}"/>`).join("") + `<path d="${e.draw ? e.draw(e.body) : wt(e.body)}"/></g><g fill="${t.eye}"${n ? " class=\"mo-eyes\"" : ""}>` + e.eyes.map((e, t) => {
-			let i = `<path d="${wt(e)}"/>`;
+		let r = (e) => Math.round(e * 100) / 100, i = `<g fill="${t.head}">` + e.petals.map((e) => `<circle cx="${r(e.cx)}" cy="${r(e.cy)}" r="${r(e.r)}"/>`).join("") + e.extra.map((e) => `<path d="${e}"/>`).join("") + `<path d="${e.draw ? e.draw(e.body) : xt(e.body)}"/></g><g fill="${t.eye}"${n ? " class=\"mo-eyes\"" : ""}>` + e.eyes.map((e, t) => {
+			let i = `<path d="${xt(e)}"/>`;
 			return n ? `<g class="mo-eye" style="--mo-wrap:${t ? 1 : -1};--mo-lean:${r(e.rot)};transform-origin:${r(e.cx)}px ${r(e.cy)}px">${i}</g>` : i;
 		}).join("") + "</g>";
 		return n ? `<g class="mo-breathe"><g class="mo-bob">${i}</g></g>` : i;
@@ -1503,32 +1503,32 @@ function qt(e, t) {
 		background: !1
 	};
 }
-var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), Xt = (e) => (t) => ({
+var Gt = (e) => Ct(e), Kt = (e) => St(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), qt = (e) => (t) => ({
 	cx: t.cx,
 	cy: t.cy,
 	rx: t.rx * e,
 	ry: t.ry * e
-}), Zt = (e) => Xt(Math.min(...e.radii) * .95)(e), Qt = (e) => Xt(.84)(e), $t = {
+}), Jt = (e) => qt(Math.min(...e.radii) * .95)(e), Yt = (e) => qt(.84)(e), Xt = {
 	name: "round",
 	core: 1
-}, en = {
+}, Zt = {
 	name: "organic",
 	core: .98,
-	path: Yt,
-	face: Zt
-}, tn = {
+	path: Kt,
+	face: Jt
+}, Qt = {
 	name: "boxy",
 	core: .86,
 	body: (e, t) => {
 		t.n = e.num("body.n", 3.4, 6), t.rot = e.num("body.rot", -20, 20);
 	}
-}, nn = {
+}, $t = {
 	name: "capsule",
 	core: 1.02,
 	body: (e, t) => {
 		t.ry *= e.num("capsule.squat", .55, .68);
 	},
-	face: Xt(.94),
+	face: qt(.94),
 	decorate: (e, t, n) => {
 		for (let e of [-1, 1]) n.petals.push({
 			cx: t.cx + e * (t.rx - t.ry),
@@ -1536,12 +1536,12 @@ var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), X
 			r: t.ry
 		});
 	},
-	path: (e) => Dt(e.cx, e.cy, e.rx - e.ry, e.ry)
-}, rn = qt([
-	[$t, .22],
-	[en, .48],
-	[tn, .6],
-	[nn, .7],
+	path: (e) => wt(e.cx, e.cy, e.rx - e.ry, e.ry)
+}, en = Wt([
+	[Xt, .22],
+	[Zt, .48],
+	[Qt, .6],
+	[$t, .7],
 	[{
 		name: "nub",
 		core: .88,
@@ -1560,8 +1560,8 @@ var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), X
 	[{
 		name: "cloud",
 		core: .78,
-		face: Zt,
-		path: Yt,
+		face: Jt,
+		path: Kt,
 		decorate: (e, t, n) => {
 			let r = e.int("cloud.n", 4, 6);
 			for (let i = 0; i < r; i++) {
@@ -1587,14 +1587,14 @@ var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), X
 			ry: e.ry * .88
 		}),
 		decorate: (e, t, n) => {
-			n.extra.push(Ot(t.cx, t.cy, t.rx, t.ry, e.num("droplet.tip", 1.4, 1.65)));
+			n.extra.push(Tt(t.cx, t.cy, t.rx, t.ry, e.num("droplet.tip", 1.4, 1.65)));
 		}
 	}, .915],
 	[{
 		name: "hexagon",
 		core: 1.05,
-		path: Jt,
-		face: Qt,
+		path: Gt,
+		face: Yt,
 		body: (e, t) => {
 			t.sides = 6, t.rot = e.num("body.rot", -12, 12), t.round = e.num("poly.round", .24, .5);
 		}
@@ -1617,7 +1617,7 @@ var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), X
 	[{
 		name: "triangle",
 		core: 1.15,
-		path: Jt,
+		path: Gt,
 		body: (e, t) => {
 			t.sides = 3, t.rot = e.num("body.rot", -5, 5), t.round = e.num("poly.round", .24, .5);
 		},
@@ -1628,25 +1628,25 @@ var Jt = (e) => Et(e), Yt = (e) => Tt(e.cx, e.cy, e.rx, e.ry, e.radii, e.rot), X
 			ry: e.ry * .36
 		})
 	}, 1]
-], Kt), an = Wt(rn), on = (e, t) => (n, r) => {
+], Ut), tn = Vt(en), nn = (e, t) => (n, r) => {
 	let i = t ? t.vars(t.p) : {}, a = t?.tint ? t.tint(r, t.p) : r;
 	return {
-		cls: ot(e, !!Object.keys(i).length || !!t?.tint),
+		cls: rt(e, !!Object.keys(i).length || !!t?.tint),
 		vars: {
-			...ct(n),
+			...at(n),
 			"--mo-head": a.head,
 			"--mo-eye": a.eye,
 			...i
 		}
 	};
 };
-function sn(e, t = {}) {
-	return Gt(rn)(e, t, t.animate && on(t.animate, t.expression));
+function rn(e, t = {}) {
+	return Ht(en)(e, t, t.animate && nn(t.animate, t.expression));
 }
-function cn(e, t) {
-	return "data:image/svg+xml," + an(e, t).replace(/"/g, "'").replace(/[%#<>{}|\\^[\]`]/g, (e) => "%" + e.charCodeAt(0).toString(16).toUpperCase()).replace(/\s+/g, " ");
+function an(e, t) {
+	return "data:image/svg+xml," + tn(e, t).replace(/"/g, "'").replace(/[%#<>{}|\\^[\]`]/g, (e) => "%" + e.charCodeAt(0).toString(16).toUpperCase()).replace(/\s+/g, " ");
 }
-function ln({ name: e, size: t, background: n, palette: r, hue: i, tone: a, normalize: o, contrast: s, title: c, animate: l, expression: u, traits: d, ...f }) {
+function on({ name: e, size: t, background: n, palette: r, hue: i, tone: a, normalize: o, contrast: s, title: c, animate: l, expression: u, traits: d, ...f }) {
 	let m = {
 		size: t,
 		background: n,
@@ -1662,7 +1662,7 @@ function ln({ name: e, size: t, background: n, palette: r, hue: i, tone: a, norm
 		e,
 		m,
 		l
-	]), g = p(() => l ? "" : cn(e, m), [h]), y = p(() => l ? sn(e, {
+	]), g = p(() => l ? "" : an(e, m), [h]), y = p(() => l ? rn(e, {
 		...m,
 		animate: l
 	}) : null, [h]), b = p(() => ({ __html: y?.inner ?? "" }), [y?.inner]);
@@ -1703,7 +1703,7 @@ function ln({ name: e, size: t, background: n, palette: r, hue: i, tone: a, norm
 	});
 }
 // src/primitivas/Fila.jsx
-function un({ izquierda: e, titulo: t, subtitulo: n, derecha: r, extremo: i, onClick: a, estilo: o, entrada: s, ...c }) {
+function sn({ izquierda: e, titulo: t, subtitulo: n, derecha: r, extremo: i, onClick: a, estilo: o, entrada: s, ...c }) {
 	let l = !!a;
 	return /* @__PURE__ */ v("div", {
 		...c,
@@ -1775,12 +1775,12 @@ function un({ izquierda: e, titulo: t, subtitulo: n, derecha: r, extremo: i, onC
 		]
 	});
 }
-function dn({ src: e, nombre: t = "", tamano: n = 40, tono: r = "acento", generico: i = !1, figura: a = !1, animada: s = !1 }) {
+function cn({ src: e, nombre: t = "", tamano: n = 40, tono: r = "acento", generico: i = !1, figura: a = !1, animada: s = !1 }) {
 	let [c, l] = o.useState(!1);
 	o.useEffect(() => {
 		l(!1);
 	}, [e]);
-	let u = t.split(" ").filter(Boolean).slice(0, 2).map((e) => e[0]).join("").toUpperCase(), d = e && !c, f = a && !d && !!t.trim(), p = f && (s === "hover" || s === "siempre"), m = o.useMemo(() => f && !p ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(at(t))}` : null, [
+	let u = t.split(" ").filter(Boolean).slice(0, 2).map((e) => e[0]).join("").toUpperCase(), d = e && !c, f = a && !d && !!t.trim(), p = f && (s === "hover" || s === "siempre"), m = o.useMemo(() => f && !p ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(nt(t))}` : null, [
 		f,
 		p,
 		t
@@ -1810,7 +1810,7 @@ function dn({ src: e, nombre: t = "", tamano: n = 40, tono: r = "acento", generi
 				height: "100%",
 				objectFit: "cover"
 			}
-		}) : p ? /* @__PURE__ */ _(ln, {
+		}) : p ? /* @__PURE__ */ _(on, {
 			name: t,
 			animate: s === "siempre" ? "always" : "hover",
 			"aria-hidden": "true",
@@ -1850,7 +1850,7 @@ function dn({ src: e, nombre: t = "", tamano: n = 40, tono: r = "acento", generi
 	});
 }
 // src/primitivas/Seccion.jsx
-function fn({ titulo: e, nota: t, accion: n, children: r, estilo: i }) {
+function ln({ titulo: e, nota: t, accion: n, children: r, estilo: i }) {
 	return /* @__PURE__ */ v("div", {
 		style: { ...i },
 		children: [/* @__PURE__ */ v("div", {
@@ -1896,10 +1896,10 @@ function fn({ titulo: e, nota: t, accion: n, children: r, estilo: i }) {
 	});
 }
 // src/ancho.js
-function G(e = 760) {
-	return pn(`(max-width: ${e}px)`);
+function J(e = 760) {
+	return un(`(max-width: ${e}px)`);
 }
-function pn(e) {
+function un(e) {
 	let [t, n] = h(() => typeof window < "u" && !!window.matchMedia && window.matchMedia(e).matches);
 	return u(() => {
 		if (typeof window > "u" || !window.matchMedia) return;
@@ -1907,15 +1907,15 @@ function pn(e) {
 		return n(t.matches), t.addEventListener("change", r), () => t.removeEventListener("change", r);
 	}, [e]), t;
 }
-var mn = {
+var dn = {
 	containerType: "inline-size",
 	minWidth: 0
 };
-function hn(e, t) {
+function fn(e, t) {
 	return `min(${e}, calc(100cqi / ${(Math.max(4, String(t ?? "").length) * .62).toFixed(2)}))`;
 }
 // src/primitivas/Migas.jsx
-var gn = /* @__PURE__ */ _("svg", {
+var pn = /* @__PURE__ */ _("svg", {
 	width: "13",
 	height: "13",
 	viewBox: "0 0 24 24",
@@ -1930,7 +1930,7 @@ var gn = /* @__PURE__ */ _("svg", {
 		opacity: .55
 	},
 	children: /* @__PURE__ */ _("path", { d: "M9 18l6-6-6-6" })
-}), _n = /* @__PURE__ */ _("svg", {
+}), mn = /* @__PURE__ */ _("svg", {
 	width: "15",
 	height: "15",
 	viewBox: "0 0 24 24",
@@ -1942,7 +1942,7 @@ var gn = /* @__PURE__ */ _("svg", {
 	"aria-hidden": !0,
 	style: { flexShrink: 0 },
 	children: /* @__PURE__ */ _("path", { d: "M19 12H5M12 19l-7-7 7-7" })
-}), vn = {
+}), hn = {
 	display: "inline-flex",
 	alignItems: "center",
 	gap: 6,
@@ -1961,13 +1961,13 @@ var gn = /* @__PURE__ */ _("svg", {
 	textOverflow: "ellipsis",
 	transition: "color var(--ds-t-state) var(--ds-ease)"
 };
-function yn({ ruta: e = [], estilo: t }) {
-	let n = G();
+function gn({ ruta: e = [], estilo: t }) {
+	let n = J();
 	if (e.length === 0) return null;
 	let r = e[e.length - 1], i = e.length > 1 ? e[e.length - 2] : null, a = i && i.ir ? /* @__PURE__ */ v("button", {
 		onClick: i.ir,
 		style: {
-			...vn,
+			...hn,
 			color: "var(--ds-ink-2)",
 			fontWeight: 600
 		},
@@ -1978,7 +1978,7 @@ function yn({ ruta: e = [], estilo: t }) {
 			e.currentTarget.style.color = "var(--ds-ink-2)";
 		},
 		children: [
-			_n,
+			mn,
 			" Volver a ",
 			i.texto
 		]
@@ -2035,11 +2035,11 @@ function yn({ ruta: e = [], estilo: t }) {
 									color: "var(--ds-ink-3)",
 									display: "inline-flex"
 								},
-								children: gn
+								children: pn
 							}), r || !t.ir ? /* @__PURE__ */ _("span", {
 								"aria-current": r ? "page" : void 0,
 								style: {
-									...vn,
+									...hn,
 									cursor: "default",
 									color: r ? "var(--ds-ink)" : "var(--ds-ink-3)",
 									fontWeight: r ? 700 : 600
@@ -2047,7 +2047,7 @@ function yn({ ruta: e = [], estilo: t }) {
 								children: t.texto
 							}) : /* @__PURE__ */ _("button", {
 								onClick: t.ir,
-								style: vn,
+								style: hn,
 								onMouseEnter: (e) => {
 									e.currentTarget.style.color = "var(--ds-ink)";
 								},
@@ -2066,7 +2066,7 @@ function yn({ ruta: e = [], estilo: t }) {
 	});
 }
 // src/primitivas/Barra.jsx
-function bn({ marca: e, secciones: t = [], activa: n, onIr: r, derecha: i, estilo: a }) {
+function _n({ marca: e, secciones: t = [], activa: n, onIr: r, derecha: i, estilo: a }) {
 	return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -2128,7 +2128,7 @@ function bn({ marca: e, secciones: t = [], activa: n, onIr: r, derecha: i, estil
 	});
 }
 // src/primitivas/Lamina.jsx
-function xn({ imagen: e, imagenChica: t, alt: n = "", alto: r = 200, children: i, pie: a, radio: s = "var(--ds-r-card)", encima: c = !0, encuadre: l = "center", fondo: u = !1, estilo: d, entrada: f, ...p }) {
+function vn({ imagen: e, imagenChica: t, alt: n = "", alto: r = 200, children: i, pie: a, radio: s = "var(--ds-r-card)", encima: c = !0, encuadre: l = "center", fondo: u = !1, estilo: d, entrada: f, ...p }) {
 	let [m, h] = o.useState(!1), y = ({ estiloExtra: r }) => /* @__PURE__ */ _("img", {
 		src: e,
 		srcSet: t ? `${t} 800w, ${e} 1600w` : void 0,
@@ -2251,7 +2251,7 @@ function xn({ imagen: e, imagenChica: t, alt: n = "", alto: r = 200, children: i
 	});
 }
 // src/primitivas/Azulejo.jsx
-function Sn({ icono: e, etiqueta: t, nota: n, color: r, onClick: i, ancho: a = 1, entrada: s, estilo: c }) {
+function yn({ icono: e, etiqueta: t, nota: n, color: r, onClick: i, ancho: a = 1, entrada: s, estilo: c }) {
 	let [l, u] = o.useState(!1), d = r || "var(--ds-accent)", f = `color-mix(in oklab, ${d}, var(--ds-mezcla-tono))`;
 	return /* @__PURE__ */ v("button", {
 		onClick: i,
@@ -2321,7 +2321,7 @@ function Sn({ icono: e, etiqueta: t, nota: n, color: r, onClick: i, ancho: a = 1
 	});
 }
 // src/primitivas/Interruptor.jsx
-function Cn({ encendido: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1, estilo: i }) {
+function bn({ encendido: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1, estilo: i }) {
 	let [a, o] = h(!1), s = a && !r ? 33 : 27;
 	return /* @__PURE__ */ _("button", {
 		type: "button",
@@ -2366,17 +2366,17 @@ function Cn({ encendido: e = !1, onCambio: t, etiqueta: n, deshabilitado: r = !1
 	});
 }
 // src/tituloBarra.js
-var wn = s(null), Tn = /* @__PURE__ */ new Map(), En = (e) => String(e ?? "").split("/").filter(Boolean).length;
-function Dn(e, t, n) {
+var xn = s(null), Sn = /* @__PURE__ */ new Map(), Cn = (e) => String(e ?? "").split("/").filter(Boolean).length;
+function wn(e, t, n) {
 	let r = getComputedStyle(e).getPropertyValue(t).trim();
 	return r.endsWith("ms") ? parseFloat(r) : r.endsWith("s") ? parseFloat(r) * 1e3 : n;
 }
-function On({ vista: e, eje: t = "auto", ambito: n = "vista", children: r, estilo: i }) {
+function Tn({ vista: e, eje: t = "auto", ambito: n = "vista", children: r, estilo: i }) {
 	let a = m(null);
 	return f(() => {
-		let r = a.current, i = Tn.get(n);
-		if (Tn.set(n, e), !r || e === void 0 || i === void 0 || i === e || typeof r.animate != "function" || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-		let o = t === "y" ? 0 : En(e) - En(i), s = o > 0 ? {
+		let r = a.current, i = Sn.get(n);
+		if (Sn.set(n, e), !r || e === void 0 || i === void 0 || i === e || typeof r.animate != "function" || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+		let o = t === "y" ? 0 : Cn(e) - Cn(i), s = o > 0 ? {
 			left: "24px",
 			top: "0px"
 		} : o < 0 ? {
@@ -2394,7 +2394,7 @@ function On({ vista: e, eje: t = "auto", ambito: n = "vista", children: r, estil
 			left: "0px",
 			top: "0px"
 		}], {
-			duration: Dn(r, "--ds-t-vista", 320),
+			duration: wn(r, "--ds-t-vista", 320),
 			easing: getComputedStyle(r).getPropertyValue("--ds-ease").trim() || "cubic-bezier(0.16, 1, 0.3, 1)",
 			fill: "none"
 		});
@@ -2413,8 +2413,8 @@ function On({ vista: e, eje: t = "auto", ambito: n = "vista", children: r, estil
 	});
 }
 // src/primitivas/Modal.jsx
-function kn({ abierto: e, onCerrar: t, titulo: n, nota: r, children: i, acciones: a, ancho: o = 560, estilo: s, lado: c }) {
-	let l = G(), d = c === "derecha" && !l, f = m(null), p = m(null), h = m(t);
+function En({ abierto: e, onCerrar: t, titulo: n, nota: r, children: i, acciones: a, ancho: o = 560, estilo: s, lado: c }) {
+	let l = J(), d = c === "derecha" && !l, f = m(null), p = m(null), h = m(t);
 	h.current = t;
 	let g = m(null), b = (e) => {
 		!l || e.button > 0 || (g.current = {
@@ -2617,7 +2617,7 @@ function kn({ abierto: e, onCerrar: t, titulo: n, nota: r, children: i, acciones
 		})]
 	}), document.body);
 }
-var An = {
+var Dn = {
 	ok: {
 		tono: "var(--ds-ok)",
 		suave: "var(--ds-ok-soft)",
@@ -2643,9 +2643,9 @@ var An = {
 		d: "M12 16v-5M12 8h.01"
 	}
 };
-function jn({ abierto: e, severidad: t = "info", titulo: n, mensaje: r, onCerrar: i, acciones: a }) {
-	let o = An[t] || An.info, s = c(() => i?.(), [i]), l = (a || []).some((e) => e.cierra);
-	return /* @__PURE__ */ _(kn, {
+function On({ abierto: e, severidad: t = "info", titulo: n, mensaje: r, onCerrar: i, acciones: a }) {
+	let o = Dn[t] || Dn.info, s = c(() => i?.(), [i]), l = (a || []).some((e) => e.cierra);
+	return /* @__PURE__ */ _(En, {
 		abierto: e,
 		onCerrar: s,
 		ancho: 420,
@@ -2709,13 +2709,13 @@ function jn({ abierto: e, severidad: t = "info", titulo: n, mensaje: r, onCerrar
 						marginTop: "var(--ds-5)",
 						flexWrap: "wrap"
 					},
-					children: [(a || []).map((e, t) => /* @__PURE__ */ _(H, {
+					children: [(a || []).map((e, t) => /* @__PURE__ */ _(G, {
 						variante: e.primaria ? "solido" : "contorno",
 						onClick: () => {
 							e.onClick?.(), s();
 						},
 						children: e.texto
-					}, t)), !l && /* @__PURE__ */ _(H, {
+					}, t)), !l && /* @__PURE__ */ _(G, {
 						variante: (a || []).length ? "fantasma" : "solido",
 						onClick: s,
 						children: "Entendido"
@@ -2726,8 +2726,8 @@ function jn({ abierto: e, severidad: t = "info", titulo: n, mensaje: r, onCerrar
 	});
 }
 // src/primitivas/Flotante.jsx
-var Mn = 8;
-function Nn({ ancla: e, abierto: t, onCerrar: n, children: r, rol: i = "menu", etiqueta: a, minAncho: o = 200, estilo: s, lado: c = "abajo" }) {
+var kn = 8;
+function An({ ancla: e, abierto: t, onCerrar: n, children: r, rol: i = "menu", etiqueta: a, minAncho: o = 200, estilo: s, lado: c = "abajo" }) {
 	let l = m(null), [d, p] = h(null), g = m(n);
 	return g.current = n, f(() => {
 		if (!t) {
@@ -2738,8 +2738,8 @@ function Nn({ ancla: e, abierto: t, onCerrar: n, children: r, rol: i = "menu", e
 			let t = e?.current?.getBoundingClientRect(), n = l.current?.getBoundingClientRect();
 			if (!t) return;
 			let r = n?.width || o, i = n?.height || 0, a = window.innerWidth, s = window.innerHeight;
-			if (c === "derecha" && t.right + 8 + r <= a - Mn) {
-				let e = Math.max(Mn, Math.min(t.top, s - i - Mn));
+			if (c === "derecha" && t.right + 8 + r <= a - kn) {
+				let e = Math.max(kn, Math.min(t.top, s - i - kn));
 				p({
 					izq: t.right + 8,
 					top: e,
@@ -2747,8 +2747,8 @@ function Nn({ ancla: e, abierto: t, onCerrar: n, children: r, rol: i = "menu", e
 				});
 				return;
 			}
-			let u = s - t.bottom, d = i > 0 && u < i + Mn && t.top > u, f = d ? Math.max(Mn, t.top - i - 6) : t.bottom + 6, m = t.left;
-			m + r > a - Mn && (m = t.right - r), m = Math.max(Mn, Math.min(m, a - r - Mn)), p({
+			let u = s - t.bottom, d = i > 0 && u < i + kn && t.top > u, f = d ? Math.max(kn, t.top - i - 6) : t.bottom + 6, m = t.left;
+			m + r > a - kn && (m = t.right - r), m = Math.max(kn, Math.min(m, a - r - kn)), p({
 				izq: m,
 				top: f,
 				haciaArriba: d
@@ -2816,7 +2816,7 @@ function Nn({ ancla: e, abierto: t, onCerrar: n, children: r, rol: i = "menu", e
 		children: r
 	}), document.body);
 }
-function Pn({ children: e, elegida: t, onClick: n, rol: r = "menuitemradio", nota: i, peligro: a }) {
+function jn({ children: e, elegida: t, onClick: n, rol: r = "menuitemradio", nota: i, peligro: a }) {
 	return /* @__PURE__ */ v("button", {
 		type: "button",
 		role: r,
@@ -2872,29 +2872,29 @@ function Pn({ children: e, elegida: t, onClick: n, rol: r = "menuitemradio", not
 	});
 }
 // src/Armazon.jsx
-var Fn = "ds-nav", In = [
+var Mn = "ds-nav", Nn = [
 	"topbar",
 	"sidebar",
 	"dock"
-], Ln = 64, Rn = 52, zn = s({
+], Pn = 64, Fn = 52, In = s({
 	modo: "topbar",
 	movil: !1,
 	fijarModo: () => {}
-}), Bn = () => l(zn);
-function Vn(e) {
+}), Ln = () => l(In);
+function Rn(e) {
 	try {
-		let e = localStorage.getItem(Fn);
-		if (In.includes(e)) return e;
+		let e = localStorage.getItem(Mn);
+		if (Nn.includes(e)) return e;
 	} catch {}
-	return In.includes(e) ? e : "topbar";
+	return Nn.includes(e) ? e : "topbar";
 }
-var Hn = {
+var zn = {
 	background: "var(--ds-frame)",
 	backdropFilter: "var(--ds-blur)",
 	WebkitBackdropFilter: "var(--ds-blur)",
 	border: "1px solid var(--ds-line)"
 };
-function Un(e, t) {
+function Bn(e, t) {
 	f(() => {
 		let n = document.documentElement.style;
 		return n.setProperty("--ds-reserva-arriba", e), n.setProperty("--ds-reserva-abajo", t), () => {
@@ -2902,7 +2902,7 @@ function Un(e, t) {
 		};
 	}, [e, t]);
 }
-function Wn({ n: e, sobre: t = !1, en: n }) {
+function Vn({ n: e, sobre: t = !1, en: n }) {
 	let r = Number(e) || 0;
 	return r <= 0 ? null : /* @__PURE__ */ v("span", {
 		className: "ds-num",
@@ -2934,7 +2934,7 @@ function Wn({ n: e, sobre: t = !1, en: n }) {
 			"aria-hidden": !0,
 			children: r > 99 ? "99+" : r
 		}), /* @__PURE__ */ v("span", {
-			style: Gn,
+			style: Hn,
 			children: [
 				", ",
 				r,
@@ -2943,7 +2943,7 @@ function Wn({ n: e, sobre: t = !1, en: n }) {
 		})]
 	});
 }
-var Gn = {
+var Hn = {
 	position: "absolute",
 	width: 1,
 	height: 1,
@@ -2953,8 +2953,8 @@ var Gn = {
 	clip: "rect(0 0 0 0)",
 	whiteSpace: "nowrap",
 	border: 0
-}, Kn = (e, t) => (Number(t) || 0) > 0 ? `${e}, ${t} pendientes` : e;
-function qn({ s: e, alto: t = 18 }) {
+}, Un = (e, t) => (Number(t) || 0) > 0 ? `${e}, ${t} pendientes` : e;
+function Wn({ s: e, alto: t = 18 }) {
 	return /* @__PURE__ */ v("span", {
 		style: {
 			position: "relative",
@@ -2964,18 +2964,18 @@ function qn({ s: e, alto: t = 18 }) {
 			height: t,
 			flexShrink: 0
 		},
-		children: [e.icono || "•", /* @__PURE__ */ _(Wn, {
+		children: [e.icono || "•", /* @__PURE__ */ _(Vn, {
 			n: e.insignia,
 			sobre: !0
 		})]
 	});
 }
-var K = (e) => Array.isArray(e?.hijos) && e.hijos.length > 0, Jn = (e, t) => e.id === t || K(e) && e.hijos.some((e) => e.id === t), Yn = (e) => !K(e) || !!(e.ruta || e.navegable), Xn = (e) => e.reduce((e, t) => e + (Number(t.insignia) || 0), 0), Zn = (e) => K(e) ? {
+var Gn = (e) => Array.isArray(e?.hijos) && e.hijos.length > 0, Kn = (e, t) => e.id === t || Gn(e) && e.hijos.some((e) => e.id === t), qn = (e) => !Gn(e) || !!(e.ruta || e.navegable), Jn = (e) => e.reduce((e, t) => e + (Number(t.insignia) || 0), 0), Yn = (e) => Gn(e) ? {
 	...e,
 	insigniaPropia: e.insignia,
-	insignia: (Number(e.insignia) || 0) + Xn(e.hijos)
+	insignia: (Number(e.insignia) || 0) + Jn(e.hijos)
 } : e;
-function Qn({ abierta: e, tam: t = 13 }) {
+function Xn({ abierta: e, tam: t = 13 }) {
 	return /* @__PURE__ */ _("svg", {
 		width: t,
 		height: t,
@@ -2994,7 +2994,7 @@ function Qn({ abierta: e, tam: t = 13 }) {
 		children: /* @__PURE__ */ _("path", { d: "M6 9l6 6 6-6" })
 	});
 }
-function $n({ texto: e, nota: t, insignia: n, esta: r, onClick: i }) {
+function Zn({ texto: e, nota: t, insignia: n, esta: r, onClick: i }) {
 	return /* @__PURE__ */ v("button", {
 		type: "button",
 		role: "menuitem",
@@ -3044,21 +3044,21 @@ function $n({ texto: e, nota: t, insignia: n, esta: r, onClick: i }) {
 				},
 				children: t
 			})]
-		}), /* @__PURE__ */ _(Wn, { n })]
+		}), /* @__PURE__ */ _(Vn, { n })]
 	});
 }
-function er({ s: e, ancla: t, abierto: n, onCerrar: r, activa: i, onIr: a, lado: o }) {
+function Qn({ s: e, ancla: t, abierto: n, onCerrar: r, activa: i, onIr: a, lado: o }) {
 	let s = (e) => {
 		r(), a?.(e);
 	};
-	return /* @__PURE__ */ v(Nn, {
+	return /* @__PURE__ */ v(An, {
 		ancla: t,
 		abierto: n,
 		onCerrar: r,
 		etiqueta: e.texto,
 		minAncho: 220,
 		lado: o,
-		children: [Yn(e) && /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _($n, {
+		children: [qn(e) && /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(Zn, {
 			texto: e.texto,
 			nota: "Resumen",
 			esta: e.id === i,
@@ -3070,7 +3070,7 @@ function er({ s: e, ancla: t, abierto: n, onCerrar: r, activa: i, onIr: a, lado:
 				background: "var(--ds-line)",
 				margin: "4px 6px"
 			}
-		})] }), e.hijos.map((e) => /* @__PURE__ */ _($n, {
+		})] }), e.hijos.map((e) => /* @__PURE__ */ _(Zn, {
 			texto: e.texto,
 			insignia: e.insignia,
 			esta: e.id === i,
@@ -3078,7 +3078,7 @@ function er({ s: e, ancla: t, abierto: n, onCerrar: r, activa: i, onIr: a, lado:
 		}, e.id))]
 	});
 }
-function tr({ fuente: e, alt: t, alto: n }) {
+function $n({ fuente: e, alt: t, alto: n }) {
 	return e ? typeof e == "string" ? /* @__PURE__ */ _("img", {
 		src: e,
 		alt: t,
@@ -3098,7 +3098,7 @@ function tr({ fuente: e, alt: t, alto: n }) {
 		children: e
 	}) : null;
 }
-function nr({ texto: e = "", alto: t = 28 }) {
+function er({ texto: e = "", alto: t = 28 }) {
 	return /* @__PURE__ */ _("span", {
 		"aria-hidden": !0,
 		className: "ds-monograma",
@@ -3118,8 +3118,8 @@ function nr({ texto: e = "", alto: t = 28 }) {
 		}
 	});
 }
-function rr({ marca: e, logo: t, iconoApp: n, compacto: r = !1, encoge: i = !1, onInicio: a }) {
-	let o = typeof e == "string" ? e : "", s = t?.icono ? /* @__PURE__ */ _(tr, {
+function tr({ marca: e, logo: t, iconoApp: n, compacto: r = !1, encoge: i = !1, onInicio: a }) {
+	let o = typeof e == "string" ? e : "", s = t?.icono ? /* @__PURE__ */ _($n, {
 		fuente: t.icono,
 		alt: "",
 		alto: 28
@@ -3130,7 +3130,7 @@ function rr({ marca: e, logo: t, iconoApp: n, compacto: r = !1, encoge: i = !1, 
 			flexShrink: 0
 		},
 		children: n
-	}) : o ? /* @__PURE__ */ _(nr, { texto: o }) : null;
+	}) : o ? /* @__PURE__ */ _(er, { texto: o }) : null;
 	if (r && !s) return null;
 	let c = /* @__PURE__ */ _("span", {
 		style: {
@@ -3139,7 +3139,7 @@ function rr({ marca: e, logo: t, iconoApp: n, compacto: r = !1, encoge: i = !1, 
 			textOverflow: "ellipsis"
 		},
 		children: e
-	}), l = r ? s : t?.completo ? /* @__PURE__ */ _(tr, {
+	}), l = r ? s : t?.completo ? /* @__PURE__ */ _($n, {
 		fuente: t.completo,
 		alt: o,
 		alto: 28
@@ -3175,7 +3175,7 @@ function rr({ marca: e, logo: t, iconoApp: n, compacto: r = !1, encoge: i = !1, 
 		children: l
 	});
 }
-function ir({ s: e, esta: t, onIr: n }) {
+function nr({ s: e, esta: t, onIr: n }) {
 	return /* @__PURE__ */ v("button", {
 		onClick: () => n?.(e),
 		"aria-current": t ? "page" : void 0,
@@ -3212,12 +3212,12 @@ function ir({ s: e, esta: t, onIr: n }) {
 		children: [
 			e.icono,
 			e.texto,
-			/* @__PURE__ */ _(Wn, { n: e.insignia })
+			/* @__PURE__ */ _(Vn, { n: e.insignia })
 		]
 	});
 }
-function ar({ s: e, activa: t, onIr: n }) {
-	let [r, i] = h(!1), a = m(null), o = Jn(e, t), s = Yn(e), c = {
+function rr({ s: e, activa: t, onIr: n }) {
+	let [r, i] = h(!1), a = m(null), o = Kn(e, t), s = qn(e), c = {
 		display: "inline-flex",
 		alignItems: "center",
 		gap: 8,
@@ -3259,7 +3259,7 @@ function ar({ s: e, activa: t, onIr: n }) {
 			children: [
 				e.icono,
 				e.texto,
-				/* @__PURE__ */ _(Wn, { n: e.insignia })
+				/* @__PURE__ */ _(Vn, { n: e.insignia })
 			]
 		}), /* @__PURE__ */ _("button", {
 			type: "button",
@@ -3272,7 +3272,7 @@ function ar({ s: e, activa: t, onIr: n }) {
 				...c,
 				padding: "9px 10px 9px 8px"
 			},
-			children: /* @__PURE__ */ _(Qn, { abierta: r })
+			children: /* @__PURE__ */ _(Xn, { abierta: r })
 		})] }) : /* @__PURE__ */ v("button", {
 			type: "button",
 			ref: a,
@@ -3286,10 +3286,10 @@ function ar({ s: e, activa: t, onIr: n }) {
 			children: [
 				e.icono,
 				e.texto,
-				/* @__PURE__ */ _(Wn, { n: e.insignia }),
-				/* @__PURE__ */ _(Qn, { abierta: r })
+				/* @__PURE__ */ _(Vn, { n: e.insignia }),
+				/* @__PURE__ */ _(Xn, { abierta: r })
 			]
-		}), /* @__PURE__ */ _(er, {
+		}), /* @__PURE__ */ _(Qn, {
 			s: e,
 			ancla: a,
 			abierto: r,
@@ -3299,7 +3299,7 @@ function ar({ s: e, activa: t, onIr: n }) {
 		})]
 	});
 }
-function or({ s: e, texto: t, esta: n, sangria: r = !1, onClick: i }) {
+function ir({ s: e, texto: t, esta: n, sangria: r = !1, onClick: i }) {
 	return /* @__PURE__ */ v("button", {
 		type: "button",
 		onClick: i,
@@ -3322,7 +3322,7 @@ function or({ s: e, texto: t, esta: n, sangria: r = !1, onClick: i }) {
 			color: n ? "var(--ds-accent-tinta)" : "var(--ds-ink)"
 		},
 		children: [
-			!r && /* @__PURE__ */ _(qn, { s: {
+			!r && /* @__PURE__ */ _(Wn, { s: {
 				...e,
 				insignia: 0
 			} }),
@@ -3341,15 +3341,15 @@ function or({ s: e, texto: t, esta: n, sangria: r = !1, onClick: i }) {
 					children: e.nota
 				})]
 			}),
-			/* @__PURE__ */ _(Wn, { n: e.insignia })
+			/* @__PURE__ */ _(Vn, { n: e.insignia })
 		]
 	});
 }
-function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo: a = "Más" }) {
+function ar({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo: a = "Más" }) {
 	let o = (e) => {
 		t(), i?.(e);
-	}, s = n.length === 1 && K(n[0]) ? n[0] : null;
-	return /* @__PURE__ */ _(kn, {
+	}, s = n.length === 1 && Gn(n[0]) ? n[0] : null;
+	return /* @__PURE__ */ _(En, {
 		abierto: e,
 		onCerrar: t,
 		titulo: a,
@@ -3361,7 +3361,7 @@ function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo:
 				gap: 2,
 				margin: "calc(var(--ds-2) * -1) 0"
 			},
-			children: s ? /* @__PURE__ */ v(g, { children: [Yn(s) && /* @__PURE__ */ _(or, {
+			children: s ? /* @__PURE__ */ v(g, { children: [qn(s) && /* @__PURE__ */ _(ir, {
 				s: {
 					...s,
 					insignia: s.insigniaPropia
@@ -3369,14 +3369,14 @@ function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo:
 				texto: "Resumen",
 				esta: s.id === r,
 				onClick: () => o(s)
-			}), s.hijos.map((e) => /* @__PURE__ */ _(or, {
+			}), s.hijos.map((e) => /* @__PURE__ */ _(ir, {
 				s: {
 					icono: s.icono,
 					...e
 				},
 				esta: e.id === r,
 				onClick: () => o(e)
-			}, e.id))] }) : n.map((e) => K(e) ? /* @__PURE__ */ v("div", {
+			}, e.id))] }) : n.map((e) => Gn(e) ? /* @__PURE__ */ v("div", {
 				role: "group",
 				"aria-label": e.texto,
 				style: {
@@ -3384,7 +3384,7 @@ function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo:
 					flexDirection: "column",
 					gap: 2
 				},
-				children: [Yn(e) ? /* @__PURE__ */ _(or, {
+				children: [qn(e) ? /* @__PURE__ */ _(ir, {
 					s: {
 						...e,
 						insignia: e.insigniaPropia
@@ -3402,17 +3402,17 @@ function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo:
 						fontWeight: 700,
 						color: "var(--ds-ink-2)"
 					},
-					children: [/* @__PURE__ */ _(qn, { s: {
+					children: [/* @__PURE__ */ _(Wn, { s: {
 						...e,
 						insignia: 0
 					} }), e.texto]
-				}), e.hijos.map((e) => /* @__PURE__ */ _(or, {
+				}), e.hijos.map((e) => /* @__PURE__ */ _(ir, {
 					s: e,
 					sangria: !0,
 					esta: e.id === r,
 					onClick: () => o(e)
 				}, e.id))]
-			}, e.id) : /* @__PURE__ */ _(or, {
+			}, e.id) : /* @__PURE__ */ _(ir, {
 				s: e,
 				esta: e.id === r,
 				onClick: () => o(e)
@@ -3420,7 +3420,7 @@ function sr({ abierto: e, onCerrar: t, secciones: n, activa: r, onIr: i, titulo:
 		})
 	});
 }
-function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, children: c }) {
+function or({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, children: c }) {
 	let l = m(null), [u, d] = h(56);
 	return f(() => {
 		let e = l.current;
@@ -3429,7 +3429,7 @@ function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		t();
 		let n = new ResizeObserver(t);
 		return n.observe(e), () => n.disconnect();
-	}, []), Un(`${Math.round(u) + 36}px`, "var(--ds-4)"), /* @__PURE__ */ v("div", {
+	}, []), Bn(`${Math.round(u) + 36}px`, "var(--ds-4)"), /* @__PURE__ */ v("div", {
 		style: {
 			minHeight: "100%",
 			padding: "var(--ds-4)"
@@ -3437,7 +3437,7 @@ function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		children: [/* @__PURE__ */ v("header", {
 			ref: l,
 			style: {
-				...Hn,
+				...zn,
 				display: "flex",
 				alignItems: "center",
 				gap: "var(--ds-2)",
@@ -3456,7 +3456,7 @@ function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						paddingLeft: 8,
 						paddingRight: 8
 					},
-					children: /* @__PURE__ */ _(rr, {
+					children: /* @__PURE__ */ _(tr, {
 						marca: e,
 						logo: t,
 						iconoApp: r,
@@ -3472,11 +3472,11 @@ function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						flex: 1,
 						minWidth: 0
 					},
-					children: i.map((e) => K(e) ? /* @__PURE__ */ _(ar, {
+					children: i.map((e) => Gn(e) ? /* @__PURE__ */ _(rr, {
 						s: e,
 						activa: a,
 						onIr: o
-					}, e.id) : /* @__PURE__ */ _(ir, {
+					}, e.id) : /* @__PURE__ */ _(nr, {
 						s: e,
 						esta: e.id === a,
 						onIr: o
@@ -3497,7 +3497,7 @@ function cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		})]
 	});
 }
-function lr({ s: e, esta: t, marcado: n, riel: r, bajo: i, hijo: a = !1, enFila: o = !1, onClick: s, botonRef: c, insignia: l, extra: u, ...d }) {
+function sr({ s: e, esta: t, marcado: n, riel: r, bajo: i, hijo: a = !1, enFila: o = !1, onClick: s, botonRef: c, insignia: l, extra: u, ...d }) {
 	let f = l ?? e.insignia;
 	return /* @__PURE__ */ v("button", {
 		ref: c,
@@ -3539,7 +3539,7 @@ function lr({ s: e, esta: t, marcado: n, riel: r, bajo: i, hijo: a = !1, enFila:
 					color: t || n ? "var(--ds-accent-tinta)" : "inherit",
 					lineHeight: 0
 				},
-				children: /* @__PURE__ */ _(qn, { s: r ? {
+				children: /* @__PURE__ */ _(Wn, { s: r ? {
 					...e,
 					insignia: 0
 				} : e })
@@ -3554,16 +3554,16 @@ function lr({ s: e, esta: t, marcado: n, riel: r, bajo: i, hijo: a = !1, enFila:
 				},
 				children: e.texto
 			}),
-			r && /* @__PURE__ */ _(Wn, { n: f }),
+			r && /* @__PURE__ */ _(Vn, { n: f }),
 			r && u
 		]
 	});
 }
-function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
-	let a = Jn(e, t), [o, s] = h(a), [c, l] = h(!1), f = m(null), p = d();
+function cr({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
+	let a = Kn(e, t), [o, s] = h(a), [c, l] = h(!1), f = m(null), p = d();
 	if (u(() => {
 		a && s(!0);
-	}, [a]), !n) return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(lr, {
+	}, [a]), !n) return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(sr, {
 		s: e,
 		esta: a,
 		riel: !1,
@@ -3572,7 +3572,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 		onClick: () => l((e) => !e),
 		"aria-haspopup": "menu",
 		"aria-expanded": c
-	}), /* @__PURE__ */ _(er, {
+	}), /* @__PURE__ */ _(Qn, {
 		s: e,
 		ancla: f,
 		abierto: c,
@@ -3581,7 +3581,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 		onIr: i,
 		lado: "derecha"
 	})] });
-	let y = Yn(e), b = () => s((e) => !e);
+	let y = qn(e), b = () => s((e) => !e);
 	return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -3594,7 +3594,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 				alignItems: "center",
 				gap: 2
 			},
-			children: [/* @__PURE__ */ _(lr, {
+			children: [/* @__PURE__ */ _(sr, {
 				s: e,
 				esta: e.id === t,
 				marcado: a,
@@ -3610,7 +3610,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 						color: "var(--ds-ink-3)",
 						lineHeight: 0
 					},
-					children: /* @__PURE__ */ _(Qn, { abierta: o })
+					children: /* @__PURE__ */ _(Xn, { abierta: o })
 				})
 			}), y && /* @__PURE__ */ _("button", {
 				type: "button",
@@ -3630,7 +3630,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 					color: "var(--ds-ink-3)",
 					borderRadius: "var(--ds-r-item)"
 				},
-				children: /* @__PURE__ */ _(Qn, { abierta: o })
+				children: /* @__PURE__ */ _(Xn, { abierta: o })
 			})]
 		}), /* @__PURE__ */ _("div", {
 			id: p,
@@ -3657,7 +3657,7 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 						translate: o ? "0 0" : "0 -6px",
 						transition: o ? "opacity var(--ds-t-move) var(--ds-ease) 60ms, translate var(--ds-t-move) var(--ds-ease) 60ms" : "opacity var(--ds-t-state) var(--ds-ease), translate var(--ds-t-state) var(--ds-ease)"
 					},
-					children: e.hijos.map((e) => /* @__PURE__ */ _(lr, {
+					children: e.hijos.map((e) => /* @__PURE__ */ _(sr, {
 						s: e,
 						hijo: !0,
 						esta: e.id === t,
@@ -3670,16 +3670,16 @@ function ur({ s: e, activa: t, riel: n, bajo: r, onIr: i }) {
 		})]
 	});
 }
-function dr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, children: c }) {
-	let [l, u] = h(!0), d = pn("(max-height: 760px)"), f = l, p = f ? 244 : 64;
-	return Un("var(--ds-4)", "var(--ds-4)"), /* @__PURE__ */ v("div", {
+function lr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, children: c }) {
+	let [l, u] = h(!0), d = un("(max-height: 760px)"), f = l, p = f ? 244 : 64;
+	return Bn("var(--ds-4)", "var(--ds-4)"), /* @__PURE__ */ v("div", {
 		style: {
 			minHeight: "100%",
 			padding: "var(--ds-4)"
 		},
 		children: [/* @__PURE__ */ v("aside", {
 			style: {
-				...Hn,
+				...zn,
 				width: p,
 				borderRadius: "var(--ds-r-frame)",
 				padding: "var(--ds-3)",
@@ -3708,7 +3708,7 @@ function dr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						flexShrink: 0,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ _(rr, {
+					children: [/* @__PURE__ */ _(tr, {
 						marca: e,
 						logo: t,
 						iconoApp: r,
@@ -3752,13 +3752,13 @@ function dr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						margin: "0 calc(var(--ds-1) * -1)",
 						padding: "2px var(--ds-1)"
 					},
-					children: i.map((e) => K(e) ? /* @__PURE__ */ _(ur, {
+					children: i.map((e) => Gn(e) ? /* @__PURE__ */ _(cr, {
 						s: e,
 						activa: a,
 						riel: f,
 						bajo: d,
 						onIr: o
-					}, e.id) : /* @__PURE__ */ _(lr, {
+					}, e.id) : /* @__PURE__ */ _(sr, {
 						s: e,
 						esta: e.id === a,
 						riel: f,
@@ -3789,14 +3789,14 @@ function dr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		})]
 	});
 }
-var fr = 48;
-function pr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
+var ur = 48;
+function dr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
 	return /* @__PURE__ */ v("button", {
 		ref: i,
 		type: "button",
 		onClick: () => r?.(e),
 		title: e.texto,
-		"aria-label": n ? void 0 : Kn(e.texto, e.insignia),
+		"aria-label": n ? void 0 : Un(e.texto, e.insignia),
 		"aria-current": t && !a["aria-haspopup"] ? "page" : void 0,
 		...a,
 		style: {
@@ -3810,7 +3810,7 @@ function pr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
 			fontSize: "0.66rem",
 			fontWeight: 600,
 			padding: n ? "7px 15px" : 0,
-			minWidth: n ? 0 : fr,
+			minWidth: n ? 0 : ur,
 			height: n ? "auto" : 44,
 			boxSizing: "border-box",
 			borderRadius: "var(--ds-r-item)",
@@ -3829,7 +3829,7 @@ function pr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
 			e.currentTarget.style.transform = "none", t || (e.currentTarget.style.background = "transparent", e.currentTarget.style.color = "var(--ds-ink-2)");
 		},
 		children: [
-			/* @__PURE__ */ _(qn, {
+			/* @__PURE__ */ _(Wn, {
 				s: n ? {
 					...e,
 					insignia: 0
@@ -3837,7 +3837,7 @@ function pr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
 				alto: 19
 			}),
 			n && e.texto,
-			n && /* @__PURE__ */ _(Wn, {
+			n && /* @__PURE__ */ _(Vn, {
 				n: e.insignia,
 				en: {
 					top: 1,
@@ -3847,17 +3847,17 @@ function pr({ s: e, esta: t, conTexto: n, onIr: r, botonRef: i, ...a }) {
 		]
 	});
 }
-function mr({ s: e, activa: t, conTexto: n, onIr: r }) {
+function fr({ s: e, activa: t, conTexto: n, onIr: r }) {
 	let [i, a] = h(!1), o = m(null);
-	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(pr, {
+	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(dr, {
 		s: e,
-		esta: Jn(e, t),
+		esta: Kn(e, t),
 		conTexto: n,
 		botonRef: o,
 		onIr: () => a((e) => !e),
 		"aria-haspopup": "menu",
 		"aria-expanded": i
-	}), /* @__PURE__ */ _(er, {
+	}), /* @__PURE__ */ _(Qn, {
 		s: e,
 		ancla: o,
 		abierto: i,
@@ -3866,9 +3866,9 @@ function mr({ s: e, activa: t, conTexto: n, onIr: r }) {
 		onIr: r
 	})] });
 }
-function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: u = !1, onInicioAbierto: d, children: p }) {
+function pr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: u = !1, onInicioAbierto: d, children: p }) {
 	let g = m(null), y = m(null), b = m(null), x = m(null), [S, C] = h(0), [w, T] = h(i.length), [E, D] = h(!1);
-	Un("var(--ds-4)", "calc(64px + var(--ds-6) + env(safe-area-inset-bottom, 0px))");
+	Bn("var(--ds-4)", "calc(64px + var(--ds-6) + env(safe-area-inset-bottom, 0px))");
 	let O = c(() => {
 		let e = g.current;
 		if (!e) return;
@@ -3932,11 +3932,11 @@ function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						children: /* @__PURE__ */ _("div", {
 							ref: y,
 							style: M,
-							children: l ? /* @__PURE__ */ _(br, {
+							children: l ? /* @__PURE__ */ _(vr, {
 								abierto: u,
 								icono: r,
 								onClick: () => d?.(!u)
-							}) : /* @__PURE__ */ _(rr, {
+							}) : /* @__PURE__ */ _(tr, {
 								marca: e,
 								logo: t,
 								iconoApp: r,
@@ -3955,19 +3955,19 @@ function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 							gap: "var(--ds-1)",
 							position: "relative"
 						},
-						children: [k.map((e) => K(e) ? /* @__PURE__ */ _(mr, {
+						children: [k.map((e) => Gn(e) ? /* @__PURE__ */ _(fr, {
 							s: e,
 							activa: a,
 							conTexto: S === 0,
 							onIr: o
-						}, e.id) : /* @__PURE__ */ _(pr, {
+						}, e.id) : /* @__PURE__ */ _(dr, {
 							s: e,
 							esta: e.id === a,
 							conTexto: S === 0,
 							onIr: o
-						}, e.id)), A.length > 0 && /* @__PURE__ */ _(gr, {
-							activo: A.some((e) => Jn(e, a)),
-							insignia: Xn(A),
+						}, e.id)), A.length > 0 && /* @__PURE__ */ _(mr, {
+							activo: A.some((e) => Kn(e, a)),
+							insignia: Jn(A),
 							onClick: () => D(!0),
 							alto: 44
 						})]
@@ -3996,7 +3996,7 @@ function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 							gap: "var(--ds-1)",
 							width: "max-content"
 						},
-						children: i.map((e) => /* @__PURE__ */ _(pr, {
+						children: i.map((e) => /* @__PURE__ */ _(dr, {
 							s: e,
 							esta: !1,
 							conTexto: !0
@@ -4004,7 +4004,7 @@ function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 					})
 				]
 			}),
-			/* @__PURE__ */ _(sr, {
+			/* @__PURE__ */ _(ar, {
 				abierto: E,
 				onCerrar: () => D(!1),
 				secciones: A,
@@ -4015,15 +4015,15 @@ function hr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		]
 	});
 }
-function gr({ activo: e, insignia: t, onClick: n, alto: r }) {
+function mr({ activo: e, insignia: t, onClick: n, alto: r }) {
 	return /* @__PURE__ */ _("button", {
 		onClick: n,
 		title: "Más secciones",
-		"aria-label": Kn("Más secciones", t),
+		"aria-label": Un("Más secciones", t),
 		style: {
 			display: "grid",
 			placeItems: "center",
-			minWidth: fr,
+			minWidth: ur,
 			height: r,
 			borderRadius: "var(--ds-r-item)",
 			border: "none",
@@ -4032,13 +4032,13 @@ function gr({ activo: e, insignia: t, onClick: n, alto: r }) {
 			background: e ? "var(--ds-ink)" : "transparent",
 			color: e ? "var(--ds-surface-solid)" : "var(--ds-ink-2)"
 		},
-		children: /* @__PURE__ */ _(qn, { s: {
+		children: /* @__PURE__ */ _(Wn, { s: {
 			insignia: t,
-			icono: _r
+			icono: hr
 		} })
 	});
 }
-var _r = /* @__PURE__ */ v("svg", {
+var hr = /* @__PURE__ */ v("svg", {
 	width: "18",
 	height: "18",
 	viewBox: "0 0 24 24",
@@ -4061,10 +4061,10 @@ var _r = /* @__PURE__ */ v("svg", {
 			r: "1.8"
 		})
 	]
-}), vr = 5;
-function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, inicio: c, inicioAbierto: l = !1, onInicioAbierto: u, volver: d, children: f }) {
-	let [p, m] = h(!1), [g, y] = h(null), [b, x] = h(null), S = i.length <= vr, C = S ? i : i.slice(0, 4), w = S ? [] : i.slice(4), T = "calc(52px + env(safe-area-inset-top, 0px) + var(--ds-3))", E = "calc(64px + env(safe-area-inset-bottom, 0px) + var(--ds-4))";
-	Un(T, E);
+}), gr = 5;
+function _r({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a, onIr: o, derecha: s, inicio: c, inicioAbierto: l = !1, onInicioAbierto: u, volver: d, children: f }) {
+	let [p, m] = h(!1), [g, y] = h(null), [b, x] = h(null), S = i.length <= gr, C = S ? i : i.slice(0, 4), w = S ? [] : i.slice(4), T = "calc(52px + env(safe-area-inset-top, 0px) + var(--ds-3))", E = "calc(64px + env(safe-area-inset-bottom, 0px) + var(--ds-4))";
+	Bn(T, E);
 	let D = (e, { esta: t, onClick: n, etiqueta: r }) => /* @__PURE__ */ v("button", {
 		onClick: n,
 		"aria-current": t ? "page" : void 0,
@@ -4098,7 +4098,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 					background: t ? "var(--ds-accent-soft)" : "transparent",
 					transition: "background var(--ds-t-state) var(--ds-ease)"
 				},
-				children: /* @__PURE__ */ _(qn, { s: {
+				children: /* @__PURE__ */ _(Wn, { s: {
 					...e,
 					insignia: 0
 				} })
@@ -4112,7 +4112,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 				},
 				children: r
 			}),
-			/* @__PURE__ */ _(Wn, {
+			/* @__PURE__ */ _(Vn, {
 				n: e.insignia,
 				en: {
 					top: 4,
@@ -4121,7 +4121,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 			})
 		]
 	}, e.id);
-	return /* @__PURE__ */ _(wn.Provider, {
+	return /* @__PURE__ */ _(xn.Provider, {
 		value: y,
 		children: /* @__PURE__ */ v("div", {
 			style: {
@@ -4176,7 +4176,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 								fontWeight: 600,
 								WebkitTapHighlightColor: "transparent"
 							},
-							children: [Sr, /* @__PURE__ */ _("span", {
+							children: [br, /* @__PURE__ */ _("span", {
 								style: {
 									overflow: "hidden",
 									textOverflow: "ellipsis",
@@ -4204,7 +4204,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 								fontFamily: "var(--ds-font)",
 								WebkitTapHighlightColor: "transparent"
 							},
-							children: [/* @__PURE__ */ _(rr, {
+							children: [/* @__PURE__ */ _(tr, {
 								marca: e,
 								logo: t,
 								encoge: !0
@@ -4233,7 +4233,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 								pointerEvents: g ? "none" : void 0,
 								transition: "opacity var(--ds-t-state) var(--ds-ease)"
 							},
-							children: /* @__PURE__ */ _(rr, {
+							children: /* @__PURE__ */ _(tr, {
 								marca: e,
 								logo: t,
 								onInicio: n,
@@ -4297,27 +4297,27 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 						WebkitBackdropFilter: "var(--ds-blur)"
 					},
 					children: [C.map((e) => D(e, {
-						esta: Jn(e, a),
+						esta: Kn(e, a),
 						etiqueta: e.texto,
-						onClick: K(e) ? () => x(e) : () => o?.(e)
+						onClick: Gn(e) ? () => x(e) : () => o?.(e)
 					})), w.length > 0 && D({
 						id: "__mas",
-						icono: _r,
-						insignia: Xn(w)
+						icono: hr,
+						insignia: Jn(w)
 					}, {
-						esta: w.some((e) => Jn(e, a)),
+						esta: w.some((e) => Kn(e, a)),
 						onClick: () => m(!0),
 						etiqueta: "Más"
 					})]
 				}),
-				/* @__PURE__ */ _(sr, {
+				/* @__PURE__ */ _(ar, {
 					abierto: p,
 					onCerrar: () => m(!1),
 					secciones: w,
 					activa: a,
 					onIr: o
 				}),
-				/* @__PURE__ */ _(sr, {
+				/* @__PURE__ */ _(ar, {
 					abierto: !!b,
 					onCerrar: () => x(null),
 					titulo: b?.texto,
@@ -4330,7 +4330,7 @@ function yr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i, activa: a,
 		})
 	});
 }
-function br({ abierto: e, onClick: t, icono: n }) {
+function vr({ abierto: e, onClick: t, icono: n }) {
 	return /* @__PURE__ */ _("button", {
 		onClick: t,
 		"aria-label": "Menú de inicio",
@@ -4375,16 +4375,16 @@ function br({ abierto: e, onClick: t, icono: n }) {
 		})
 	});
 }
-function xr(e, t, n) {
+function yr(e, t, n) {
 	for (let r of e) {
 		if (r.id === t) return [{
 			texto: r.texto,
 			ir: () => n?.(r)
 		}];
-		let e = K(r) ? r.hijos.find((e) => e.id === t) : null;
+		let e = Gn(r) ? r.hijos.find((e) => e.id === t) : null;
 		if (e) return [{
 			texto: r.texto,
-			ir: Yn(r) ? () => n?.(r) : void 0
+			ir: qn(r) ? () => n?.(r) : void 0
 		}, {
 			texto: e.texto,
 			ir: () => n?.(e)
@@ -4392,7 +4392,7 @@ function xr(e, t, n) {
 	}
 	return [];
 }
-var Sr = /* @__PURE__ */ _("svg", {
+var br = /* @__PURE__ */ _("svg", {
 	width: "20",
 	height: "20",
 	viewBox: "0 0 24 24",
@@ -4405,8 +4405,8 @@ var Sr = /* @__PURE__ */ _("svg", {
 	style: { flexShrink: 0 },
 	children: /* @__PURE__ */ _("path", { d: "M15 18l-6-6 6-6" })
 });
-function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: d, onInicioAbierto: f, migas: p, modo: m, modoInicial: g, vista: y, children: b }) {
-	let [x, S] = h(() => m || Vn(g)), C = G();
+function xr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activa: a, onIr: o, derecha: s, inicio: l, inicioAbierto: d, onInicioAbierto: f, migas: p, modo: m, modoInicial: g, vista: y, children: b }) {
+	let [x, S] = h(() => m || Rn(g)), C = J();
 	u(() => {
 		y !== void 0 && window.scrollTo({
 			top: 0,
@@ -4416,13 +4416,13 @@ function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activ
 		m && S(m);
 	}, [m]);
 	let w = c((e) => {
-		if (In.includes(e)) {
+		if (Nn.includes(e)) {
 			S(e);
 			try {
-				localStorage.setItem(Fn, e);
+				localStorage.setItem(Mn, e);
 			} catch {}
 		}
-	}, []), T = Array.isArray(p) ? [...xr(i, a, o), ...p] : null, E = T && T.length > 1 ? T[T.length - 2] : null, D = T ? !C && T.length > 1 ? /* @__PURE__ */ _(yn, { ruta: T }) : null : p, O = /* @__PURE__ */ v(On, {
+	}, []), T = Array.isArray(p) ? [...yr(i, a, o), ...p] : null, E = T && T.length > 1 ? T[T.length - 2] : null, D = T ? !C && T.length > 1 ? /* @__PURE__ */ _(gn, { ruta: T }) : null : p, O = /* @__PURE__ */ v(Tn, {
 		vista: y,
 		children: [D, b]
 	}), k = {
@@ -4430,7 +4430,7 @@ function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activ
 		logo: t,
 		onInicio: n,
 		icono: r,
-		secciones: i.map(Zn),
+		secciones: i.map(Yn),
 		activa: a,
 		onIr: o,
 		derecha: s,
@@ -4442,20 +4442,20 @@ function Cr({ marca: e, logo: t, onInicio: n, icono: r, secciones: i = [], activ
 			texto: E.texto,
 			ir: E.ir
 		} : null
-	}, A = C ? yr : x === "sidebar" ? dr : x === "dock" ? hr : cr;
-	return /* @__PURE__ */ _(zn.Provider, {
+	}, A = C ? _r : x === "sidebar" ? lr : x === "dock" ? pr : or;
+	return /* @__PURE__ */ _(In.Provider, {
 		value: {
 			modo: C ? "dock" : x,
 			preferencia: x,
 			movil: C,
 			fijarModo: w,
-			modos: In
+			modos: Nn
 		},
 		children: /* @__PURE__ */ _(A, { ...k })
 	});
 }
-function wr() {
-	let { preferencia: e, fijarModo: t, movil: n } = Bn(), [r, i] = h(!1), [a, o] = h(null), s = m(null), c = m(null), l = [
+function Sr() {
+	let { preferencia: e, fijarModo: t, movil: n } = Ln(), [r, i] = h(!1), [a, o] = h(null), s = m(null), c = m(null), l = [
 		{
 			id: "topbar",
 			texto: "Barra arriba",
@@ -4623,7 +4623,7 @@ function wr() {
 	});
 }
 // src/primitivas/Seleccion.jsx
-function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, texto: r, deshabilitado: i = !1 }) {
+function Cr({ marcada: e = !1, onCambio: t, etiqueta: n, texto: r, deshabilitado: i = !1 }) {
 	if (r !== void 0) return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -4631,7 +4631,7 @@ function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, texto: r, deshabilitado
 			gap: "var(--ds-2)",
 			minHeight: 44
 		},
-		children: [/* @__PURE__ */ _(Tr, {
+		children: [/* @__PURE__ */ _(Cr, {
 			marcada: e,
 			onCambio: t,
 			etiqueta: n || r,
@@ -4687,8 +4687,8 @@ function Tr({ marcada: e = !1, onCambio: t, etiqueta: n, texto: r, deshabilitado
 		})
 	});
 }
-function Er({ cantidad: e = 0, onQuitar: t, children: n, singular: r = "seleccionado", plural: i = "seleccionados" }) {
-	let { modo: a } = Bn();
+function wr({ cantidad: e = 0, onQuitar: t, children: n, singular: r = "seleccionado", plural: i = "seleccionados" }) {
+	let { modo: a } = Ln();
 	return e ? /* @__PURE__ */ _("div", {
 		role: "region",
 		"aria-label": "Acciones sobre la selección",
@@ -4735,7 +4735,7 @@ function Er({ cantidad: e = 0, onQuitar: t, children: n, singular: r = "seleccio
 				}),
 				/* @__PURE__ */ _("span", { style: { flex: 1 } }),
 				n,
-				/* @__PURE__ */ _(H, {
+				/* @__PURE__ */ _(G, {
 					variante: "fantasma",
 					onClick: t,
 					children: "Quitar selección"
@@ -4745,7 +4745,7 @@ function Er({ cantidad: e = 0, onQuitar: t, children: n, singular: r = "seleccio
 	}) : null;
 }
 // src/primitivas/Tabla.jsx
-function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i = "No hay nada que mostrar.", cargando: a = !1, porPagina: o = 0, seleccion: s, etiqueta: c = "Tabla", estilo: l }) {
+function Tr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i = "No hay nada que mostrar.", cargando: a = !1, porPagina: o = 0, seleccion: s, etiqueta: c = "Tabla", estilo: l }) {
 	let [d, f] = h(1), g = m(null), [y, b] = h(!1);
 	u(() => {
 		let e = g.current;
@@ -4794,7 +4794,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						padding: "0 var(--ds-2) var(--ds-3) var(--ds-3)",
 						borderBottom: "1px solid var(--ds-line)"
 					},
-					children: /* @__PURE__ */ _(Tr, {
+					children: /* @__PURE__ */ _(Cr, {
 						marcada: k,
 						onCambio: A,
 						deshabilitado: D.length === 0,
@@ -4829,10 +4829,10 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 									gap: "var(--ds-3)",
 									justifyContent: e.numerica ? "flex-end" : "flex-start"
 								},
-								children: [t === 0 && /* @__PURE__ */ _(z, {
+								children: [t === 0 && /* @__PURE__ */ _(B, {
 									circulo: !0,
 									alto: 36
-								}), /* @__PURE__ */ _(z, {
+								}), /* @__PURE__ */ _(B, {
 									alto: 11,
 									ancho: t === 0 ? "58%" : e.numerica ? 46 : "72%"
 								})]
@@ -4872,7 +4872,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 									verticalAlign: "middle",
 									borderBottom: "1px solid var(--ds-line)"
 								},
-								children: /* @__PURE__ */ _(Tr, {
+								children: /* @__PURE__ */ _(Cr, {
 									marcada: c,
 									onCambio: () => j(o),
 									etiqueta: s.etiqueta ? s.etiqueta(t) : "Elegir renglón"
@@ -4921,7 +4921,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 					]
 				}),
 				/* @__PURE__ */ _("span", { style: { flex: 1 } }),
-				/* @__PURE__ */ _(Or, {
+				/* @__PURE__ */ _(Er, {
 					texto: "Anterior",
 					hacia: "M15 18l-6-6 6-6",
 					inactivo: d <= 1,
@@ -4940,7 +4940,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 						C
 					]
 				}),
-				/* @__PURE__ */ _(Or, {
+				/* @__PURE__ */ _(Er, {
 					texto: "Siguiente",
 					hacia: "M9 18l6-6-6-6",
 					inactivo: d >= C,
@@ -4951,7 +4951,7 @@ function Dr({ columnas: e = [], filas: t = [], claveFila: n, onFila: r, vacio: i
 		})]
 	});
 }
-function Or({ texto: e, hacia: t, inactivo: n, derecha: r, onClick: i }) {
+function Er({ texto: e, hacia: t, inactivo: n, derecha: r, onClick: i }) {
 	return /* @__PURE__ */ v("button", {
 		onClick: i,
 		disabled: n,
@@ -4988,11 +4988,11 @@ function Or({ texto: e, hacia: t, inactivo: n, derecha: r, onClick: i }) {
 	});
 }
 // src/primitivas/Formulario.jsx
-function kr(e) {
+function Dr(e) {
 	return e.length <= 1 ? e[0] || "" : `${e.slice(0, -1).join(", ")} y ${e[e.length - 1]}`;
 }
-function Ar({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i = "Cancelar", accion: a, ancho: o = 820, problemas: s = [], refCuerpo: c }) {
-	let { modo: l } = Bn(), u = l === "dock" ? 64 : 0;
+function Or({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i = "Cancelar", accion: a, ancho: o = 820, problemas: s = [], refCuerpo: c }) {
+	let { modo: l } = Ln(), u = l === "dock" ? 64 : 0;
 	return /* @__PURE__ */ v("div", {
 		style: {
 			maxWidth: o,
@@ -5068,7 +5068,7 @@ function Ar({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i =
 						"Faltan ",
 						s.length,
 						" datos: ",
-						/* @__PURE__ */ _("b", { children: kr(s) }),
+						/* @__PURE__ */ _("b", { children: Dr(s) }),
 						"."
 					] }),
 					" ",
@@ -5111,7 +5111,7 @@ function Ar({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i =
 						gap: "var(--ds-2)",
 						flexWrap: "wrap"
 					},
-					children: [/* @__PURE__ */ _(H, {
+					children: [/* @__PURE__ */ _(G, {
 						variante: "fantasma",
 						onClick: r,
 						children: i
@@ -5121,7 +5121,7 @@ function Ar({ titulo: e, nota: t, children: n, onCancelar: r, cancelarTexto: i =
 		]
 	});
 }
-function jr({ children: e, minimo: t = 220, estilo: n }) {
+function kr({ children: e, minimo: t = 220, estilo: n }) {
 	return /* @__PURE__ */ _("div", {
 		style: {
 			display: "grid",
@@ -5133,16 +5133,16 @@ function jr({ children: e, minimo: t = 220, estilo: n }) {
 	});
 }
 // src/validacion.js
-var Mr = (e) => e == null || String(e).trim() === "", Nr = (e = "Este dato es obligatorio.") => (t) => Mr(t) ? e : null, Pr = (e, t) => (n) => !Mr(n) && String(n).trim().length > e ? t || `No puede pasar de ${e} caracteres; llevas ${String(n).trim().length}.` : null, Fr = (e, t) => (n) => !Mr(n) && String(n).trim().length < e ? t || `Necesita al menos ${e} caracteres.` : null, Ir = ({ desde: e = null, hasta: t = null, mensaje: n } = {}) => (r) => {
-	if (Mr(r)) return null;
+var Ar = (e) => e == null || String(e).trim() === "", jr = (e = "Este dato es obligatorio.") => (t) => Ar(t) ? e : null, Mr = (e, t) => (n) => !Ar(n) && String(n).trim().length > e ? t || `No puede pasar de ${e} caracteres; llevas ${String(n).trim().length}.` : null, Nr = (e, t) => (n) => !Ar(n) && String(n).trim().length < e ? t || `Necesita al menos ${e} caracteres.` : null, Pr = ({ desde: e = null, hasta: t = null, mensaje: n } = {}) => (r) => {
+	if (Ar(r)) return null;
 	let i = Number(String(r).replace(/,/g, ""));
 	return Number.isNaN(i) ? n || "Tiene que ser un número." : e !== null && i < e ? n || `Tiene que ser un número mayor o igual a ${e}.` : t !== null && i > t ? n || `No puede pasar de ${t}.` : null;
-}, Lr = (e, t, n) => (r) => {
-	if (Mr(r)) return null;
+}, Fr = (e, t, n) => (r) => {
+	if (Ar(r)) return null;
 	let i = String(r).replace(/\D/g, "").length;
 	return i < e || i > t ? n || `Debe tener de ${e} a ${t} dígitos.` : null;
-}, Rr = (e, t) => (n) => !Mr(n) && !RegExp(`^\\d{${e}}$`).test(String(n).trim()) ? t || `Debe tener exactamente ${e} dígitos, sin espacios ni guiones.` : null, zr = (e = "El correo debe llevar arroba y dominio, como nombre@dominio.com.") => (t) => !Mr(t) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(t).trim()) ? e : null, Br = (e, t) => (n) => !Mr(n) && !e.test(String(n).trim()) ? t : null, Vr = (e, t) => (n, r) => e(n, r) ? null : t;
-function Hr(e) {
+}, Ir = (e, t) => (n) => !Ar(n) && !RegExp(`^\\d{${e}}$`).test(String(n).trim()) ? t || `Debe tener exactamente ${e} dígitos, sin espacios ni guiones.` : null, Lr = (e = "El correo debe llevar arroba y dominio, como nombre@dominio.com.") => (t) => !Ar(t) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(t).trim()) ? e : null, Rr = (e, t) => (n) => !Ar(n) && !e.test(String(n).trim()) ? t : null, zr = (e, t) => (n, r) => e(n, r) ? null : t;
+function Br(e) {
 	let t = p(() => Object.fromEntries(Object.entries(e).map(([e, t]) => [e, t.valor ?? ""])), []), [n, r] = h(t), [i, a] = h({}), [o, s] = h(!1), l = m(null), u = p(() => {
 		let t = {};
 		return Object.entries(e).forEach(([e, r]) => {
@@ -5221,21 +5221,21 @@ function Hr(e) {
 	};
 }
 // src/filtros.js
-var Ur = (e) => `ds-filtros:${e}`, Wr = (e) => {
+var Vr = (e) => `ds-filtros:${e}`, Hr = (e) => {
 	try {
-		let t = sessionStorage.getItem(Ur(e));
+		let t = sessionStorage.getItem(Vr(e));
 		return t ? JSON.parse(t) : null;
 	} catch {
 		return null;
 	}
-}, Gr = (e, t) => {
+}, Ur = (e, t) => {
 	try {
-		sessionStorage.setItem(Ur(e), JSON.stringify(t));
+		sessionStorage.setItem(Vr(e), JSON.stringify(t));
 	} catch {}
 };
-function Kr(e, t) {
+function Wr(e, t) {
 	let n = m(t), [r, i] = h(() => {
-		let t = Wr(e);
+		let t = Hr(e);
 		if (!t) return { ...n.current };
 		let r = { ...n.current };
 		return Object.keys(n.current).forEach((e) => {
@@ -5243,7 +5243,7 @@ function Kr(e, t) {
 		}), r;
 	});
 	return u(() => {
-		Gr(e, r);
+		Ur(e, r);
 	}, [e, r]), [
 		r,
 		c((e, t) => {
@@ -5260,7 +5260,7 @@ function Kr(e, t) {
 	];
 }
 // src/primitivas/Pestanas.jsx
-function qr({ pestanas: e = [], activa: t, onCambio: n, estilo: r }) {
+function Gr({ pestanas: e = [], activa: t, onCambio: n, estilo: r }) {
 	let i = m([]);
 	return /* @__PURE__ */ _("div", {
 		role: "tablist",
@@ -5329,7 +5329,7 @@ function qr({ pestanas: e = [], activa: t, onCambio: n, estilo: r }) {
 		})
 	});
 }
-function Jr({ texto: e = "Cargando…", alto: t = 200 }) {
+function Kr({ texto: e = "Cargando…", alto: t = 200 }) {
 	return /* @__PURE__ */ v("div", {
 		role: "status",
 		style: {
@@ -5358,7 +5358,7 @@ function Jr({ texto: e = "Cargando…", alto: t = 200 }) {
 	});
 }
 // src/PanelInicio.jsx
-var Yr = /* @__PURE__ */ v("svg", {
+var qr = /* @__PURE__ */ v("svg", {
 	width: "17",
 	height: "17",
 	viewBox: "0 0 24 24",
@@ -5371,7 +5371,7 @@ var Yr = /* @__PURE__ */ v("svg", {
 		cy: "11",
 		r: "7"
 	}), /* @__PURE__ */ _("path", { d: "M20 20l-3.5-3.5" })]
-}), Xr = /* @__PURE__ */ _("svg", {
+}), Jr = /* @__PURE__ */ _("svg", {
 	width: "16",
 	height: "16",
 	viewBox: "0 0 24 24",
@@ -5382,7 +5382,7 @@ var Yr = /* @__PURE__ */ v("svg", {
 	strokeLinejoin: "round",
 	children: /* @__PURE__ */ _("path", { d: "M5 12h14M13 6l6 6-6 6" })
 });
-function Zr({ children: e }) {
+function Yr({ children: e }) {
 	return /* @__PURE__ */ _("div", {
 		style: {
 			fontSize: "var(--ds-t-small)",
@@ -5394,7 +5394,7 @@ function Zr({ children: e }) {
 		children: e
 	});
 }
-function Qr({ item: e, onIr: t }) {
+function Xr({ item: e, onIr: t }) {
 	let [n, r] = o.useState(!1), i = e.color || "var(--ds-ink-2)";
 	return /* @__PURE__ */ v("button", {
 		onClick: () => {
@@ -5475,12 +5475,12 @@ function Qr({ item: e, onIr: t }) {
 					flexShrink: 0,
 					transition: "opacity var(--ds-t-state) var(--ds-ease)"
 				},
-				children: Xr
+				children: Jr
 			})
 		]
 	});
 }
-function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [], tituloRecientes: a = "Reciente", grupos: o = [], busqueda: s = "", onBusqueda: l, resultados: d = null, marcadorBusqueda: f = "Buscar…", onIr: h }) {
+function Zr({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [], tituloRecientes: a = "Reciente", grupos: o = [], busqueda: s = "", onBusqueda: l, resultados: d = null, marcadorBusqueda: f = "Buscar…", onIr: h }) {
 	let y = m(null), b = m(null);
 	u(() => {
 		if (!e) return;
@@ -5556,7 +5556,7 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 					overflowY: "auto",
 					padding: "var(--ds-2) var(--ds-5) var(--ds-4)"
 				},
-				children: S ? /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _(Zr, { children: C ? "Sin coincidencias" : "Resultados" }), C ? /* @__PURE__ */ v("div", {
+				children: S ? /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _(Yr, { children: C ? "Sin coincidencias" : "Resultados" }), C ? /* @__PURE__ */ v("div", {
 					style: {
 						padding: "var(--ds-8) 0",
 						textAlign: "center",
@@ -5568,7 +5568,7 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 						s,
 						"»."
 					]
-				}) : (d || []).map((e) => /* @__PURE__ */ _(Qr, {
+				}) : (d || []).map((e) => /* @__PURE__ */ _(Xr, {
 					item: e,
 					onIr: x
 				}, e.id))] }) : /* @__PURE__ */ v("div", {
@@ -5583,7 +5583,7 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 							flex: "1 1 200px",
 							minWidth: 190
 						},
-						children: [/* @__PURE__ */ _(Zr, { children: a }), i.length > 0 ? i.map((e) => /* @__PURE__ */ _(Qr, {
+						children: [/* @__PURE__ */ _(Yr, { children: a }), i.length > 0 ? i.map((e) => /* @__PURE__ */ _(Xr, {
 							item: e,
 							onIr: x
 						}, e.id)) : /* @__PURE__ */ _("div", {
@@ -5603,13 +5603,13 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 							flexDirection: "column",
 							gap: "var(--ds-5)"
 						},
-						children: o.map((e, t) => /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _(Zr, { children: e.titulo }), /* @__PURE__ */ _("div", {
+						children: o.map((e, t) => /* @__PURE__ */ v("div", { children: [/* @__PURE__ */ _(Yr, { children: e.titulo }), /* @__PURE__ */ _("div", {
 							style: {
 								display: "grid",
 								gap: "var(--ds-3)",
 								gridTemplateColumns: "repeat(auto-fill, minmax(136px, 1fr))"
 							},
-							children: e.items.map((e, n) => /* @__PURE__ */ _(Sn, {
+							children: e.items.map((e, n) => /* @__PURE__ */ _(yn, {
 								icono: e.icono,
 								etiqueta: e.texto,
 								nota: e.subtitulo,
@@ -5643,7 +5643,7 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 								display: "grid",
 								placeItems: "center"
 							},
-							children: Yr
+							children: qr
 						}),
 						/* @__PURE__ */ _("input", {
 							ref: y,
@@ -5693,65 +5693,65 @@ function $r({ abierto: e, onCerrar: t, usuario: n, acciones: r, recientes: i = [
 	})] }) : null;
 }
 // src/formato.js
-var ei = /* @__PURE__ */ i({
+var Qr = /* @__PURE__ */ i({
 	SIN_DATO: () => "—",
-	compacto: () => oi,
-	configurarFormato: () => ti,
-	fecha: () => Y,
-	fechaRelativa: () => li,
-	formatear: () => X,
-	moneda: () => ai,
-	numero: () => ii,
-	porcentaje: () => J,
-	variacion: () => ui
-}), q = {
+	compacto: () => ai,
+	configurarFormato: () => ei,
+	fecha: () => X,
+	fechaRelativa: () => ci,
+	formatear: () => Z,
+	moneda: () => ii,
+	numero: () => ri,
+	porcentaje: () => Y,
+	variacion: () => li
+}), $r = {
 	idioma: "es-MX",
 	moneda: "MXN",
 	zonaHoraria: void 0
 };
-function ti(e = {}) {
-	q = {
-		...q,
+function ei(e = {}) {
+	$r = {
+		...$r,
 		...e
 	};
 }
-var ni = "—", ri = (e) => e == null || e === "" || Number.isNaN(Number(e));
-function ii(e, { decimales: t, minimo: n } = {}) {
-	return ri(e) ? "—" : new Intl.NumberFormat(q.idioma, {
+var ti = "—", ni = (e) => e == null || e === "" || Number.isNaN(Number(e));
+function ri(e, { decimales: t, minimo: n } = {}) {
+	return ni(e) ? "—" : new Intl.NumberFormat($r.idioma, {
 		minimumFractionDigits: t ?? n ?? 0,
 		maximumFractionDigits: t ?? 2
 	}).format(Number(e));
 }
-function ai(e, { moneda: t = q.moneda, decimales: n = 2, compacto: r = !1 } = {}) {
-	return ri(e) ? "—" : r ? new Intl.NumberFormat(q.idioma, {
+function ii(e, { moneda: t = $r.moneda, decimales: n = 2, compacto: r = !1 } = {}) {
+	return ni(e) ? "—" : r ? new Intl.NumberFormat($r.idioma, {
 		style: "currency",
 		currency: t,
 		notation: "compact",
 		maximumFractionDigits: 1
-	}).format(Number(e)) : new Intl.NumberFormat(q.idioma, {
+	}).format(Number(e)) : new Intl.NumberFormat($r.idioma, {
 		style: "currency",
 		currency: t,
 		minimumFractionDigits: n,
 		maximumFractionDigits: n
 	}).format(Number(e));
 }
-function oi(e, { decimales: t = 1 } = {}) {
-	return ri(e) ? "—" : new Intl.NumberFormat(q.idioma, {
+function ai(e, { decimales: t = 1 } = {}) {
+	return ni(e) ? "—" : new Intl.NumberFormat($r.idioma, {
 		notation: "compact",
 		maximumFractionDigits: t
 	}).format(Number(e));
 }
-function J(e, { decimales: t = 1, enPuntos: n = !1, signo: r = !1 } = {}) {
-	if (ri(e)) return "—";
+function Y(e, { decimales: t = 1, enPuntos: n = !1, signo: r = !1 } = {}) {
+	if (ni(e)) return "—";
 	let i = n ? Number(e) / 100 : Number(e);
-	return new Intl.NumberFormat(q.idioma, {
+	return new Intl.NumberFormat($r.idioma, {
 		style: "percent",
 		minimumFractionDigits: 0,
 		maximumFractionDigits: t,
 		signDisplay: r ? "exceptZero" : "auto"
 	}).format(i);
 }
-function si(e) {
+function oi(e) {
 	if (e instanceof Date) return e;
 	if (typeof e == "string" && /^\d{4}-\d{2}-\d{2}$/.test(e)) {
 		let [t, n, r] = e.split("-").map(Number);
@@ -5759,7 +5759,7 @@ function si(e) {
 	}
 	return new Date(e);
 }
-var ci = {
+var si = {
 	corta: {
 		day: "2-digit",
 		month: "2-digit",
@@ -5796,19 +5796,19 @@ var ci = {
 		minute: "2-digit"
 	}
 };
-function Y(e, t = "media") {
+function X(e, t = "media") {
 	if (e == null || e === "") return "—";
-	let n = si(e);
-	return Number.isNaN(n.getTime()) ? "—" : new Intl.DateTimeFormat(q.idioma, {
-		...ci[t] || ci.media,
-		timeZone: q.zonaHoraria
+	let n = oi(e);
+	return Number.isNaN(n.getTime()) ? "—" : new Intl.DateTimeFormat($r.idioma, {
+		...si[t] || si.media,
+		timeZone: $r.zonaHoraria
 	}).format(n).replace(/\.$/, "");
 }
-function li(e, t = /* @__PURE__ */ new Date()) {
+function ci(e, t = /* @__PURE__ */ new Date()) {
 	if (e == null || e === "") return "—";
-	let n = si(e);
+	let n = oi(e);
 	if (Number.isNaN(n.getTime())) return "—";
-	let r = (n.getTime() - t.getTime()) / 1e3, i = new Intl.RelativeTimeFormat(q.idioma, { numeric: "auto" });
+	let r = (n.getTime() - t.getTime()) / 1e3, i = new Intl.RelativeTimeFormat($r.idioma, { numeric: "auto" });
 	for (let [e, t] of [
 		["year", 31536e3],
 		["month", 2592e3],
@@ -5819,25 +5819,25 @@ function li(e, t = /* @__PURE__ */ new Date()) {
 	]) if (Math.abs(r) >= t) return i.format(Math.round(r / t), e);
 	return i.format(0, "minute");
 }
-function ui(e, t) {
-	return ri(e) || ri(t) || Number(t) === 0 ? null : (Number(e) - Number(t)) / Math.abs(Number(t));
+function li(e, t) {
+	return ni(e) || ni(t) || Number(t) === 0 ? null : (Number(e) - Number(t)) / Math.abs(Number(t));
 }
-function X(e, t = "numero", n) {
+function Z(e, t = "numero", n) {
 	if (typeof t == "function") return t(e);
 	switch (t) {
-		case "moneda": return ai(e, n);
-		case "monedaCompacta": return ai(e, {
+		case "moneda": return ii(e, n);
+		case "monedaCompacta": return ii(e, {
 			...n,
 			compacto: !0
 		});
-		case "compacto": return oi(e, n);
-		case "porcentaje": return J(e, n);
+		case "compacto": return ai(e, n);
+		case "porcentaje": return Y(e, n);
 		case "texto": return e == null || e === "" ? "—" : String(e);
-		default: return ii(e, n);
+		default: return ri(e, n);
 	}
 }
 // src/primitivas/Variacion.jsx
-function di({ valor: e, sentido: t = "sube", contra: n, decimales: r = 1, enPuntos: i = !1, tamano: a = "s", estilo: o }) {
+function ui({ valor: e, sentido: t = "sube", contra: n, decimales: r = 1, enPuntos: i = !1, tamano: a = "s", estilo: o }) {
 	let s = e == null || Number.isNaN(Number(e)), c = s ? 0 : Number(e), l = s || c === 0 ? 0 : c > 0 ? 1 : -1, u = t === "neutro" || l === 0 ? null : t === "sube" ? l > 0 : l < 0, d = u === null ? "var(--ds-ink-2)" : u ? "var(--ds-ok)" : "var(--ds-risk)", f = u === null ? "var(--ds-surface-sunk)" : u ? "var(--ds-ok-soft)" : "var(--ds-risk-soft)", p = l > 0 ? "▲" : l < 0 ? "▼" : "●", m = a === "m" ? "var(--ds-t-small)" : "var(--ds-t-micro)";
 	if (s) return /* @__PURE__ */ _("span", {
 		style: {
@@ -5848,7 +5848,7 @@ function di({ valor: e, sentido: t = "sube", contra: n, decimales: r = 1, enPunt
 		},
 		children: "Sin comparativo"
 	});
-	let h = i ? `${c > 0 ? "+" : ""}${c.toFixed(r)} pts` : J(c, {
+	let h = i ? `${c > 0 ? "+" : ""}${c.toFixed(r)} pts` : Y(c, {
 		decimales: r,
 		signo: !0
 	});
@@ -5891,14 +5891,14 @@ function di({ valor: e, sentido: t = "sube", contra: n, decimales: r = 1, enPunt
 	});
 }
 // src/graficas/base.jsx
-var fi = [
+var di = [
 	1,
 	2,
 	3,
 	4,
 	5,
 	6
-].map((e) => `var(--ds-serie-${e})`), Z = (e, t) => e?.color || fi[t % fi.length];
+].map((e) => `var(--ds-serie-${e})`), fi = (e, t) => e?.color || di[t % di.length];
 function pi() {
 	let [e, t] = h(0), n = m(null);
 	return [c((e) => {
@@ -5966,7 +5966,7 @@ function _i({ series: e = [], forma: t, valores: n, estilo: r }) {
 			},
 			children: [
 				/* @__PURE__ */ _(gi, {
-					color: Z(e, r),
+					color: fi(e, r),
 					forma: t
 				}),
 				e.nombre,
@@ -6057,9 +6057,10 @@ function vi({ x: e, y: t, ancho: n, titulo: r, renglones: i = [], visible: a }) 
 		}, t))]
 	});
 }
-function yi({ columnas: e, filas: t }) {
-	return /* @__PURE__ */ _("div", {
-		style: { overflowX: "auto" },
+function yi({ columnas: e, filas: t, desplazable: n = !0 }) {
+	let r = n ? "div" : o.Fragment;
+	return /* @__PURE__ */ _(r, {
+		...n ? { style: { overflowX: "auto" } } : {},
 		children: /* @__PURE__ */ v("table", {
 			style: {
 				width: "100%",
@@ -6096,8 +6097,8 @@ function yi({ columnas: e, filas: t }) {
 		})
 	});
 }
-function bi({ titulo: e, series: t, formaLeyenda: n, tabla: r, children: i, estilo: a, alto: o }) {
-	let [s, c] = h(!1);
+function bi({ titulo: e, series: t, formaLeyenda: n, tabla: r, children: i, estilo: a, alto: o, altoMaxTabla: s }) {
+	let [c, l] = h(!1);
 	return /* @__PURE__ */ v("figure", {
 		style: {
 			margin: 0,
@@ -6116,14 +6117,14 @@ function bi({ titulo: e, series: t, formaLeyenda: n, tabla: r, children: i, esti
 					flex: 1,
 					minWidth: 0
 				},
-				children: !s && /* @__PURE__ */ _(_i, {
+				children: !c && /* @__PURE__ */ _(_i, {
 					series: t || [],
 					forma: n
 				})
 			}), r && /* @__PURE__ */ _("button", {
 				type: "button",
-				onClick: () => c((e) => !e),
-				"aria-pressed": s,
+				onClick: () => l((e) => !e),
+				"aria-pressed": c,
 				style: {
 					flexShrink: 0,
 					border: "1px solid var(--ds-line-firm)",
@@ -6137,9 +6138,22 @@ function bi({ titulo: e, series: t, formaLeyenda: n, tabla: r, children: i, esti
 					borderRadius: "var(--ds-r-pill)",
 					marginBottom: "var(--ds-3)"
 				},
-				children: s ? "Ver gráfica" : "Ver tabla"
+				children: c ? "Ver gráfica" : "Ver tabla"
 			})]
-		}), s && r ? /* @__PURE__ */ _("div", {
+		}), c && r ? s ? /* @__PURE__ */ _("div", {
+			role: "region",
+			tabIndex: 0,
+			"aria-label": e ? `${e}: tabla` : "Tabla de la gráfica",
+			style: {
+				minHeight: o,
+				maxHeight: s,
+				overflow: "auto"
+			},
+			children: /* @__PURE__ */ _(yi, {
+				...r,
+				desplazable: !1
+			})
+		}) : /* @__PURE__ */ _("div", {
 			style: { minHeight: o },
 			children: /* @__PURE__ */ _(yi, { ...r })
 		}) : i]
@@ -6155,7 +6169,7 @@ var xi = {
 	clip: "rect(0 0 0 0)",
 	whiteSpace: "nowrap",
 	border: 0
-}, $ = (e, t, n) => X(e, t, n);
+}, $ = (e, t, n) => Z(e, t, n);
 function Si({ alto: e = 160, texto: t = "Sin datos para este periodo." }) {
 	return /* @__PURE__ */ _("div", {
 		style: {
@@ -6295,26 +6309,26 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 			gap: 10
 		},
 		children: [
-			/* @__PURE__ */ _(z, {
+			/* @__PURE__ */ _(B, {
 				alto: 10,
 				ancho: "46%"
 			}),
-			/* @__PURE__ */ _(z, {
+			/* @__PURE__ */ _(B, {
 				alto: m ? 24 : 34,
 				ancho: "62%",
 				radio: 9
 			}),
-			/* @__PURE__ */ _(z, {
+			/* @__PURE__ */ _(B, {
 				alto: 10,
 				ancho: "38%"
 			}),
-			c && !m && /* @__PURE__ */ _(z, {
+			c && !m && /* @__PURE__ */ _(B, {
 				alto: 40,
 				radio: 9
 			})
 		]
 	});
-	let g = Ti(t), y = g ? "—" : typeof t == "number" || !Number.isNaN(Number(t)) ? X(t, n, r) : t;
+	let g = Ti(t), y = g ? "—" : typeof t == "number" || !Number.isNaN(Number(t)) ? Z(t, n, r) : t;
 	return /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
@@ -6345,7 +6359,7 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 						},
 						children: e
 					}),
-					f && wi[f] && /* @__PURE__ */ _(V, {
+					f && wi[f] && /* @__PURE__ */ _(U, {
 						tono: f,
 						children: p || wi[f]
 					}),
@@ -6361,12 +6375,12 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 				]
 			}),
 			/* @__PURE__ */ _("div", {
-				style: mn,
+				style: dn,
 				children: /* @__PURE__ */ _("div", {
 					className: "ds-num",
 					style: {
 						fontFamily: "var(--ds-font-titulo)",
-						fontSize: hn(m ? "var(--ds-num-m)" : "var(--ds-num-l)", y),
+						fontSize: fn(m ? "var(--ds-num-m)" : "var(--ds-num-l)", y),
 						fontWeight: 700,
 						lineHeight: 1.05,
 						letterSpacing: "-0.035em",
@@ -6385,7 +6399,7 @@ function Ei({ etiqueta: e, valor: t, formato: n = "numero", opcionesFormato: r, 
 					gap: "4px 8px",
 					marginTop: m ? 6 : 8
 				},
-				children: [i !== void 0 && !g && /* @__PURE__ */ _(di, {
+				children: [i !== void 0 && !g && /* @__PURE__ */ _(ui, {
 					valor: i,
 					sentido: a,
 					contra: o,
@@ -6454,7 +6468,7 @@ function Di({ onClick: e, href: t, estilo: n, entrada: r, relleno: i, ...a }) {
 }
 // src/primitivas/FilaKpis.jsx
 function Oi({ indicadores: e = [], cargando: t = !1, estilo: n, entrada: r }) {
-	let i = G(), a = Math.max(1, e.length), o = i ? Math.min(2, a) : a;
+	let i = J(), a = Math.max(1, e.length), o = i ? Math.min(2, a) : a;
 	return /* @__PURE__ */ _(j, {
 		relleno: "0",
 		entrada: r,
@@ -6500,7 +6514,7 @@ var ki = {
 	riesgo: "Rebasa el tope"
 };
 function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFormato: i, diaActual: a, diasPeriodo: o, invertida: s = !1, forma: c = "barra", nota: l, cargando: u = !1, estilo: d, entrada: f }) {
-	let p = (e) => X(e, r, i), m = Number.isFinite(Number(t)) && Number(n) > 0, h = m ? Number(t) / Number(n) : null, y = m && Number(a) > 0 && Number(o) > 0, b = y ? Number(t) / Number(a) * Number(o) : null, x = y ? b / Number(n) : h, S = "acento";
+	let p = (e) => Z(e, r, i), m = Number.isFinite(Number(t)) && Number(n) > 0, h = m ? Number(t) / Number(n) : null, y = m && Number(a) > 0 && Number(o) > 0, b = y ? Number(t) / Number(a) * Number(o) : null, x = y ? b / Number(n) : h, S = "acento";
 	x !== null && (S = s ? x <= .9 ? "ok" : x <= 1 ? "aviso" : "riesgo" : x >= 1 ? "ok" : x >= .9 ? "aviso" : "riesgo");
 	let C = s ? Ai : ki, w = {
 		ok: "var(--ds-ok)",
@@ -6522,20 +6536,20 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 				gap: 10
 			},
 			children: [
-				/* @__PURE__ */ _(z, {
+				/* @__PURE__ */ _(B, {
 					alto: 10,
 					ancho: "50%"
 				}),
-				/* @__PURE__ */ _(z, {
+				/* @__PURE__ */ _(B, {
 					alto: 34,
 					ancho: "60%",
 					radio: 9
 				}),
-				/* @__PURE__ */ _(z, {
+				/* @__PURE__ */ _(B, {
 					alto: 8,
 					radio: 99
 				}),
-				/* @__PURE__ */ _(z, {
+				/* @__PURE__ */ _(B, {
 					alto: 10,
 					ancho: "70%"
 				})
@@ -6564,7 +6578,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 							color: "var(--ds-ink-3)"
 						},
 						children: e
-					}), x !== null && /* @__PURE__ */ _(V, {
+					}), x !== null && /* @__PURE__ */ _(U, {
 						tono: S,
 						children: C[S]
 					})]
@@ -6576,7 +6590,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 						gap: "var(--ds-5)",
 						flexWrap: "wrap"
 					},
-					children: [/* @__PURE__ */ _(I, {
+					children: [/* @__PURE__ */ _(L, {
 						valor: Math.min(100, h * 100),
 						tamano: 112,
 						grosor: 9,
@@ -6589,7 +6603,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 								fontWeight: 700,
 								letterSpacing: "-0.03em"
 							},
-							children: J(h, { decimales: 0 })
+							children: Y(h, { decimales: 0 })
 						})
 					}), /* @__PURE__ */ v("div", {
 						style: { minWidth: 0 },
@@ -6650,12 +6664,12 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 							})]
 						})]
 					}),
-					/* @__PURE__ */ _(R, {
+					/* @__PURE__ */ _(z, {
 						valor: Number(t),
 						total: Number(n),
 						tono: S,
 						alto: 8,
-						etiqueta: `${e}: ${J(h)} de la meta`
+						etiqueta: `${e}: ${Y(h)} de la meta`
 					}),
 					/* @__PURE__ */ v("div", {
 						className: "ds-num",
@@ -6664,7 +6678,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 							fontWeight: 600,
 							color: "var(--ds-ink-2)"
 						},
-						children: [J(h), " de la meta"]
+						children: [Y(h), " de la meta"]
 					})
 				] }) : /* @__PURE__ */ _("div", {
 					style: {
@@ -6691,7 +6705,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 						"(",
 						/* @__PURE__ */ _("span", {
 							className: "ds-num",
-							children: J(b / Number(n))
+							children: Y(b / Number(n))
 						}),
 						" ",
 						s ? "del tope" : "de la meta",
@@ -6721,7 +6735,7 @@ function ji({ titulo: e, logrado: t, meta: n, formato: r = "numero", opcionesFor
 }
 // src/primitivas/TarjetaComparativa.jsx
 function Mi({ titulo: e, valores: t = [], formato: n = "numero", opcionesFormato: r, sentido: i = "sube", nota: a, cargando: o = !1, estilo: s, entrada: c }) {
-	let l = G(520), u = t.slice(0, 3), d = u[0];
+	let l = J(520), u = t.slice(0, 3), d = u[0];
 	return /* @__PURE__ */ v(j, {
 		entrada: c,
 		estilo: {
@@ -6747,7 +6761,7 @@ function Mi({ titulo: e, valores: t = [], formato: n = "numero", opcionesFormato
 					gridTemplateColumns: l ? "1fr" : `repeat(${Math.max(1, u.length)}, minmax(0, 1fr))`
 				},
 				children: u.map((e, t) => {
-					let a = t > 0 && d ? ui(d.valor, e.valor) : void 0;
+					let a = t > 0 && d ? li(d.valor, e.valor) : void 0;
 					return /* @__PURE__ */ v("div", {
 						style: {
 							minWidth: 0,
@@ -6766,18 +6780,18 @@ function Mi({ titulo: e, valores: t = [], formato: n = "numero", opcionesFormato
 								},
 								children: e.etiqueta
 							}),
-							o ? /* @__PURE__ */ _(z, {
+							o ? /* @__PURE__ */ _(B, {
 								alto: t === 0 ? 30 : 22,
 								ancho: "70%",
 								radio: 8,
 								estilo: { marginTop: 6 }
 							}) : /* @__PURE__ */ _("div", {
-								style: mn,
+								style: dn,
 								children: /* @__PURE__ */ _("div", {
 									className: "ds-num",
 									style: {
 										fontFamily: "var(--ds-font-titulo)",
-										fontSize: hn(t === 0 ? "var(--ds-num-m)" : "var(--ds-num-s)", X(e.valor, n, r)),
+										fontSize: fn(t === 0 ? "var(--ds-num-m)" : "var(--ds-num-s)", Z(e.valor, n, r)),
 										fontWeight: 700,
 										letterSpacing: "-0.03em",
 										lineHeight: 1.15,
@@ -6785,12 +6799,12 @@ function Mi({ titulo: e, valores: t = [], formato: n = "numero", opcionesFormato
 										color: e.valor === null || e.valor === void 0 ? "var(--ds-ink-3)" : t === 0 ? "var(--ds-ink)" : "var(--ds-ink-2)",
 										whiteSpace: "nowrap"
 									},
-									children: X(e.valor, n, r)
+									children: Z(e.valor, n, r)
 								})
 							}),
 							t > 0 && !o && /* @__PURE__ */ _("div", {
 								style: { marginTop: 6 },
-								children: /* @__PURE__ */ _(di, {
+								children: /* @__PURE__ */ _(ui, {
 									valor: a,
 									sentido: i,
 									contra: a === null ? void 0 : `${d.etiqueta || "Base"} vs ${(e.etiqueta || "referencia").toLowerCase()}`
@@ -6820,7 +6834,7 @@ function Ni({ titulo: e, nota: t, elementos: n = [], formato: r = "numero", opci
 			height: "100%",
 			...f
 		},
-		children: /* @__PURE__ */ _(fn, {
+		children: /* @__PURE__ */ _(ln, {
 			titulo: e,
 			nota: t,
 			accion: c,
@@ -6843,15 +6857,15 @@ function Ni({ titulo: e, nota: t, elementos: n = [], formato: r = "numero", opci
 							display: "flex",
 							gap: 10
 						},
-						children: [/* @__PURE__ */ _(z, {
+						children: [/* @__PURE__ */ _(B, {
 							alto: 12,
 							ancho: `${50 - t * 5}%`
-						}), /* @__PURE__ */ _(z, {
+						}), /* @__PURE__ */ _(B, {
 							alto: 12,
 							ancho: 70,
 							estilo: { marginLeft: "auto" }
 						})]
-					}), /* @__PURE__ */ _(z, {
+					}), /* @__PURE__ */ _(B, {
 						alto: 4,
 						radio: 99,
 						ancho: `${90 - t * 14}%`
@@ -6940,7 +6954,7 @@ function Ni({ titulo: e, nota: t, elementos: n = [], formato: r = "numero", opci
 										fontWeight: 700,
 										color: "var(--ds-ink)"
 									},
-									children: X(e.valor, r, i)
+									children: Z(e.valor, r, i)
 								}), o && g > 0 && /* @__PURE__ */ v("div", {
 									className: "ds-num",
 									style: {
@@ -6948,7 +6962,7 @@ function Ni({ titulo: e, nota: t, elementos: n = [], formato: r = "numero", opci
 										fontWeight: 600,
 										color: "var(--ds-ink-3)"
 									},
-									children: [J(n / g), " del total"]
+									children: [Y(n / g), " del total"]
 								})]
 							}),
 							/* @__PURE__ */ _("div", {
@@ -7004,10 +7018,10 @@ function Fi({ nombre: e, subtitulo: t, imagen: n, estado: r, metricas: i = [], a
 					minWidth: 0
 				},
 				children: [
-					s ? /* @__PURE__ */ _(z, {
+					s ? /* @__PURE__ */ _(B, {
 						circulo: !0,
 						alto: 48
-					}) : /* @__PURE__ */ _(dn, {
+					}) : /* @__PURE__ */ _(cn, {
 						src: n,
 						nombre: e || "",
 						tamano: 48
@@ -7023,10 +7037,10 @@ function Fi({ nombre: e, subtitulo: t, imagen: n, estado: r, metricas: i = [], a
 								flexDirection: "column",
 								gap: 7
 							},
-							children: [/* @__PURE__ */ _(z, {
+							children: [/* @__PURE__ */ _(B, {
 								alto: 13,
 								ancho: "60%"
-							}), /* @__PURE__ */ _(z, {
+							}), /* @__PURE__ */ _(B, {
 								alto: 10,
 								ancho: "40%"
 							})]
@@ -7052,7 +7066,7 @@ function Fi({ nombre: e, subtitulo: t, imagen: n, estado: r, metricas: i = [], a
 							children: t
 						})] })
 					}),
-					r && !s && /* @__PURE__ */ _(V, {
+					r && !s && /* @__PURE__ */ _(U, {
 						tono: r.tono,
 						children: r.texto
 					})
@@ -7078,13 +7092,13 @@ function Fi({ nombre: e, subtitulo: t, imagen: n, estado: r, metricas: i = [], a
 							color: "var(--ds-ink-3)"
 						},
 						children: e.etiqueta
-					}), s ? /* @__PURE__ */ _(z, {
+					}), s ? /* @__PURE__ */ _(B, {
 						alto: 16,
 						ancho: "70%",
 						estilo: { marginTop: 5 }
 					}) : Pi(e.valor) ? /* @__PURE__ */ _("div", {
 						style: { marginTop: 4 },
-						children: /* @__PURE__ */ _(V, {
+						children: /* @__PURE__ */ _(U, {
 							tono: "aviso",
 							children: "Sin capturar"
 						})
@@ -7096,7 +7110,7 @@ function Fi({ nombre: e, subtitulo: t, imagen: n, estado: r, metricas: i = [], a
 							marginTop: 2,
 							overflowWrap: "anywhere"
 						},
-						children: X(e.valor, e.formato || "texto", e.opciones)
+						children: Z(e.valor, e.formato || "texto", e.opciones)
 					})]
 				}, e.etiqueta ?? t))
 			}),
@@ -7144,7 +7158,7 @@ function Li({ texto: e, etiqueta: t }) {
 	});
 }
 function Ri({ elementos: e = [], columnas: t = 2, estilo: n }) {
-	let r = G(560) ? 1 : Math.max(1, Math.min(3, t));
+	let r = J(560) ? 1 : Math.max(1, Math.min(3, t));
 	return /* @__PURE__ */ _("dl", {
 		style: {
 			margin: 0,
@@ -7155,7 +7169,7 @@ function Ri({ elementos: e = [], columnas: t = 2, estilo: n }) {
 			...n
 		},
 		children: e.map((e, t) => {
-			let n = Ii(e.valor), i = n ? null : o.isValidElement(e.valor) ? e.valor : X(e.valor, e.formato || "texto", e.opciones);
+			let n = Ii(e.valor), i = n ? null : o.isValidElement(e.valor) ? e.valor : Z(e.valor, e.formato || "texto", e.opciones);
 			return /* @__PURE__ */ v("div", {
 				style: {
 					minWidth: 0,
@@ -7178,7 +7192,7 @@ function Ri({ elementos: e = [], columnas: t = 2, estilo: n }) {
 						gap: 8,
 						minWidth: 0
 					},
-					children: n ? /* @__PURE__ */ _(V, {
+					children: n ? /* @__PURE__ */ _(U, {
 						tono: "aviso",
 						children: "Sin capturar"
 					}) : /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _("span", {
@@ -7389,7 +7403,7 @@ function Hi({ personas: e = [], maximo: t = 4, tamano: n = 32, generico: r = !1,
 				position: "relative",
 				zIndex: t - o
 			},
-			children: /* @__PURE__ */ _(dn, {
+			children: /* @__PURE__ */ _(cn, {
 				src: e.imagen,
 				nombre: e.nombre || "",
 				tamano: n,
@@ -7476,7 +7490,7 @@ function Ki({ eventos: e = [], actual: t, agrupar: n = !1, relativa: r = !1, vac
 		children: e.map((t, i) => {
 			let a = i === c, [s, u, d] = Ui[t.tono] || (a ? Ui.acento : Ui.neutro), f = Wi(t.fecha), p = n && f !== l;
 			l = f;
-			let m = i === e.length - 1, h = t.fecha ? r ? li(t.fecha) : n ? Gi(t.fecha) ? Y(t.fecha, "hora") : null : Y(t.fecha, Gi(t.fecha) ? "fechaHora" : "media") : "Sin fecha";
+			let m = i === e.length - 1, h = t.fecha ? r ? ci(t.fecha) : n ? Gi(t.fecha) ? X(t.fecha, "hora") : null : X(t.fecha, Gi(t.fecha) ? "fechaHora" : "media") : "Sin fecha";
 			return /* @__PURE__ */ v(o.Fragment, { children: [p && /* @__PURE__ */ _("li", {
 				"aria-hidden": !1,
 				style: {
@@ -7487,7 +7501,7 @@ function Ki({ eventos: e = [], actual: t, agrupar: n = !1, relativa: r = !1, vac
 					color: "var(--ds-ink-3)",
 					padding: i === 0 ? "0 0 var(--ds-2)" : "var(--ds-3) 0 var(--ds-2)"
 				},
-				children: f === "sin-fecha" ? "Sin fecha" : Y(t.fecha, "larga")
+				children: f === "sin-fecha" ? "Sin fecha" : X(t.fecha, "larga")
 			}), /* @__PURE__ */ v("li", {
 				"aria-current": a ? "step" : void 0,
 				style: {
@@ -7680,7 +7694,7 @@ function Xi({ onPaso: e, paso: t, i: n, children: r, estilo: i }) {
 	});
 }
 function Zi({ pasos: e = [], orientacion: t = "horizontal", onPaso: n, estilo: r }) {
-	let i = G(), a = t === "vertical" || i, o = (e) => [e.fecha ? Y(e.fecha, "media") : null, e.responsable].filter(Boolean).join(" · ");
+	let i = J(), a = t === "vertical" || i, o = (e) => [e.fecha ? X(e.fecha, "media") : null, e.responsable].filter(Boolean).join(" · ");
 	return a ? /* @__PURE__ */ _("ol", {
 		style: {
 			listStyle: "none",
@@ -7869,7 +7883,7 @@ function Qi({ tarjeta: e, columna: t, columnas: n, onMover: r }) {
 			flexShrink: 0
 		},
 		children: "Mover a…"
-	}), /* @__PURE__ */ v(Nn, {
+	}), /* @__PURE__ */ v(An, {
 		ancla: i,
 		abierto: a,
 		onCerrar: () => o(!1),
@@ -7885,7 +7899,7 @@ function Qi({ tarjeta: e, columna: t, columnas: n, onMover: r }) {
 				padding: "4px 10px 7px"
 			},
 			children: "Mover a"
-		}), n.filter((e) => e.id !== t.id).map((n) => /* @__PURE__ */ _(Pn, {
+		}), n.filter((e) => e.id !== t.id).map((n) => /* @__PURE__ */ _(jn, {
 			rol: "menuitem",
 			onClick: () => {
 				o(!1), r(e, n.id, t.id);
@@ -7930,8 +7944,8 @@ function $i({ tarjeta: e, formatoValor: t }) {
 					fontSize: "var(--ds-t-small)",
 					marginRight: "auto"
 				},
-				children: X(e.valor, t)
-			}), e.etiquetas?.map((e, t) => /* @__PURE__ */ _(V, {
+				children: Z(e.valor, t)
+			}), e.etiquetas?.map((e, t) => /* @__PURE__ */ _(U, {
 				tono: e.tono,
 				children: e.texto
 			}, t))]
@@ -7939,7 +7953,7 @@ function $i({ tarjeta: e, formatoValor: t }) {
 	] });
 }
 function ea({ columnas: e = [], onMover: t, onTarjeta: n, renderTarjeta: r, formatoValor: i = "moneda", anchoColumna: a = 280, vacioColumna: o = "Sin elementos en esta etapa.", estilo: s }) {
-	let c = G(), [l, u] = h(null), [d, f] = h(null), p = typeof t == "function", m = c ? `min(${a}px, 82vw)` : a;
+	let c = J(), [l, u] = h(null), [d, f] = h(null), p = typeof t == "function", m = c ? `min(${a}px, 82vw)` : a;
 	return /* @__PURE__ */ _("div", {
 		role: "list",
 		"aria-label": "Tablero",
@@ -8025,7 +8039,7 @@ function ea({ columnas: e = [], onMover: t, onTarjeta: n, renderTarjeta: r, form
 								color: "var(--ds-ink-2)",
 								whiteSpace: "nowrap"
 							},
-							children: X(h, i === "moneda" ? "monedaCompacta" : i)
+							children: Z(h, i === "moneda" ? "monedaCompacta" : i)
 						})
 					]
 				}), /* @__PURE__ */ v("div", {
@@ -8116,7 +8130,7 @@ function ra(e, t) {
 	if (Number.isNaN(e.getTime())) return "Sin fecha";
 	if (na(e, t)) return "Hoy";
 	let n = new Date(t);
-	return n.setDate(t.getDate() - 1), na(e, n) ? "Ayer" : Y(e, "larga");
+	return n.setDate(t.getDate() - 1), na(e, n) ? "Ayer" : X(e, "larga");
 }
 function ia({ eventos: e = [], ahora: t, agrupar: n = !0, vacio: r = "Sin actividad reciente.", estilo: i }) {
 	let a = t ? ta(t) : /* @__PURE__ */ new Date();
@@ -8141,7 +8155,7 @@ function ia({ eventos: e = [], ahora: t, agrupar: n = !0, vacio: r = "Sin activi
 		children: e.map((e, t) => {
 			let r = ta(e.fecha), i = n ? ra(r, a) : null, c = n && i !== s;
 			s = i;
-			let l = !Number.isNaN(r.getTime()), u = l && na(r, a), d = l ? u ? li(r, a) : n ? Y(r, "hora") : Y(r, "fechaHora") : "";
+			let l = !Number.isNaN(r.getTime()), u = l && na(r, a), d = l ? u ? ci(r, a) : n ? X(r, "hora") : X(r, "fechaHora") : "";
 			return /* @__PURE__ */ v(o.Fragment, { children: [c && /* @__PURE__ */ _("li", {
 				style: {
 					fontSize: "var(--ds-t-micro)",
@@ -8160,11 +8174,11 @@ function ia({ eventos: e = [], ahora: t, agrupar: n = !0, vacio: r = "Sin activi
 					padding: "var(--ds-2) 0"
 				},
 				children: [
-					e.icono ? /* @__PURE__ */ _(oe, {
+					e.icono ? /* @__PURE__ */ _(ie, {
 						tono: e.tono || "neutro",
 						tamano: 34,
 						children: e.icono
-					}) : /* @__PURE__ */ _(dn, {
+					}) : /* @__PURE__ */ _(cn, {
 						nombre: e.actor || "",
 						src: e.retrato,
 						tamano: 34,
@@ -8323,12 +8337,12 @@ function fa({ resto: e, dia: t, onEvento: n }) {
 			e.length,
 			" más"
 		]
-	}), /* @__PURE__ */ v(Nn, {
+	}), /* @__PURE__ */ v(An, {
 		ancla: r,
 		abierto: i,
 		onCerrar: () => a(!1),
 		rol: "dialog",
-		etiqueta: `Eventos del ${Y(t, "larga")}`,
+		etiqueta: `Eventos del ${X(t, "larga")}`,
 		minAncho: 240,
 		children: [/* @__PURE__ */ _("div", {
 			style: {
@@ -8339,7 +8353,7 @@ function fa({ resto: e, dia: t, onEvento: n }) {
 				color: "var(--ds-ink-3)",
 				padding: "4px 6px 8px"
 			},
-			children: Y(t, "larga")
+			children: X(t, "larga")
 		}), /* @__PURE__ */ _("div", {
 			style: {
 				display: "grid",
@@ -8369,7 +8383,7 @@ var pa = {
 	placeItems: "center"
 };
 function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, onEvento: a, maxPorDia: o = 3, hoy: s, vacio: c = "No hay eventos este mes.", estilo: l }) {
-	let u = G(700), d = s ? la(s) : /* @__PURE__ */ new Date(), [f, m] = h(n || ua(d)), g = la(`${t || f}-01`), y = (e) => {
+	let u = J(700), d = s ? la(s) : /* @__PURE__ */ new Date(), [f, m] = h(n || ua(d)), g = la(`${t || f}-01`), y = (e) => {
 		let n = ua(e);
 		t || m(n), r?.(n);
 	}, b = p(() => {
@@ -8384,7 +8398,7 @@ function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, 
 	let C = new Date(g.getFullYear(), g.getMonth() + 1, 0), w = Math.ceil((x + C.getDate()) / 7), T = Array.from({ length: w * 7 }, (e, t) => {
 		let n = new Date(S);
 		return n.setDate(S.getDate() + t), n;
-	}), E = Y(g, "mes"), D = /* @__PURE__ */ v("div", {
+	}), E = X(g, "mes"), D = /* @__PURE__ */ v("div", {
 		style: {
 			display: "flex",
 			alignItems: "center",
@@ -8464,7 +8478,7 @@ function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, 
 								type: "button",
 								onClick: i ? () => i(t, b.get(t)) : void 0,
 								disabled: !i,
-								"aria-label": Y(t, "larga"),
+								"aria-label": X(t, "larga"),
 								style: {
 									border: "none",
 									background: "transparent",
@@ -8553,7 +8567,7 @@ function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, 
 							className: "ds-num",
 							disabled: !i,
 							onClick: i ? () => i(n, c) : void 0,
-							"aria-label": `${Y(n, "larga")}${c.length ? `, ${c.length} eventos` : ", sin eventos"}`,
+							"aria-label": `${X(n, "larga")}${c.length ? `, ${c.length} eventos` : ", sin eventos"}`,
 							style: {
 								alignSelf: "flex-start",
 								fontSize: "var(--ds-t-small)",
@@ -8590,7 +8604,7 @@ function ma({ eventos: e = [], mes: t, mesInicial: n, onCambioMes: r, onDia: i, 
 }
 // src/primitivas/EncabezadoPagina.jsx
 function ha({ titulo: e, descripcion: t, migas: n, meta: r, acciones: i, estilo: a }) {
-	let o = G(), s = l(wn), c = m(null);
+	let o = J(), s = l(xn), c = m(null);
 	return u(() => {
 		let t = c.current;
 		if (!o || !s || !t || typeof IntersectionObserver > "u") return;
@@ -8607,7 +8621,7 @@ function ha({ titulo: e, descripcion: t, migas: n, meta: r, acciones: i, estilo:
 			marginBottom: "var(--ds-6)",
 			...a
 		},
-		children: [n?.length > 0 && /* @__PURE__ */ _(yn, { ruta: n }), /* @__PURE__ */ v("div", {
+		children: [n?.length > 0 && /* @__PURE__ */ _(gn, { ruta: n }), /* @__PURE__ */ v("div", {
 			style: {
 				display: "flex",
 				gap: "var(--ds-4)",
@@ -8885,14 +8899,14 @@ function xa({ etiqueta: e, children: t }) {
 	});
 }
 function Sa({ abierto: e, onCerrar: t }) {
-	let { tema: n, fijar: r, paletas: i } = k(), { preferencia: a, fijarModo: o, movil: s } = Bn(), c = a !== void 0 && !s;
-	return /* @__PURE__ */ _(kn, {
+	let { tema: n, fijar: r, paletas: i } = k(), { preferencia: a, fijarModo: o, movil: s } = Ln(), c = a !== void 0 && !s;
+	return /* @__PURE__ */ _(En, {
 		abierto: e,
 		onCerrar: t,
 		titulo: "Apariencia",
 		nota: "Se aplica al momento y se recuerda en este navegador.",
 		ancho: 480,
-		acciones: /* @__PURE__ */ _(H, {
+		acciones: /* @__PURE__ */ _(G, {
 			variante: "solido",
 			onClick: t,
 			children: "Listo"
@@ -8933,7 +8947,7 @@ function Sa({ abierto: e, onCerrar: t }) {
 }
 function Ca({ texto: e }) {
 	let [t, n] = h(!1);
-	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(H, {
+	return /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(G, {
 		variante: "fantasma",
 		icono: ba,
 		onClick: () => n(!0),
@@ -9031,14 +9045,14 @@ function Da({ nombre: e = "", correo: t, foto: n, opciones: r = [], onSalir: i, 
 				boxShadow: s ? "0 0 0 2px var(--ds-accent-trazo)" : "none",
 				transition: "box-shadow var(--ds-t-state) var(--ds-ease)"
 			},
-			children: /* @__PURE__ */ _(dn, {
+			children: /* @__PURE__ */ _(cn, {
 				src: n,
 				nombre: e,
 				tamano: 34,
 				figura: o
 			})
 		}),
-		/* @__PURE__ */ v(Nn, {
+		/* @__PURE__ */ v(An, {
 			ancla: d,
 			abierto: s,
 			onCerrar: () => c(!1),
@@ -9052,7 +9066,7 @@ function Da({ nombre: e = "", correo: t, foto: n, opciones: r = [], onSalir: i, 
 						gap: "var(--ds-3)",
 						padding: "6px 10px 10px"
 					},
-					children: [/* @__PURE__ */ _(dn, {
+					children: [/* @__PURE__ */ _(cn, {
 						src: n,
 						nombre: e,
 						tamano: 40,
@@ -9093,7 +9107,7 @@ function Da({ nombre: e = "", correo: t, foto: n, opciones: r = [], onSalir: i, 
 					children: "Apariencia"
 				}),
 				i && /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(Ea, {}), /* @__PURE__ */ _(Ta, {
-					icono: a ? /* @__PURE__ */ _(ue, {}) : wa,
+					icono: a ? /* @__PURE__ */ _(se, {}) : wa,
 					esperando: a,
 					onClick: () => i(),
 					children: a ? "Cerrando sesión…" : "Cerrar sesión"
@@ -9199,7 +9213,7 @@ function Aa({ a: e, onAbrir: t }) {
 						color: "var(--ds-ink-2)",
 						marginTop: 4
 					},
-					children: li(e.fecha)
+					children: ci(e.fecha)
 				})
 			]
 		})]
@@ -9262,7 +9276,7 @@ function Ma({ children: e, onClick: t }) {
 	});
 }
 function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r, totalSinLeer: i }) {
-	let [a, o] = h(!1), s = m(null), c = G(), l = i ?? e.filter((e) => !e.leido).length, u = () => o(!1), d = /* @__PURE__ */ _(ja, {
+	let [a, o] = h(!1), s = m(null), c = J(), l = i ?? e.filter((e) => !e.leido).length, u = () => o(!1), d = /* @__PURE__ */ _(ja, {
 		avisos: e,
 		sinLeer: l,
 		onAbrir: t && ((e) => {
@@ -9315,12 +9329,12 @@ function Na({ avisos: e = [], onAbrir: t, onMarcarTodas: n, onVerTodas: r, total
 			},
 			children: l > 99 ? "99+" : l
 		})]
-	}), c ? /* @__PURE__ */ _(kn, {
+	}), c ? /* @__PURE__ */ _(En, {
 		abierto: a,
 		onCerrar: u,
 		titulo: "Notificaciones",
 		children: d
-	}) : /* @__PURE__ */ v(Nn, {
+	}) : /* @__PURE__ */ v(An, {
 		ancla: s,
 		abierto: a,
 		onCerrar: u,
@@ -9559,7 +9573,7 @@ function Wa({ titulo: e, cifra: t, detalle: n, children: r, ancho: i = 260 }) {
 	});
 }
 function Ga({ marca: e, simbolo: t, lema: n, titulo: r, nota: i, error: a, children: o, pie: s }) {
-	let c = G(), l = m(null), [d, f] = h(0), p = t == null;
+	let c = J(), l = m(null), [d, f] = h(0), p = t == null;
 	return u(() => {
 		a && f((e) => e + 1);
 	}, [a]), /* @__PURE__ */ v("main", {
@@ -9675,7 +9689,7 @@ function Ga({ marca: e, simbolo: t, lema: n, titulo: r, nota: i, error: a, child
 // src/PantallaProductos.jsx
 var Ka = 1250, qa = 55, Ja = 600, Ya = "\n.ds-productos-rejilla { display: grid; gap: var(--ds-3); grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); }\n@media (prefers-reduced-motion: reduce) {\n  .ds-productos-rejilla > * { animation-delay: 0ms !important; }\n}\n";
 function Xa({ marca: e, acciones: t, titulo: n, nota: r, productos: i = [], pie: a }) {
-	let o = G(), s = m(null);
+	let o = J(), s = m(null);
 	return /* @__PURE__ */ v("main", {
 		onPointerMove: o ? void 0 : (e) => {
 			if (!s.current || e.pointerType !== "mouse" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
@@ -9786,7 +9800,7 @@ function Xa({ marca: e, acciones: t, titulo: n, nota: r, productos: i = [], pie:
 					}), /* @__PURE__ */ _("div", {
 						className: "ds-productos-rejilla",
 						style: { marginTop: o ? 28 : 44 },
-						children: i.map((e, t) => /* @__PURE__ */ _(Sn, {
+						children: i.map((e, t) => /* @__PURE__ */ _(yn, {
 							icono: e.icono,
 							etiqueta: e.nombre,
 							nota: e.bloqueado && e.notaBloqueado || e.descripcion,
@@ -9838,7 +9852,7 @@ function eo({ texto: e, listo: t, esperando: n }) {
 		"data-listo": t ? "si" : void 0,
 		disabled: n,
 		"aria-busy": n || void 0,
-		children: n ? /* @__PURE__ */ _(ue, {}) : $a
+		children: n ? /* @__PURE__ */ _(se, {}) : $a
 	});
 }
 function to({ onEntrar: e, esperando: t = !1, error: n, recordar: r = !1, enlaces: i, correoInicial: a = "", etiquetaCorreo: o = "Correo", etiquetaClave: s = "Contraseña" }) {
@@ -10065,7 +10079,7 @@ function ao({ usuario: e, accion: t, angosto: n, figura: r }) {
 					marginBottom: "var(--ds-3)",
 					lineHeight: 0
 				},
-				children: /* @__PURE__ */ _(dn, {
+				children: /* @__PURE__ */ _(cn, {
 					src: e.foto,
 					nombre: e.nombre,
 					tamano: n ? 76 : 64,
@@ -10173,7 +10187,7 @@ function oo({ s: e, esta: t, onIr: n, angosto: r }) {
 	});
 }
 function so({ usuario: e, accion: t, secciones: n = [], activa: r, onIr: i, figura: a = !1, children: o }) {
-	let s = G(), c = n.find((e) => e.id === r), l = /* @__PURE__ */ _("nav", {
+	let s = J(), c = n.find((e) => e.id === r), l = /* @__PURE__ */ _("nav", {
 		"aria-label": "Secciones de la cuenta",
 		style: {
 			display: "flex",
@@ -10313,7 +10327,7 @@ function uo({ children: e, color: t }) {
 	});
 }
 function fo({ titulo: e, descripcion: t, children: n, primera: r = !1, icono: i, color: a, onClick: o, valor: s }) {
-	let c = G(), l = !!o, u = /* @__PURE__ */ v("div", {
+	let c = J(), l = !!o, u = /* @__PURE__ */ v("div", {
 		style: { minWidth: 0 },
 		children: [/* @__PURE__ */ _("div", {
 			style: {
@@ -10526,7 +10540,7 @@ function _o({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, er
 				opacity: i ? .6 : 1,
 				transition: "opacity var(--ds-t-state) var(--ds-ease)"
 			},
-			children: /* @__PURE__ */ _(dn, {
+			children: /* @__PURE__ */ _(cn, {
 				src: f || t,
 				nombre: e,
 				tamano: 64,
@@ -10555,13 +10569,13 @@ function _o({ nombre: e, foto: t, onElegir: n, onQuitar: r, subiendo: i = !1, er
 							S(e.target.files?.[0]), e.target.value = "";
 						}
 					}),
-					/* @__PURE__ */ _(H, {
+					/* @__PURE__ */ _(G, {
 						type: "button",
 						esperando: i,
 						onClick: () => l.current?.click(),
 						children: t ? "Cambiar foto" : "Subir foto"
 					}),
-					t && r && /* @__PURE__ */ _(H, {
+					t && r && /* @__PURE__ */ _(G, {
 						type: "button",
 						variante: "fantasma",
 						onClick: r,
@@ -10621,24 +10635,24 @@ function vo({ titulo: e, descripcion: t, boton: n, consecuencias: i, palabra: a 
 					},
 					children: t
 				})]
-			}), /* @__PURE__ */ _(H, {
+			}), /* @__PURE__ */ _(G, {
 				type: "button",
 				variante: "peligro",
 				onClick: () => d(!0),
 				"aria-haspopup": "dialog",
 				children: n
 			})]
-		}), /* @__PURE__ */ _(kn, {
+		}), /* @__PURE__ */ _(En, {
 			abierto: u,
 			onCerrar: S,
 			titulo: e,
 			ancho: 460,
-			acciones: /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(H, {
+			acciones: /* @__PURE__ */ v(g, { children: [/* @__PURE__ */ _(G, {
 				type: "button",
 				variante: "fantasma",
 				onClick: S,
 				children: "Cancelar"
-			}), /* @__PURE__ */ _(H, {
+			}), /* @__PURE__ */ _(G, {
 				type: "button",
 				variante: "peligro",
 				esperando: c,
@@ -10777,7 +10791,7 @@ function wo(e, t = /* @__PURE__ */ new Date()) {
 	};
 }
 function To(e, t) {
-	return e ? e === t ? Y(e, "media") : `${Y(e, "media")} – ${Y(t, "media")}` : "";
+	return e ? e === t ? X(e, "media") : `${X(e, "media")} – ${X(t, "media")}` : "";
 }
 function Eo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "Periodo", estilo: a }) {
 	let o = m(null), [s, c] = h(!1), l = r ?? /* @__PURE__ */ new Date(), u = Co.filter((e) => !n || n.includes(e.clave)), d = e ? wo(e, l) : null;
@@ -10863,7 +10877,7 @@ function Eo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "P
 				children: /* @__PURE__ */ _("path", { d: "M6 9l6 6 6-6" })
 			})
 		]
-	}), /* @__PURE__ */ _(Nn, {
+	}), /* @__PURE__ */ _(An, {
 		ancla: o,
 		abierto: s,
 		onCerrar: () => c(!1),
@@ -10871,7 +10885,7 @@ function Eo({ valor: e, onCambio: t, opciones: n, fechaBase: r, etiqueta: i = "P
 		minAncho: 250,
 		children: u.map((n) => {
 			let r = wo(n.clave, l);
-			return /* @__PURE__ */ _(Pn, {
+			return /* @__PURE__ */ _(jn, {
 				elegida: n.clave === e,
 				nota: To(r.desde, r.hasta),
 				onClick: () => {
@@ -11051,34 +11065,34 @@ function No({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 		w
 	]), O = D.flatMap((e) => e.arriba.filter((e) => e !== null));
 	T !== null && O.push(Number(T));
-	let k = O.length > 0 && C > 0, A = k ? Math.min(...O) : 0, j = k ? Math.max(...O) : 1, { marcas: M, min: ee, max: N } = mi(c ? Math.min(0, A) : A, c ? Math.max(0, j) : j, n < 200 ? 3 : 4), P = r === "moneda" ? "monedaCompacta" : r === "numero" ? "compacto" : r, te = e.length > 1 && e.length <= 4 && y >= 420 && !w, F = Math.max(...M.map((e) => String($(e, P)).length)) * ko + 12, ne = te ? Math.min(jo, Math.max(...e.map((e) => Ao(e.nombre))) + 14) : 10, I = Math.max(10, y - F - ne), L = n - 10 - 24, R = (e) => F + (C <= 1 ? I / 2 : e / (C - 1) * I), z = hi(ee, N, 10 + L, 10), re = Math.max(3, ...Array.from({ length: C }, (e, n) => String(t[n] ?? n + 1).length)) * ko + 12, ie = Math.max(2, Math.min(y < 420 ? 4 : Infinity, Math.floor(I / re))), ae = Math.max(1, Math.ceil(C / ie)), B = [], V = -Infinity;
-	for (let e = 0; e < C; e += ae) {
-		let n = String(t[e] ?? e + 1).length * ko, r = C > 1 && e === 0 ? "start" : C > 1 && e >= C - 1 ? "end" : "middle", i = r === "start" ? R(e) : r === "end" ? R(e) - n : R(e) - n / 2;
-		i >= V + 8 && (B.push({
+	let k = O.length > 0 && C > 0, A = k ? Math.min(...O) : 0, j = k ? Math.max(...O) : 1, { marcas: M, min: ee, max: N } = mi(c ? Math.min(0, A) : A, c ? Math.max(0, j) : j, n < 200 ? 3 : 4), P = r === "moneda" ? "monedaCompacta" : r === "numero" ? "compacto" : r, F = e.length > 1 && e.length <= 4 && y >= 420 && !w, I = Math.max(...M.map((e) => String($(e, P)).length)) * ko + 12, te = F ? Math.min(jo, Math.max(...e.map((e) => Ao(e.nombre))) + 14) : 10, L = Math.max(10, y - I - te), R = n - 10 - 24, z = (e) => I + (C <= 1 ? L / 2 : e / (C - 1) * L), B = hi(ee, N, 10 + R, 10), V = Math.max(3, ...Array.from({ length: C }, (e, n) => String(t[n] ?? n + 1).length)) * ko + 12, ne = Math.max(2, Math.min(y < 420 ? 4 : Infinity, Math.floor(L / V))), re = Math.max(1, Math.ceil(C / ne)), H = [], U = -Infinity;
+	for (let e = 0; e < C; e += re) {
+		let n = String(t[e] ?? e + 1).length * ko, r = C > 1 && e === 0 ? "start" : C > 1 && e >= C - 1 ? "end" : "middle", i = r === "start" ? z(e) : r === "end" ? z(e) - n : z(e) - n / 2;
+		i >= U + 8 && (H.push({
 			i: e,
 			ancla: r
-		}), V = i + n);
+		}), U = i + n);
 	}
-	let oe = (e) => {
+	let ie = (e) => {
 		let t = [], n = [];
 		return e.forEach((e, r) => {
 			e === null ? (n.length && t.push(n), n = []) : n.push(r);
 		}), n.length && t.push(n), t;
-	}, se = {
+	}, ae = {
 		columnas: ["", ...e.map((e) => e.nombre)],
 		filas: Array.from({ length: C }, (e, n) => [t[n] ?? n + 1, ...D.map((e) => $(e.crudo[n], r))])
-	}, ce = (e) => {
+	}, oe = (e) => {
 		if (!k) return;
-		let t = e.currentTarget.getBoundingClientRect(), n = e.clientX - t.left, r = C <= 1 ? 0 : Math.round((n - F) / I * (C - 1));
+		let t = e.currentTarget.getBoundingClientRect(), n = e.clientX - t.left, r = C <= 1 ? 0 : Math.round((n - I) / L * (C - 1));
 		x(Math.max(0, Math.min(C - 1, r)));
-	}, le = (e) => {
+	}, W = (e) => {
 		e.key === "ArrowRight" && (e.preventDefault(), x((e) => Math.min(C - 1, (e ?? -1) + 1))), e.key === "ArrowLeft" && (e.preventDefault(), x((e) => Math.max(0, (e ?? C) - 1))), e.key === "Escape" && x(null);
-	}, ue = b === null ? 0 : Math.min(...D.map((e) => e.arriba[b] === null ? 10 + L : z(e.arriba[b])));
+	}, se = b === null ? 0 : Math.min(...D.map((e) => e.arriba[b] === null ? 10 + R : B(e.arriba[b])));
 	return /* @__PURE__ */ _(bi, {
 		titulo: s,
 		series: e,
 		formaLeyenda: "linea",
-		tabla: k ? se : null,
+		tabla: k ? ae : null,
 		estilo: l,
 		alto: n,
 		children: /* @__PURE__ */ v("div", {
@@ -11099,68 +11113,68 @@ function No({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 					outline: "none",
 					touchAction: "pan-y"
 				},
-				onPointerDown: ce,
-				onPointerMove: ce,
+				onPointerDown: oe,
+				onPointerMove: oe,
 				onPointerLeave: () => x(null),
 				onFocus: () => x((e) => e === null ? C - 1 : e),
 				onBlur: () => x(null),
-				onKeyDown: le,
+				onKeyDown: W,
 				children: [
 					M.map((e) => /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
-						x1: F,
-						x2: F + I,
-						y1: z(e),
-						y2: z(e),
+						x1: I,
+						x2: I + L,
+						y1: B(e),
+						y2: B(e),
 						stroke: e === 0 ? "var(--ds-eje)" : "var(--ds-grid)",
 						strokeWidth: "1"
 					}), /* @__PURE__ */ _("text", {
-						x: F - 8,
-						y: z(e),
+						x: I - 8,
+						y: B(e),
 						dy: "0.32em",
 						textAnchor: "end",
 						style: Q,
 						children: $(e, P)
 					})] }, e)),
-					B.map(({ i: e, ancla: r }) => /* @__PURE__ */ _("text", {
-						x: R(e),
+					H.map(({ i: e, ancla: r }) => /* @__PURE__ */ _("text", {
+						x: z(e),
 						y: n - 6,
 						textAnchor: r,
 						style: Q,
 						children: t[e] ?? e + 1
 					}, e)),
-					i && D.map((t, n) => oe(t.arriba).map((r, i) => {
-						let a = (e) => t.abajo ? z(t.abajo[e]) : z(Math.max(ee, Math.min(0, N))), o = `M${R(r[0])},${a(r[0])} ` + r.map((e) => `L${R(e)},${z(t.arriba[e])}`).join(" ") + ` ${[...r].reverse().map((e) => `L${R(e)},${a(e)}`).join(" ")} Z`;
+					i && D.map((t, n) => ie(t.arriba).map((r, i) => {
+						let a = (e) => t.abajo ? B(t.abajo[e]) : B(Math.max(ee, Math.min(0, N))), o = `M${z(r[0])},${a(r[0])} ` + r.map((e) => `L${z(e)},${B(t.arriba[e])}`).join(" ") + ` ${[...r].reverse().map((e) => `L${z(e)},${a(e)}`).join(" ")} Z`;
 						return /* @__PURE__ */ _("path", {
 							d: o,
-							fill: Z(e[n], n),
+							fill: fi(e[n], n),
 							fillOpacity: w ? .55 : .12,
 							stroke: "none"
 						}, `a${n}-${i}`);
 					})),
-					D.map((t, n) => oe(t.arriba).map((r, i) => r.length === 1 ? /* @__PURE__ */ _("circle", {
-						cx: R(r[0]),
-						cy: z(t.arriba[r[0]]),
+					D.map((t, n) => ie(t.arriba).map((r, i) => r.length === 1 ? /* @__PURE__ */ _("circle", {
+						cx: z(r[0]),
+						cy: B(t.arriba[r[0]]),
 						r: "3",
-						fill: Z(e[n], n)
+						fill: fi(e[n], n)
 					}, `p${n}-${i}`) : /* @__PURE__ */ _("path", {
 						fill: "none",
-						stroke: Z(e[n], n),
+						stroke: fi(e[n], n),
 						strokeWidth: "2",
 						strokeLinejoin: "round",
 						strokeLinecap: "round",
-						d: r.map((e, n) => `${n ? "L" : "M"}${R(e)},${z(t.arriba[e])}`).join(" ")
+						d: r.map((e, n) => `${n ? "L" : "M"}${z(e)},${B(t.arriba[e])}`).join(" ")
 					}, `l${n}-${i}`))),
 					T !== null && /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
-						x1: F,
-						x2: F + I,
-						y1: z(T),
-						y2: z(T),
+						x1: I,
+						x2: I + L,
+						y1: B(T),
+						y2: B(T),
 						stroke: "var(--ds-ink-2)",
 						strokeWidth: "1.5",
 						strokeDasharray: "5 4"
 					}), /* @__PURE__ */ v("text", {
-						x: F + 6,
-						y: z(T) - 6,
+						x: I + 6,
+						y: B(T) - 6,
 						style: {
 							...Q,
 							fill: "var(--ds-ink-2)",
@@ -11172,18 +11186,18 @@ function No({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 							$(T, r)
 						]
 					})] }),
-					te && (() => {
+					F && (() => {
 						let t = D.map((e, t) => {
 							let n = e.arriba.map((e, t) => e === null ? -1 : t).filter((e) => e >= 0).pop();
 							return n === void 0 ? null : {
 								si: t,
-								yv: z(e.arriba[n]),
-								xv: R(n)
+								yv: B(e.arriba[n]),
+								xv: z(n)
 							};
 						}).filter(Boolean).sort((e, t) => e.yv - t.yv);
 						for (let e = 1; e < t.length; e++) t[e].yv - t[e - 1].yv < 14 && (t[e].yv = t[e - 1].yv + 14);
 						return t.map((t) => /* @__PURE__ */ v("text", {
-							x: F + I + 8,
+							x: I + L + 8,
 							y: t.yv,
 							dy: "0.32em",
 							style: {
@@ -11191,43 +11205,43 @@ function No({ series: e = [], etiquetas: t = [], alto: n = 240, formato: r = "nu
 								fill: "var(--ds-ink-2)",
 								fontWeight: 600
 							},
-							children: [/* @__PURE__ */ _("title", { children: e[t.si].nombre }), Mo(e[t.si].nombre, ne - 12)]
+							children: [/* @__PURE__ */ _("title", { children: e[t.si].nombre }), Mo(e[t.si].nombre, te - 12)]
 						}, t.si));
 					})(),
 					b !== null && /* @__PURE__ */ v("g", {
 						pointerEvents: "none",
 						children: [/* @__PURE__ */ _("line", {
-							x1: R(b),
-							x2: R(b),
+							x1: z(b),
+							x2: z(b),
 							y1: 10,
-							y2: 10 + L,
+							y2: 10 + R,
 							stroke: "var(--ds-eje)",
 							strokeWidth: "1"
 						}), D.map((t, n) => t.arriba[b] !== null && /* @__PURE__ */ _("circle", {
-							cx: R(b),
-							cy: z(t.arriba[b]),
+							cx: z(b),
+							cy: B(t.arriba[b]),
 							r: "4.5",
-							fill: Z(e[n], n),
+							fill: fi(e[n], n),
 							stroke: "var(--ds-surface-solid)",
 							strokeWidth: "2"
 						}, n))]
 					}),
 					/* @__PURE__ */ _("rect", {
-						x: F,
+						x: I,
 						y: 10,
-						width: I,
-						height: L,
+						width: L,
+						height: R,
 						fill: "transparent"
 					})
 				]
 			}) : /* @__PURE__ */ _(Si, { alto: n }), /* @__PURE__ */ _(vi, {
 				visible: f && b !== null,
-				x: b === null ? 0 : R(b),
-				y: ue,
+				x: b === null ? 0 : z(b),
+				y: se,
 				ancho: y,
 				titulo: b === null ? "" : t[b],
 				renglones: b === null ? [] : e.map((e, t) => ({
-					color: Z(e, t),
+					color: fi(e, t),
 					nombre: e.nombre,
 					valor: $(D[t].crudo[b], r)
 				}))
@@ -11350,8 +11364,8 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 		let n = S(t, e);
 		n !== null && (w = Math.max(w, n), C = Math.min(C, n));
 	}
-	let T = b > 0 && x > 0 && y.some((e, t) => g.some((e, n) => S(t, n) !== null)), E = r ? f - Math.min(f * .38, 170) - 10 - (a ? 64 : 12) : 0, D = r ? Math.max(2, Math.min(4, Math.floor(E / 72))) : 4, { marcas: O, min: k, max: A } = mi(C, w, D), j = c === "moneda" ? "monedaCompacta" : c === "numero" ? "compacto" : c, M = s ?? (r ? Math.max(120, b * (x > 1 && !i ? 18 * x + 14 : 34) + 34) : 240), ee = r ? Math.min(f * .38, 170) : 0, N = a ? 64 : 12, P = r ? ee + 10 : Math.max(...O.map((e) => String($(e, j)).length)) * Fo + 12, te = r ? N : 6, F = a && !r ? 18 : 8, ne = y.some((e) => (e.valores || []).some((e) => Number(e) < 0)), I = r ? 22 : 24 + (a && ne ? 16 : 0), L = Math.max(10, f - P - te), R = M - F - I, z = (r ? R : L) / Math.max(1, b), re = z * (r ? .22 : .26), ie = z - re, ae = i || x === 1 ? ie : (ie - Lo * (x - 1)) / x, B = r ? hi(k, A, P, P + L) : hi(k, A, F + R, F), V = B(0), oe = (e) => o == null || o === e ? 1 : .35, se = (e) => {
-		let t = [], n = (r ? F : P) + e * z + re / 2;
+	let T = b > 0 && x > 0 && y.some((e, t) => g.some((e, n) => S(t, n) !== null)), E = r ? f - Math.min(f * .38, 170) - 10 - (a ? 64 : 12) : 0, D = r ? Math.max(2, Math.min(4, Math.floor(E / 72))) : 4, { marcas: O, min: k, max: A } = mi(C, w, D), j = c === "moneda" ? "monedaCompacta" : c === "numero" ? "compacto" : c, M = s ?? (r ? Math.max(120, b * (x > 1 && !i ? 18 * x + 14 : 34) + 34) : 240), ee = r ? Math.min(f * .38, 170) : 0, N = a ? 64 : 12, P = r ? ee + 10 : Math.max(...O.map((e) => String($(e, j)).length)) * Fo + 12, F = r ? N : 6, I = a && !r ? 18 : 8, te = y.some((e) => (e.valores || []).some((e) => Number(e) < 0)), L = r ? 22 : 24 + (a && te ? 16 : 0), R = Math.max(10, f - P - F), z = M - I - L, B = (r ? z : R) / Math.max(1, b), V = B * (r ? .22 : .26), ne = B - V, re = i || x === 1 ? ne : (ne - Lo * (x - 1)) / x, H = r ? hi(k, A, P, P + R) : hi(k, A, I + z, I), U = H(0), ie = (e) => o == null || o === e ? 1 : .35, ae = (e) => {
+		let t = [], n = (r ? I : P) + e * B + V / 2;
 		if (i) {
 			let r = 0, i = 0, a = [...y.keys()].reverse().find((t) => (S(t, e) ?? 0) > 0), o = [...y.keys()].reverse().find((t) => (S(t, e) ?? 0) < 0);
 			y.forEach((s, c) => {
@@ -11360,7 +11374,7 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 				let u = l > 0 ? r : i, d = u + l;
 				l > 0 ? r = d : i = d, t.push({
 					off: n,
-					grueso: ae,
+					grueso: re,
 					desde: u,
 					hasta: d,
 					si: c,
@@ -11370,8 +11384,8 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 		} else y.forEach((r, i) => {
 			let a = S(i, e);
 			a !== null && t.push({
-				off: n + i * (ae + Lo),
-				grueso: ae,
+				off: n + i * (re + Lo),
+				grueso: re,
 				desde: 0,
 				hasta: a,
 				si: i,
@@ -11379,31 +11393,31 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 			});
 		});
 		return t;
-	}, ce = (e) => {
-		let t = B(e.desde), n = B(e.hasta), a = e.hasta >= e.desde, o = i && !e.extremo ? Lo : 0;
+	}, oe = (e) => {
+		let t = H(e.desde), n = H(e.hasta), a = e.hasta >= e.desde, o = i && !e.extremo ? Lo : 0;
 		if (r) {
 			let r = Math.min(t, n), i = Math.abs(n - t), s = e.extremo ? a ? "derecha" : "izquierda" : "ninguno";
 			return Ro(a ? r : r + o, e.off, i - o, e.grueso, s);
 		}
 		let s = Math.min(t, n), c = Math.abs(n - t), l = e.extremo ? a ? "arriba" : "abajo" : "ninguno";
 		return a ? Ro(e.off, s + o, e.grueso, c - o, l) : Ro(e.off, s, e.grueso, c - o, l);
-	}, le = (e) => y.reduce((t, n, r) => t + (S(r, e) ?? 0), 0), ue = {
+	}, W = (e) => y.reduce((t, n, r) => t + (S(r, e) ?? 0), 0), se = {
 		columnas: ["", ...y.map((e) => e.nombre)],
 		filas: g.map((e, t) => [e, ...y.map((e, n) => $(S(n, t), c))])
-	}, H = (e) => (r ? F : P) + e * z + z / 2, de = p === null ? {
+	}, G = (e) => (r ? I : P) + e * B + B / 2, ce = p === null ? {
 		x: 0,
 		y: 0
 	} : r ? {
-		x: Math.min(f - 10, B(Math.max(0, i ? le(p) : Math.max(...y.map((e, t) => S(t, p) ?? 0))))),
-		y: H(p)
+		x: Math.min(f - 10, H(Math.max(0, i ? W(p) : Math.max(...y.map((e, t) => S(t, p) ?? 0))))),
+		y: G(p)
 	} : {
-		x: H(p),
-		y: F + R / 3
-	}, fe = Math.max(1, Math.ceil(b * 44 / Math.max(1, L)));
+		x: G(p),
+		y: I + z / 3
+	}, le = Math.max(1, Math.ceil(b * 44 / Math.max(1, R)));
 	return /* @__PURE__ */ _(bi, {
 		titulo: l,
 		series: x > 1 ? y : [],
-		tabla: T ? ue : null,
+		tabla: T ? se : null,
 		estilo: u,
 		alto: M,
 		children: /* @__PURE__ */ v("div", {
@@ -11423,26 +11437,26 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 				"aria-label": `${l ? `${l}: ` : ""}${b} categorías`,
 				children: [
 					O.map((e) => r ? /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
-						x1: B(e),
-						x2: B(e),
-						y1: F,
-						y2: F + R,
+						x1: H(e),
+						x2: H(e),
+						y1: I,
+						y2: I + z,
 						stroke: e === 0 ? "var(--ds-eje)" : "var(--ds-grid)"
 					}), /* @__PURE__ */ _("text", {
-						x: B(e),
+						x: H(e),
 						y: M - 6,
 						textAnchor: "middle",
 						style: Q,
 						children: $(e, j)
 					})] }, e) : /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
 						x1: P,
-						x2: P + L,
-						y1: B(e),
-						y2: B(e),
+						x2: P + R,
+						y1: H(e),
+						y2: H(e),
 						stroke: e === 0 ? "var(--ds-eje)" : "var(--ds-grid)"
 					}), /* @__PURE__ */ _("text", {
 						x: P - 8,
-						y: B(e),
+						y: H(e),
 						dy: "0.32em",
 						textAnchor: "end",
 						style: Q,
@@ -11450,7 +11464,7 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 					})] }, e)),
 					g.map((e, t) => /* @__PURE__ */ v("g", {
 						tabIndex: 0,
-						opacity: oe(t),
+						opacity: ie(t),
 						role: "img",
 						"aria-label": `${e}: ${y.map((e, n) => `${x > 1 ? `${e.nombre} ` : ""}${$(S(n, t), c)}`).join(", ")}`,
 						onMouseEnter: () => m(t),
@@ -11464,24 +11478,24 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 						children: [
 							r ? /* @__PURE__ */ _("rect", {
 								x: P,
-								y: F + t * z,
-								width: L,
-								height: z,
+								y: I + t * B,
+								width: R,
+								height: B,
 								fill: p === t ? "var(--ds-surface-sunk)" : "transparent"
 							}) : /* @__PURE__ */ _("rect", {
-								x: P + t * z,
-								y: F,
-								width: z,
-								height: R,
+								x: P + t * B,
+								y: I,
+								width: B,
+								height: z,
 								fill: p === t ? "var(--ds-surface-sunk)" : "transparent"
 							}),
-							se(t).map((e, t) => /* @__PURE__ */ _("path", {
-								d: ce(e),
-								fill: Z(y[e.si], e.si)
+							ae(t).map((e, t) => /* @__PURE__ */ _("path", {
+								d: oe(e),
+								fill: fi(y[e.si], e.si)
 							}, t)),
 							r ? /* @__PURE__ */ v("text", {
 								x: P - 10,
-								y: H(t),
+								y: G(t),
 								dy: "0.32em",
 								textAnchor: "end",
 								style: {
@@ -11490,22 +11504,22 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 									fill: "var(--ds-ink-2)"
 								},
 								children: [/* @__PURE__ */ _("title", { children: e }), zo(e, ee)]
-							}) : t % fe === 0 && /* @__PURE__ */ v("text", {
-								x: H(t),
+							}) : t % le === 0 && /* @__PURE__ */ v("text", {
+								x: G(t),
 								y: M - 6,
 								textAnchor: "middle",
 								style: Q,
-								children: [/* @__PURE__ */ _("title", { children: e }), zo(e, z * fe - 4)]
+								children: [/* @__PURE__ */ _("title", { children: e }), zo(e, B * le - 4)]
 							}),
 							a && (() => {
-								let e = i || x === 1 ? i ? le(t) : S(0, t) : null;
+								let e = i || x === 1 ? i ? W(t) : S(0, t) : null;
 								if (e === null) return null;
 								let n = $(e, j);
 								if (r) {
-									let r = B(e);
+									let r = H(e);
 									return /* @__PURE__ */ _("text", {
 										x: e >= 0 ? r + 6 : r - 6,
-										y: H(t),
+										y: G(t),
 										dy: "0.32em",
 										textAnchor: e >= 0 ? "start" : "end",
 										style: {
@@ -11516,10 +11530,10 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 										children: n
 									});
 								}
-								if (z < 34) return null;
-								let a = B(e);
+								if (B < 34) return null;
+								let a = H(e);
 								return /* @__PURE__ */ _("text", {
-									x: H(t),
+									x: G(t),
 									y: e >= 0 ? a - 6 : a + 14,
 									textAnchor: "middle",
 									style: {
@@ -11533,55 +11547,341 @@ function Bo({ datos: e, categorias: t, series: n, horizontal: r = !1, apiladas: 
 						]
 					}, t)),
 					r ? /* @__PURE__ */ _("line", {
-						x1: V,
-						x2: V,
-						y1: F,
-						y2: F + R,
+						x1: U,
+						x2: U,
+						y1: I,
+						y2: I + z,
 						stroke: "var(--ds-eje)"
 					}) : /* @__PURE__ */ _("line", {
 						x1: P,
-						x2: P + L,
-						y1: V,
-						y2: V,
+						x2: P + R,
+						y1: U,
+						y2: U,
 						stroke: "var(--ds-eje)"
 					})
 				]
 			}) : /* @__PURE__ */ _(Si, { alto: M }), /* @__PURE__ */ _(vi, {
 				visible: p !== null,
-				x: de.x,
-				y: de.y,
+				x: ce.x,
+				y: ce.y,
 				ancho: f,
 				titulo: p === null ? "" : g[p],
 				renglones: p === null ? [] : [...y.map((e, t) => ({
-					color: Z(e, t),
+					color: fi(e, t),
 					nombre: e.nombre,
 					valor: $(S(t, p), c)
 				})), ...i && x > 1 ? [{
 					nombre: "Total",
-					valor: $(le(p), c)
+					valor: $(W(p), c)
 				}] : []]
 			})]
 		})
 	});
 }
+// src/graficas/GraficaDispersion.jsx
+var Vo = 3, Ho = 6.6, Uo = 864e5, Wo = "var(--ds-ink-3)", Go = 28, Ko = (e) => String(e).padStart(2, "0"), qo = (e) => {
+	if (e instanceof Date) return Date.UTC(e.getFullYear(), e.getMonth(), e.getDate()) / Uo;
+	let [t, n, r] = String(e ?? "").slice(0, 10).split("-").map(Number);
+	return Number.isFinite(t) && Number.isFinite(n) && Number.isFinite(r) ? Date.UTC(t, n - 1, r) / Uo : NaN;
+}, Jo = (e) => {
+	let t = /* @__PURE__ */ new Date(Math.round(e) * Uo);
+	return `${t.getUTCFullYear()}-${Ko(t.getUTCMonth() + 1)}-${Ko(t.getUTCDate())}`;
+}, Yo = [
+	1,
+	2,
+	3,
+	7,
+	14,
+	30,
+	61,
+	91,
+	182,
+	365
+];
+function Xo({ series: e = [], formatoX: t = "numero", formatoY: n = "numero", ejeX: r, ejeY: i, referencias: a = [], alto: o = 260, cero: s = !0, titulo: c, estilo: l, onActivo: d }) {
+	let [f, g] = pi(), [y, b] = h(null), x = m(d);
+	x.current = d;
+	let S = t === "fecha", C = (e, n = "media") => S ? X(e, n) : $(e, t), w = p(() => {
+		let t = e.map((e, t) => ({
+			nombre: e.nombre,
+			color: fi(e, t),
+			puntos: (e.puntos || []).map((e) => ({
+				...e,
+				px: S ? qo(e.x) : Number(e.x),
+				py: Number(e.y)
+			})).filter((e) => Number.isFinite(e.px) && Number.isFinite(e.py))
+		}));
+		if (t.length <= Vo) return t;
+		let n = t.slice(2);
+		return [...t.slice(0, 2), {
+			nombre: "Otros",
+			color: Wo,
+			puntos: n.flatMap((e) => e.puntos.map((t) => ({
+				...t,
+				origen: e.nombre
+			})))
+		}];
+	}, [e, S]), T = p(() => w.flatMap((e, t) => e.puntos.map((e, n) => ({
+		gi: t,
+		pi: n,
+		px: e.px,
+		py: e.py
+	}))).sort((e, t) => e.px - t.px || e.py - t.py), [w]), E = T.length, D = E > 0;
+	u(() => {
+		if (!x.current) return;
+		if (y === null) {
+			x.current(null);
+			return;
+		}
+		let e = T[y];
+		x.current(e ? {
+			serie: e.gi,
+			punto: e.pi
+		} : null);
+	}, [y, T]), u(() => {
+		b(null);
+	}, [T]);
+	let O = a.filter((e) => e.eje === "x").map((e) => ({
+		...e,
+		v: S ? qo(e.valor) : Number(e.valor)
+	})).filter((e) => Number.isFinite(e.v)), k = a.filter((e) => e.eje !== "x").map((e) => ({
+		...e,
+		v: Number(e.valor)
+	})).filter((e) => Number.isFinite(e.v)), A = [...T.map((e) => e.px), ...O.map((e) => e.v)], j = [...T.map((e) => e.py), ...k.map((e) => e.v)], M = D ? Math.min(...j) : 0, ee = D ? Math.max(...j) : 1, N = mi(s ? Math.min(0, M) : M, s ? Math.max(0, ee) : ee, o < 200 ? 3 : 4), P = n === "moneda" ? "monedaCompacta" : n === "numero" ? "compacto" : n, F = Math.max(...N.marcas.map((e) => String($(e, P)).length)) * Ho + 12, I = i ? 26 : 12, te = r ? 42 : 24, L = Math.max(10, g - F - 14), R = o - I - te, z = (() => {
+		if (!D) return {
+			marcas: [0, 1],
+			min: 0,
+			max: 1
+		};
+		let e = Math.min(...A), t = Math.max(...A);
+		if (!S) {
+			let n = t > e ? (t - e) * .06 : Math.max(1, Math.abs(t) * .1);
+			return mi(e - n, t + n, g < 420 ? 3 : 5);
+		}
+		let n = Math.max(2, Math.floor(L / 62.199999999999996)), r = Yo.find((r) => (t - e) / r + 1 <= n) ?? Yo[Yo.length - 1], i = [];
+		for (let n = e; n <= t; n += r) i.push(n);
+		return {
+			marcas: i,
+			min: e - .5,
+			max: t + .5
+		};
+	})(), B = hi(z.min, z.max, F, F + L), V = hi(N.min, N.max, I + R, I), ne = E > 300 ? 3.5 : E > 80 ? 4.5 : 5.5, re = (e) => w[e.gi].puntos[e.pi], H = (e) => re(e).origen ?? w[e.gi].nombre, U = (e) => {
+		if (!D) return;
+		let t = e.currentTarget.getBoundingClientRect(), n = e.clientX - t.left, r = e.clientY - t.top, i = null, a = Go;
+		T.forEach((e, t) => {
+			let o = Math.hypot(B(e.px) - n, V(e.py) - r);
+			o <= a && (a = o, i = t);
+		}), b(i);
+	}, ie = (e) => {
+		(e.key === "ArrowRight" || e.key === "ArrowUp") && (e.preventDefault(), b((e) => Math.min(E - 1, (e ?? -1) + 1))), (e.key === "ArrowLeft" || e.key === "ArrowDown") && (e.preventDefault(), b((e) => Math.max(0, (e ?? E) - 1))), e.key === "Home" && (e.preventDefault(), b(0)), e.key === "End" && (e.preventDefault(), b(E - 1)), e.key === "Escape" && b(null);
+	}, ae = w.length > 1, oe = {
+		columnas: [
+			"",
+			...ae ? ["Serie"] : [],
+			r || "X",
+			i || "Y"
+		],
+		filas: T.map((e, t) => [
+			re(e).etiqueta ?? `Punto ${t + 1}`,
+			...ae ? [H(e)] : [],
+			C(S ? Jo(e.px) : e.px),
+			$(e.py, n)
+		])
+	}, W = y === null ? null : T[y];
+	return /* @__PURE__ */ _(bi, {
+		titulo: c,
+		series: w,
+		tabla: D ? oe : null,
+		estilo: l,
+		alto: o,
+		altoMaxTabla: o * 1.6,
+		children: /* @__PURE__ */ v("div", {
+			ref: f,
+			style: {
+				position: "relative",
+				minWidth: 0
+			},
+			children: [D ? g > 0 && /* @__PURE__ */ v("svg", {
+				width: g,
+				height: o,
+				role: "img",
+				tabIndex: 0,
+				"aria-label": `${c ? `${c}: ` : ""}${E} punto(s)${ae ? ` en ${w.length} series` : ""}. Flechas para recorrer.`,
+				style: {
+					display: "block",
+					overflow: "visible",
+					outline: "none",
+					touchAction: "pan-y"
+				},
+				onPointerDown: U,
+				onPointerMove: U,
+				onPointerLeave: () => b(null),
+				onFocus: () => b((e) => e === null ? 0 : e),
+				onBlur: () => b(null),
+				onKeyDown: ie,
+				children: [
+					i && /* @__PURE__ */ _("text", {
+						x: F,
+						y: 12,
+						style: {
+							...Q,
+							fill: "var(--ds-ink-2)"
+						},
+						children: i
+					}),
+					N.marcas.map((e) => /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
+						x1: F,
+						x2: F + L,
+						y1: V(e),
+						y2: V(e),
+						stroke: e === 0 ? "var(--ds-eje)" : "var(--ds-grid)",
+						strokeWidth: "1"
+					}), /* @__PURE__ */ _("text", {
+						x: F - 8,
+						y: V(e),
+						dy: "0.32em",
+						textAnchor: "end",
+						style: Q,
+						children: $(e, P)
+					})] }, `y${e}`)),
+					z.marcas.map((e, n, r) => {
+						let i = r.length > 1 && n === 0 && B(e) - F < 24 ? "start" : r.length > 1 && n === r.length - 1 && F + L - B(e) < 24 ? "end" : "middle";
+						return /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
+							x1: B(e),
+							x2: B(e),
+							y1: I,
+							y2: I + R,
+							stroke: "var(--ds-grid)",
+							strokeWidth: "1"
+						}), /* @__PURE__ */ _("text", {
+							x: B(e),
+							y: I + R + 16,
+							textAnchor: i,
+							style: Q,
+							children: S ? X(Jo(e), "dia") : $(e, t === "moneda" ? "monedaCompacta" : t)
+						})] }, `x${e}`);
+					}),
+					r && /* @__PURE__ */ _("text", {
+						x: F + L,
+						y: o - 4,
+						textAnchor: "end",
+						style: {
+							...Q,
+							fill: "var(--ds-ink-2)"
+						},
+						children: r
+					}),
+					k.map((e, t) => /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
+						x1: F,
+						x2: F + L,
+						y1: V(e.v),
+						y2: V(e.v),
+						stroke: "var(--ds-ink-2)",
+						strokeWidth: "1.5",
+						strokeDasharray: "5 4"
+					}), /* @__PURE__ */ v("text", {
+						x: F + L - 4,
+						y: V(e.v) - 6,
+						textAnchor: "end",
+						style: {
+							...Q,
+							fill: "var(--ds-ink-2)"
+						},
+						children: [e.texto ? `${e.texto} · ` : "", $(e.v, n)]
+					})] }, `ry${t}`)),
+					O.map((e, t) => {
+						let n = I + 10 + t * 14, r = B(e.v) > F + L - 90;
+						return /* @__PURE__ */ v("g", { children: [/* @__PURE__ */ _("line", {
+							x1: B(e.v),
+							x2: B(e.v),
+							y1: I,
+							y2: I + R,
+							stroke: "var(--ds-ink-2)",
+							strokeWidth: "1.5",
+							strokeDasharray: "5 4"
+						}), /* @__PURE__ */ v("text", {
+							x: B(e.v) + (r ? -6 : 6),
+							y: n,
+							textAnchor: r ? "end" : "start",
+							style: {
+								...Q,
+								fill: "var(--ds-ink-2)"
+							},
+							children: [e.texto ? `${e.texto} · ` : "", C(S ? Jo(e.v) : e.v, "dia")]
+						})] }, `rx${t}`);
+					}),
+					w.map((e, t) => /* @__PURE__ */ _("g", {
+						fill: e.color,
+						fillOpacity: "0.72",
+						stroke: "var(--ds-surface-solid)",
+						strokeWidth: "1",
+						children: e.puntos.map((e, t) => /* @__PURE__ */ _("circle", {
+							cx: B(e.px),
+							cy: V(e.py),
+							r: ne
+						}, t))
+					}, `s${t}`)),
+					W && /* @__PURE__ */ _("circle", {
+						cx: B(W.px),
+						cy: V(W.py),
+						r: ne + 3,
+						fill: w[W.gi].color,
+						stroke: "var(--ds-ink)",
+						strokeWidth: "2",
+						pointerEvents: "none"
+					}),
+					/* @__PURE__ */ _("rect", {
+						x: F,
+						y: I,
+						width: L,
+						height: R,
+						fill: "transparent"
+					})
+				]
+			}) : /* @__PURE__ */ _(Si, { alto: o }), /* @__PURE__ */ _(vi, {
+				visible: W !== null,
+				x: W ? B(W.px) : 0,
+				y: W ? V(W.py) : 0,
+				ancho: g,
+				titulo: W ? re(W).etiqueta ?? H(W) : "",
+				renglones: W ? [
+					...ae ? [{
+						color: w[W.gi].color,
+						nombre: H(W),
+						valor: ""
+					}] : [],
+					{
+						nombre: r || "X",
+						valor: C(S ? Jo(W.px) : W.px)
+					},
+					{
+						nombre: i || "Y",
+						valor: $(W.py, n)
+					},
+					...re(W).detalle || []
+				] : []
+			})]
+		})
+	});
+}
 // src/graficas/Dona.jsx
-var Vo = 6;
-function Ho(e, t, n, r, i, a) {
+var Zo = 6;
+function Qo(e, t, n, r, i, a) {
 	let o = (n, r) => [e + n * Math.sin(r), t - n * Math.cos(r)], s = +(a - i > Math.PI), [c, l] = o(r, i), [u, d] = o(r, a), [f, p] = o(n, a), [m, h] = o(n, i);
 	return `M${c},${l} A${r},${r} 0 ${s} 1 ${u},${d} L${f},${p} A${n},${n} 0 ${s} 0 ${m},${h} Z`;
 }
-function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", tamano: r = 200, grosor: i = 26, titulo: a, estilo: o }) {
+function $o({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", tamano: r = 200, grosor: i = 26, titulo: a, estilo: o }) {
 	let [s, c] = h(null), l = e.map((e, t) => ({
 		...e,
 		propio: e.color,
-		color: e.color || Z(null, t),
+		color: e.color || fi(null, t),
 		valor: Number(e.valor)
 	})).filter((e) => Number.isFinite(e.valor) && e.valor > 0), u = l;
-	if (l.length > Vo) {
+	if (l.length > Zo) {
 		let e = [...l].sort((e, t) => t.valor - e.valor), t = e.slice(5);
 		u = [...e.slice(0, 5).map((e, t) => ({
 			...e,
-			color: e.propio || Z(null, t)
+			color: e.propio || fi(null, t)
 		})), {
 			etiqueta: `Otros (${t.length})`,
 			valor: t.reduce((e, t) => e + t.valor, 0),
@@ -11604,7 +11904,7 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 		filas: u.map((e) => [
 			e.etiqueta,
 			$(e.valor, t),
-			J(e.valor / d)
+			Y(e.valor / d)
 		])
 	}, C = s === null ? {
 		t: n,
@@ -11638,12 +11938,12 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 					height: r,
 					role: "img",
 					style: { display: "block" },
-					"aria-label": `${a ? `${a}: ` : ""}${u.map((e) => `${e.etiqueta} ${J(e.valor / d)}`).join(", ")}`,
+					"aria-label": `${a ? `${a}: ` : ""}${u.map((e) => `${e.etiqueta} ${Y(e.valor / d)}`).join(", ")}`,
 					children: u.length === 1 ? /* @__PURE__ */ _("path", {
-						d: `${Ho(f, p, g, m, 0, Math.PI)} ${Ho(f, p, g, m, Math.PI, Math.PI * 2)}`,
+						d: `${Qo(f, p, g, m, 0, Math.PI)} ${Qo(f, p, g, m, Math.PI, Math.PI * 2)}`,
 						fill: u[0].color
 					}) : u.map((e, t) => /* @__PURE__ */ _("path", {
-						d: Ho(f, p, s === t ? g - 3 : g, s === t ? m + 2 : m, x[t].a0, x[t].a1),
+						d: Qo(f, p, s === t ? g - 3 : g, s === t ? m + 2 : m, x[t].a0, x[t].a1),
 						fill: e.color,
 						opacity: s === null || s === t ? 1 : .4,
 						onMouseEnter: () => c(t),
@@ -11704,7 +12004,7 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 								fontWeight: 600,
 								color: "var(--ds-ink-2)"
 							},
-							children: J(u[s].valor / d)
+							children: Y(u[s].valor / d)
 						})
 					]
 				})]
@@ -11714,6 +12014,7 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 					flex: "1 1 180px",
 					minWidth: 0,
 					display: "grid",
+					gridTemplateColumns: "minmax(0, 1fr)",
 					gap: 2
 				},
 				children: u.map((e, n) => /* @__PURE__ */ v("div", {
@@ -11767,7 +12068,7 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 								minWidth: 44,
 								textAlign: "right"
 							},
-							children: J(e.valor / d)
+							children: Y(e.valor / d)
 						})
 					]
 				}, n))
@@ -11776,13 +12077,13 @@ function Uo({ datos: e = [], formato: t = "numero", totalEtiqueta: n = "Total", 
 	});
 }
 // src/graficas/Embudo.jsx
-var Wo = [
+var es = [
 	5,
 	4,
 	3,
 	2
-], Go = (e, t) => Wo[t <= 1 ? 0 : Math.round(e / (t - 1) * (Wo.length - 1))];
-function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
+], ts = (e, t) => es[t <= 1 ? 0 : Math.round(e / (t - 1) * (es.length - 1))];
+function ns({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 	let [i, a] = pi(), o = e.filter((e) => Number.isFinite(Number(e.valor))), s = Math.max(0, ...o.map((e) => Number(e.valor))), c = Number(o[0]?.valor), l = a > 0 && a < 460, u = {
 		columnas: [
 			"Etapa",
@@ -11793,8 +12094,8 @@ function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 		filas: o.map((e, n) => [
 			e.etiqueta,
 			$(e.valor, t),
-			n === 0 ? "—" : J(Number(o[n - 1].valor) ? Number(e.valor) / Number(o[n - 1].valor) : null),
-			n === 0 ? "—" : J(c ? Number(e.valor) / c : null)
+			n === 0 ? "—" : Y(Number(o[n - 1].valor) ? Number(e.valor) / Number(o[n - 1].valor) : null),
+			n === 0 ? "—" : Y(c ? Number(e.valor) / c : null)
 		])
 	};
 	return /* @__PURE__ */ _(bi, {
@@ -11825,7 +12126,7 @@ function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 						children: /* @__PURE__ */ _("div", { style: {
 							width: `${Math.max(1.5, r / s * 100)}%`,
 							height: "100%",
-							background: `var(--ds-sec-${Go(n, o.length)})`,
+							background: `var(--ds-sec-${ts(n, o.length)})`,
 							borderRadius: "var(--ds-r-item)",
 							transition: "width var(--ds-t-move) var(--ds-ease)"
 						} })
@@ -11854,9 +12155,9 @@ function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 								whiteSpace: "nowrap"
 							},
 							children: [
-								J(a),
+								Y(a),
 								" de la anterior · ",
-								J(u),
+								Y(u),
 								" del inicio"
 							]
 						})]
@@ -11873,7 +12174,7 @@ function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 						children: e.etiqueta
 					});
 					return /* @__PURE__ */ _("li", {
-						"aria-label": `${e.etiqueta}: ${$(r, t)}${n > 0 ? `, ${J(a)} de la etapa anterior` : ""}`,
+						"aria-label": `${e.etiqueta}: ${$(r, t)}${n > 0 ? `, ${Y(a)} de la etapa anterior` : ""}`,
 						children: l ? /* @__PURE__ */ v("div", {
 							style: {
 								display: "grid",
@@ -11909,8 +12210,8 @@ function Ko({ etapas: e = [], formato: t = "numero", titulo: n, estilo: r }) {
 	});
 }
 // src/graficas/Cascada.jsx
-var qo = 6.6, Jo = 4;
-function Yo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r = !0, titulo: i, estilo: a }) {
+var rs = 6.6, is = 4;
+function as({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r = !0, titulo: i, estilo: a }) {
 	let [o, s] = pi(), [c, l] = h(null), u = 0, d = e.map((e) => {
 		let t = Number(e.valor);
 		if (e.tipo === "total") {
@@ -11931,8 +12232,8 @@ function Yo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 			delta: n,
 			total: !1
 		};
-	}), f = d.length > 0, p = d.flatMap((e) => [e.desde, e.hasta]), { marcas: m, min: g, max: y } = mi(Math.min(0, ...p), Math.max(0, ...p), 4), b = n === "moneda" ? "monedaCompacta" : n === "numero" ? "compacto" : n, x = Math.max(...m.map((e) => String($(e, b)).length)) * qo + 12, S = r ? 20 : 8, C = Math.max(10, s - x - 6), w = t - S - 24, T = C / Math.max(1, d.length), E = T * .62, D = hi(g, y, S + w, S), O = (e) => e.total ? "var(--ds-serie-1)" : e.delta >= 0 ? "var(--ds-ok)" : "var(--ds-risk)", k = (e, t = n) => e.total ? $(e.hasta, t) : `${e.delta > 0 ? "+" : ""}${$(e.delta, t)}`, A = (e, t) => {
-		let n = Math.max(3, Math.floor(t / qo));
+	}), f = d.length > 0, p = d.flatMap((e) => [e.desde, e.hasta]), { marcas: m, min: g, max: y } = mi(Math.min(0, ...p), Math.max(0, ...p), 4), b = n === "moneda" ? "monedaCompacta" : n === "numero" ? "compacto" : n, x = Math.max(...m.map((e) => String($(e, b)).length)) * rs + 12, S = r ? 20 : 8, C = Math.max(10, s - x - 6), w = t - S - 24, T = C / Math.max(1, d.length), E = T * .62, D = hi(g, y, S + w, S), O = (e) => e.total ? "var(--ds-serie-1)" : e.delta >= 0 ? "var(--ds-ok)" : "var(--ds-risk)", k = (e, t = n) => e.total ? $(e.hasta, t) : `${e.delta > 0 ? "+" : ""}${$(e.delta, t)}`, A = (e, t) => {
+		let n = Math.max(3, Math.floor(t / rs));
 		return e.length > n ? `${e.slice(0, n - 1)}…` : e;
 	}, j = {
 		columnas: [
@@ -11980,7 +12281,7 @@ function Yo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 					style: Q,
 					children: $(e, b)
 				})] }, e)), d.map((e, i) => {
-					let a = x + i * T + (T - E) / 2, o = D(Math.max(e.desde, e.hasta)), s = D(Math.min(e.desde, e.hasta)), u = Math.max(1, s - o), f = e.hasta >= e.desde, p = Math.min(Jo, E / 2, u / 2), m = f ? `M${a},${o + u} L${a},${o + p} Q${a},${o} ${a + p},${o} L${a + E - p},${o} Q${a + E},${o} ${a + E},${o + p} L${a + E},${o + u} Z` : `M${a},${o} L${a + E},${o} L${a + E},${o + u - p} Q${a + E},${o + u} ${a + E - p},${o + u} L${a + p},${o + u} Q${a},${o + u} ${a},${o + u - p} Z`, h = d[i + 1];
+					let a = x + i * T + (T - E) / 2, o = D(Math.max(e.desde, e.hasta)), s = D(Math.min(e.desde, e.hasta)), u = Math.max(1, s - o), f = e.hasta >= e.desde, p = Math.min(is, E / 2, u / 2), m = f ? `M${a},${o + u} L${a},${o + p} Q${a},${o} ${a + p},${o} L${a + E - p},${o} Q${a + E},${o} ${a + E},${o + p} L${a + E},${o + u} Z` : `M${a},${o} L${a + E},${o} L${a + E},${o + u - p} Q${a + E},${o + u} ${a + E - p},${o + u} L${a + p},${o + u} Q${a},${o + u} ${a},${o + u - p} Z`, h = d[i + 1];
 					return /* @__PURE__ */ v("g", {
 						tabIndex: 0,
 						style: { outline: "none" },
@@ -12052,21 +12353,21 @@ function Yo({ pasos: e = [], alto: t = 260, formato: n = "numero", etiquetas: r 
 		})
 	});
 }
-function Xo(e) {
+function os(e) {
 	let t = e.filter((e) => e != null && Number.isFinite(Number(e))).map(Number);
 	return t.length ? {
 		min: Math.min(...t),
 		max: Math.max(...t)
 	} : null;
 }
-function Zo(e, t) {
+function ss(e, t) {
 	if (e == null || !Number.isFinite(Number(e)) || !t) return 0;
 	if (t.max === t.min) return 3;
 	let n = (Number(e) - t.min) / (t.max - t.min);
 	return Math.min(5, 1 + Math.floor(n * 5));
 }
-var Qo = (e) => `var(--ds-sec-${e})`;
-function $o({ rango: e, formato: t }) {
+var cs = (e) => `var(--ds-sec-${e})`;
+function ls({ rango: e, formato: t }) {
 	if (!e) return null;
 	let n = (e.max - e.min) / 5;
 	return /* @__PURE__ */ v("div", {
@@ -12091,7 +12392,7 @@ function $o({ rango: e, formato: t }) {
 					width: 22,
 					height: 10,
 					borderRadius: "var(--ds-r-mini)",
-					background: Qo(i + 1)
+					background: cs(i + 1)
 				}
 			}, i)),
 			/* @__PURE__ */ _("span", {
@@ -12109,15 +12410,15 @@ function $o({ rango: e, formato: t }) {
 					width: 10,
 					height: 10,
 					borderRadius: "var(--ds-r-mini)",
-					background: Qo(0)
+					background: cs(0)
 				} }), "Sin dato"]
 			})
 		]
 	});
 }
 // src/graficas/MapaCalor.jsx
-function es({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "numero", celdaMinima: i = 28, altoCelda: a = 28, titulo: o, estilo: s }) {
-	let c = m(null), l = d().replace(/:/g, ""), [u, f] = h(null), p = Xo(n.flat()), y = Math.min(140, Math.max(36, ...e.map((e) => String(e).length * 7 + 12))), b = (e, t) => n?.[e]?.[t], x = (e, n) => ({
+function us({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "numero", celdaMinima: i = 28, altoCelda: a = 28, titulo: o, estilo: s }) {
+	let c = m(null), l = d().replace(/:/g, ""), [u, f] = h(null), p = os(n.flat()), y = Math.min(140, Math.max(36, ...e.map((e) => String(e).length * 7 + 12))), b = (e, t) => n?.[e]?.[t], x = (e, n) => ({
 		x: y + (n + .5) * (c.current ? (c.current.scrollWidth - y) / Math.max(1, t.length) : i),
 		y: 22 + e * (a + 3)
 	}), S = (n, r) => f((i) => {
@@ -12213,7 +12514,7 @@ function es({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "nu
 							style: {
 								height: a,
 								borderRadius: "var(--ds-r-mini)",
-								background: Qo(Zo(s, p)),
+								background: cs(ss(s, p)),
 								boxShadow: o ? "0 0 0 2px var(--ds-ink)" : "none",
 								transition: "box-shadow var(--ds-t-tap) var(--ds-ease-out)"
 							}
@@ -12231,14 +12532,14 @@ function es({ filas: e = [], columnas: t = [], valores: n = [], formato: r = "nu
 					valor: $(b(...u), r)
 				}] : []
 			})]
-		}), /* @__PURE__ */ _($o, {
+		}), /* @__PURE__ */ _(ls, {
 			rango: p,
 			formato: r
 		})] }) : /* @__PURE__ */ _(Si, {})
 	});
 }
 // src/graficas/CalendarioCalor.jsx
-var ts = 13, ns = [
+var ds = 13, fs = [
 	"L",
 	"",
 	"M",
@@ -12246,14 +12547,14 @@ var ts = 13, ns = [
 	"V",
 	"",
 	""
-], rs = (e) => {
+], ps = (e) => {
 	if (e instanceof Date) return new Date(e.getFullYear(), e.getMonth(), e.getDate());
 	let [t, n, r] = String(e).slice(0, 10).split("-").map(Number);
 	return new Date(t, n - 1, r);
-}, is = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
-function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: i, estilo: a }) {
+}, ms = (e) => `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, "0")}-${String(e.getDate()).padStart(2, "0")}`;
+function hs({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: i, estilo: a }) {
 	let o = m(null), [s, c] = h(null), { dias: l, semanas: u, mapa: d, rango: y } = p(() => {
-		let r = new Map(e.map((e) => [String(e.fecha).slice(0, 10), e.valor])), i = e.map((e) => rs(e.fecha)).sort((e, t) => e - t), a = t ? rs(t) : i[0], o = n ? rs(n) : i[i.length - 1];
+		let r = new Map(e.map((e) => [String(e.fecha).slice(0, 10), e.valor])), i = e.map((e) => ps(e.fecha)).sort((e, t) => e - t), a = t ? ps(t) : i[0], o = n ? ps(n) : i[i.length - 1];
 		if (!a || !o || o < a) return {
 			dias: [],
 			semanas: 0,
@@ -12264,7 +12565,7 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 		s.setDate(s.getDate() - (s.getDay() + 6) % 7);
 		let c = [];
 		for (let e = new Date(s); e <= o; e.setDate(e.getDate() + 1)) {
-			let t = is(e);
+			let t = ms(e);
 			c.push({
 				fecha: new Date(e),
 				k: t,
@@ -12277,7 +12578,7 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 			dias: c,
 			semanas: Math.ceil(c.length / 7),
 			mapa: r,
-			rango: Xo(l)
+			rango: os(l)
 		};
 	}, [
 		e,
@@ -12296,7 +12597,7 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 			let n = t / 7, r = l.slice(t, t + 7).find((e) => e.fecha.getDate() === 1) || (t === 0 ? e : null);
 			r && (!x.length || n - x[x.length - 1].sem >= 3) && x.push({
 				sem: n,
-				texto: Y(r.fecha, "mesCorto")
+				texto: X(r.fecha, "mesCorto")
 			});
 		}
 	});
@@ -12314,7 +12615,7 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 		})), e.key === "Escape" && c(null);
 	}, C = 18 + u * 16, w = {
 		columnas: ["Fecha", "Valor"],
-		filas: l.filter((e) => !e.fuera && e.valor !== void 0).map((e) => [Y(e.fecha, "media"), $(e.valor, r)])
+		filas: l.filter((e) => !e.fuera && e.valor !== void 0).map((e) => [X(e.fecha, "media"), $(e.valor, r)])
 	}, T = s === null ? null : l[s], E = s === null ? {
 		x: 0,
 		y: 0
@@ -12343,7 +12644,7 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 				/* @__PURE__ */ _("span", {
 					"aria-live": "polite",
 					style: xi,
-					children: T ? `${Y(T.fecha, "larga")}: ${T.valor === void 0 ? "sin dato" : $(T.valor, r)}` : ""
+					children: T ? `${X(T.fecha, "larga")}: ${T.valor === void 0 ? "sin dato" : $(T.valor, r)}` : ""
 				}),
 				/* @__PURE__ */ v("svg", {
 					width: C,
@@ -12362,9 +12663,9 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 							},
 							children: e.texto
 						}, e.sem)),
-						ns.map((e, t) => e && /* @__PURE__ */ _("text", {
+						fs.map((e, t) => e && /* @__PURE__ */ _("text", {
 							x: 0,
-							y: 18 + t * 16 + ts - 2,
+							y: 18 + t * 16 + ds - 2,
 							style: {
 								fontSize: 10,
 								fontWeight: 600,
@@ -12379,10 +12680,10 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 							return /* @__PURE__ */ _("rect", {
 								x: n,
 								y: r,
-								width: ts,
-								height: ts,
+								width: ds,
+								height: ds,
 								rx: "3",
-								fill: Qo(Zo(e.valor, y)),
+								fill: cs(ss(e.valor, y)),
 								stroke: s === t ? "var(--ds-ink)" : "none",
 								strokeWidth: "2",
 								onMouseEnter: () => c(t)
@@ -12392,29 +12693,29 @@ function as({ datos: e = [], desde: t, hasta: n, formato: r = "numero", titulo: 
 				}),
 				/* @__PURE__ */ _(vi, {
 					visible: !!T,
-					x: E.x + ts / 2,
+					x: E.x + ds / 2,
 					y: E.y,
 					ancho: C,
-					titulo: T ? Y(T.fecha, "larga") : "",
+					titulo: T ? X(T.fecha, "larga") : "",
 					renglones: T ? [{
 						nombre: i || "Valor",
 						valor: T.valor === void 0 ? "Sin dato" : $(T.valor, r)
 					}] : []
 				})
 			]
-		}), /* @__PURE__ */ _($o, {
+		}), /* @__PURE__ */ _(ls, {
 			rango: y,
 			formato: r
 		})] }) : /* @__PURE__ */ _(Si, {})
 	});
 }
 // src/graficas/Bala.jsx
-var os = [
+var gs = [
 	"var(--ds-line-firm)",
 	"var(--ds-esqueleto-brillo)",
 	"var(--ds-surface-sunk)"
 ];
-function ss({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
+function _s({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 	let { etiqueta: i, valor: a, meta: o, rangos: s = [], menorEsMejor: c = !1, nota: l } = e, u = Number(a), d = Math.max(...[
 		...s,
 		u,
@@ -12423,7 +12724,7 @@ function ss({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 		0,
 		...s.slice(0, 2),
 		d
-	], m = c ? [...os].reverse() : os, h = !Number.isFinite(u), g = /* @__PURE__ */ v("div", {
+	], m = c ? [...gs].reverse() : gs, h = !Number.isFinite(u), g = /* @__PURE__ */ v("div", {
 		style: {
 			position: "relative",
 			height: 22,
@@ -12533,7 +12834,7 @@ function ss({ item: e, formato: t, angosto: n, anchoEtiqueta: r }) {
 		})
 	});
 }
-function cs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) {
+function vs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) {
 	let [a, o] = pi(), s = e || (t ? [t] : []), c = o > 0 && o < 460, l = Math.min(180, Math.max(90, o * .26)), u = {
 		columnas: [
 			"",
@@ -12561,7 +12862,7 @@ function cs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) 
 					display: "grid",
 					gap: c ? 16 : 12
 				},
-				children: s.map((e, t) => /* @__PURE__ */ _(ss, {
+				children: s.map((e, t) => /* @__PURE__ */ _(_s, {
 					item: e,
 					formato: n,
 					angosto: c,
@@ -12572,18 +12873,18 @@ function cs({ items: e, item: t, formato: n = "numero", titulo: r, estilo: i }) 
 	});
 }
 // src/graficas/BarraDistribucion.jsx
-var ls = {
+var ys = {
 	ok: "var(--ds-ok)",
 	aviso: "var(--ds-warn)",
 	riesgo: "var(--ds-risk)",
 	neutro: "var(--ds-ink-3)",
 	acento: "var(--ds-accent-trazo)"
 };
-function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r = !0, titulo: i, estilo: a }) {
+function bs({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r = !0, titulo: i, estilo: a }) {
 	let [o, s] = pi(), [c, l] = h(null), u = e.map((e, t) => ({
 		...e,
 		valor: Number(e.valor),
-		color: e.color || ls[e.tono] || Z(null, t)
+		color: e.color || ys[e.tono] || fi(null, t)
 	})).filter((e) => Number.isFinite(e.valor) && e.valor > 0), d = u.reduce((e, t) => e + t.valor, 0), f = 0, p = u.map((e) => {
 		let t = f + e.valor / 2;
 		return f += e.valor, d ? t / d * s : 0;
@@ -12596,7 +12897,7 @@ function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 		filas: u.map((e) => [
 			e.etiqueta,
 			$(e.valor, t),
-			J(e.valor / d)
+			Y(e.valor / d)
 		])
 	};
 	return /* @__PURE__ */ _(bi, {
@@ -12622,7 +12923,7 @@ function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 					children: u.map((e, n) => /* @__PURE__ */ _("div", {
 						role: "listitem",
 						tabIndex: 0,
-						"aria-label": `${e.etiqueta}: ${$(e.valor, t)}, ${J(e.valor / d)}`,
+						"aria-label": `${e.etiqueta}: ${$(e.valor, t)}, ${Y(e.valor / d)}`,
 						onMouseEnter: () => l(n),
 						onMouseLeave: () => l(null),
 						onFocus: () => l(n),
@@ -12649,7 +12950,7 @@ function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 						valor: $(u[c].valor, t)
 					}, {
 						nombre: "Del total",
-						valor: J(u[c].valor / d)
+						valor: Y(u[c].valor / d)
 					}]
 				}),
 				r && /* @__PURE__ */ _("div", {
@@ -12696,7 +12997,7 @@ function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 										marginLeft: 6,
 										fontSize: "var(--ds-t-micro)"
 									},
-									children: J(e.valor / d)
+									children: Y(e.valor / d)
 								})]
 							})]
 						})]
@@ -12706,4 +13007,4 @@ function us({ segmentos: e = [], formato: t = "numero", alto: n = 14, leyenda: r
 		})
 	});
 }
-export { Rn as ALTO_CABECERA_MOVIL, Ln as ALTO_DOCK, ia as Actividad, I as Anillo, Cr as Armazon, jn as Aviso, Sn as Azulejo, cs as Bala, bn as Barra, us as BarraDistribucion, Oo as BarraFiltros, Er as BarraSeleccion, ae as Barras, M as Bento, H as Boton, Ca as BotonApariencia, a as Buscador, n as CAJA, Pa as CIAN_ZENTRYA, ma as Calendario, as as CalendarioCalor, r as Campo, io as CampoClave, jr as Campos, _o as CargaFoto, Jr as Cargando, Yo as Cascada, Tr as Casilla, ee as Celda, Do as Chip, ne as Cifra, Ei as CuerpoKpi, Ri as Detalles, Uo as Dona, Ko as Embudo, ha as EncabezadoPagina, to as EntradaCuenta, t as Envoltura, z as Esqueleto, re as EsqueletoFila, ie as EsqueletoLista, mo as EstadoGuardado, Vi as EstadoVacio, un as Fila, fo as FilaAjuste, Oi as FilaKpis, Nn as Flotante, Ar as Formulario, ue as Giro, vi as Globo, Bo as GraficaBarras, Po as GraficaDestacada, No as GraficaLinea, Hi as GrupoRetratos, N as Heroe, uo as IconoAjuste, oe as Insignia, Cn as Interruptor, ea as Kanban, La as LETRA_SISTEMA, xn as Lamina, _i as Leyenda, Ki as LineaTiempo, Bi as Llamado, es as MapaCalor, bi as MarcoGrafica, R as Medidor, Da as MenuUsuario, yn as Migas, kn as Modal, Sa as ModalApariencia, Na as Notificaciones, Pn as OpcionFlotante, S as PALETAS, Co as PERIODOS, $r as PanelInicio, Ga as PantallaAcceso, so as PantallaCuenta, Xa as PantallaProductos, Zi as Pasos, V as Pastilla, qr as Pestanas, O as ProveedorTema, dn as Retrato, fi as SERIES, ni as SIN_DATO, fn as Seccion, lo as SeccionAjustes, ga as Segmentado, e as Selector, wr as SelectorArmazon, _a as SelectorPaleta, Eo as SelectorPeriodo, Fa as SimboloZentrya, Si as SinDatos, Ci as Sparkline, j as Superficie, Dr as Tabla, Mi as TarjetaComparativa, Fi as TarjetaEntidad, Di as TarjetaKpi, ji as TarjetaMeta, Ni as TarjetaRanking, Wa as TarjetaVitrina, On as Transicion, di as Variacion, P as Vidrio, vo as ZonaPeligro, oi as compacto, Vr as condicion, ti as configurarFormato, zr as correo, Lr as digitos, Y as fecha, li as fechaRelativa, X as formatear, ei as formato, Pr as maximo, Fr as minimo, ai as moneda, Ir as numero, Br as patron, J as porcentaje, wo as rangoPeriodo, Nr as requerido, Rr as soloDigitos, To as textoRango, G as useAngosto, Bn as useArmazon, Kr as useFiltros, Hr as useFormulario, pn as useMedia, pi as useMedida, k as useTema, ui as variacion };
+export { Fn as ALTO_CABECERA_MOVIL, Pn as ALTO_DOCK, ia as Actividad, L as Anillo, xr as Armazon, On as Aviso, yn as Azulejo, vs as Bala, _n as Barra, bs as BarraDistribucion, Oo as BarraFiltros, wr as BarraSeleccion, re as Barras, M as Bento, G as Boton, Ca as BotonApariencia, a as Buscador, n as CAJA, Pa as CIAN_ZENTRYA, ma as Calendario, hs as CalendarioCalor, r as Campo, io as CampoClave, kr as Campos, _o as CargaFoto, Kr as Cargando, as as Cascada, Cr as Casilla, ee as Celda, Do as Chip, te as Cifra, Ei as CuerpoKpi, Ri as Detalles, $o as Dona, ns as Embudo, ha as EncabezadoPagina, to as EntradaCuenta, t as Envoltura, B as Esqueleto, V as EsqueletoFila, ne as EsqueletoLista, mo as EstadoGuardado, Vi as EstadoVacio, sn as Fila, fo as FilaAjuste, Oi as FilaKpis, An as Flotante, Or as Formulario, se as Giro, vi as Globo, Bo as GraficaBarras, Po as GraficaDestacada, Xo as GraficaDispersion, No as GraficaLinea, Hi as GrupoRetratos, N as Heroe, uo as IconoAjuste, ie as Insignia, bn as Interruptor, ea as Kanban, La as LETRA_SISTEMA, vn as Lamina, _i as Leyenda, Ki as LineaTiempo, Bi as Llamado, us as MapaCalor, bi as MarcoGrafica, z as Medidor, Da as MenuUsuario, gn as Migas, En as Modal, Sa as ModalApariencia, Na as Notificaciones, jn as OpcionFlotante, S as PALETAS, Co as PERIODOS, Zr as PanelInicio, Ga as PantallaAcceso, so as PantallaCuenta, Xa as PantallaProductos, Zi as Pasos, U as Pastilla, Gr as Pestanas, O as ProveedorTema, cn as Retrato, di as SERIES, ti as SIN_DATO, ln as Seccion, lo as SeccionAjustes, ga as Segmentado, e as Selector, Sr as SelectorArmazon, _a as SelectorPaleta, Eo as SelectorPeriodo, Fa as SimboloZentrya, Si as SinDatos, Ci as Sparkline, j as Superficie, Tr as Tabla, Mi as TarjetaComparativa, Fi as TarjetaEntidad, Di as TarjetaKpi, ji as TarjetaMeta, Ni as TarjetaRanking, Wa as TarjetaVitrina, Tn as Transicion, ui as Variacion, P as Vidrio, vo as ZonaPeligro, ai as compacto, zr as condicion, ei as configurarFormato, Lr as correo, Fr as digitos, X as fecha, ci as fechaRelativa, Z as formatear, Qr as formato, Mr as maximo, Nr as minimo, ii as moneda, Pr as numero, Rr as patron, Y as porcentaje, wo as rangoPeriodo, jr as requerido, Ir as soloDigitos, To as textoRango, J as useAngosto, Ln as useArmazon, Wr as useFiltros, Br as useFormulario, un as useMedia, pi as useMedida, k as useTema, li as variacion };

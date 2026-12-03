@@ -88,6 +88,7 @@ export { default as Sparkline } from "./graficas/Sparkline";
 export { default as GraficaLinea } from "./graficas/GraficaLinea";
 export { default as GraficaDestacada } from "./graficas/GraficaDestacada";
 export { default as GraficaBarras } from "./graficas/GraficaBarras";
+export { default as GraficaDispersion } from "./graficas/GraficaDispersion";
 export { default as Dona } from "./graficas/Dona";
 export { default as Embudo } from "./graficas/Embudo";
 export { default as Cascada } from "./graficas/Cascada";

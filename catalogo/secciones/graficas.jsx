@@ -4,6 +4,7 @@ import { Bento, Celda, Superficie, Seccion, Pastilla } from "../../src/index.js"
 import GraficaDestacada from "../../src/graficas/GraficaDestacada.jsx";
 import GraficaLinea from "../../src/graficas/GraficaLinea.jsx";
 import GraficaBarras from "../../src/graficas/GraficaBarras.jsx";
+import GraficaDispersion from "../../src/graficas/GraficaDispersion.jsx";
 import Dona from "../../src/graficas/Dona.jsx";
 import Embudo from "../../src/graficas/Embudo.jsx";
 import Cascada from "../../src/graficas/Cascada.jsx";
@@ -21,6 +22,19 @@ const azar = (semilla) => () => {
   semilla = (semilla * 9301 + 49297) % 233280;
   return semilla / 233280;
 };
+
+/* Tres terminales, un punto por entrega en noviembre de 2026. */
+const ENTREGAS = (() => {
+  const r = azar(11);
+  return ["Norte", "Centro", "Frontera"].map((nombre, k) => ({
+    nombre,
+    puntos: Array.from({ length: 18 }, (_, i) => ({
+      x: `2026-11-${String(1 + Math.floor(r() * 30)).padStart(2, "0")}`,
+      y: Math.round((20000 + r() * 40000 + k * 8000) / 100) * 100,
+      etiqueta: `Entrega ${k * 18 + i + 1}`,
+    })),
+  }));
+})();
 
 const DIAS_SEMANA = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 const HORAS = Array.from({ length: 14 }, (_, i) => `${i + 6}h`);
@@ -87,6 +101,17 @@ export default function Graficas() {
           <GraficaLinea titulo="Ventas por mes" formato="moneda" area etiquetas={MESES.slice(0, 10)}
             meta={{ valor: 4200000, texto: "Meta mensual" }}
             series={[{ clave: "v", nombre: "Ventas", valores: [3.1, 3.4, 3.2, 3.9, 4.1, 3.8, 4.4, 4.6, null, 4.9].map((v) => (v === null ? null : v * 1e6)) }]} />
+        </Tarjeta>
+        <Tarjeta titulo="Entregas por día" nota="Logística · GraficaDispersion por fecha, tres series" anchoMd={8}>
+          <GraficaDispersion titulo="Entregas por día" formatoX="fecha" formatoY="numero" ejeX="Fecha de entrega" ejeY="Litros"
+            series={ENTREGAS} />
+        </Tarjeta>
+        <Tarjeta titulo="Crédito contra consumo" nota="Cobranza · GraficaDispersion con referencias" anchoMd={4}>
+          <GraficaDispersion titulo="Crédito contra consumo" formatoX={(v) => `${v} d`} formatoY="moneda"
+            ejeX="Días de crédito" ejeY="Consumo del mes"
+            referencias={[{ eje: "x", valor: 15, texto: "Meta" }, { eje: "y", valor: 1500000, texto: "Tope" }]}
+            series={[{ nombre: "Clientes", puntos: [[7, 420000], [15, 1820000], [15, 640000], [20, 980000], [30, 2100000], [21, 300000], [10, 760000]]
+              .map(([x, y], i) => ({ x, y, etiqueta: `Cliente ${i + 1}` })) }]} />
         </Tarjeta>
         <Tarjeta titulo="Gasto por categoría" nota="Finanzas · Dona con «Otros»" anchoMd={4}>
           <Dona titulo="Gasto por categoría" formato="monedaCompacta" totalEtiqueta="Gasto del mes"
